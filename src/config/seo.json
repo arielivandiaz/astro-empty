@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Example Company - Professional Web Services",
+    "description": "Generic example description for Example Company providing web development and digital services.",
+    "keywords": ["web development", "software", "technology", "design", "applications"],
+    "author": "Example Company",
+    "language": "en",
+    "charset": "UTF-8"
+  },
+  "openGraph": {
+    "siteName": "Example Company",
+    "image": "/images/example.png",
+    "imageAlt": "Example Company - Professional Web Services",
+    "imageWidth": 1200,
+    "imageHeight": 630
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "site": "@example",
+    "creator": "@example",
+    "image": "/images/example.png",
+    "imageAlt": "Example Company - Professional Web Services"
+  },
+  "favicon": {
+    "icon": "/images/favicon.png",
+    "icon32": "/images/favicon-32x32.png",
+    "icon16": "/images/favicon-16x16.png",
+    "appleTouchIcon": "/images/apple-touch-icon.png",
+    "webmanifest": "/site.webmanifest"
+  },
+  "robots": {
+    "index": true,
+    "follow": true,
+    "archive": true,
+    "snippet": true,
+    "imageindex": true
+  },
+  "verification": {
+    "google": "",
+    "bing": "",
+    "yandex": ""
+  },
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": ""
+  },
+  "jsonLd": {
+    "url": "https://example.com",
+    "author": {
+      "@type": "Organization",
+      "name": "Example Company",
+      "url": "https://example.com",
+      "logo": "https://example.com/images/example.png"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Example Company",
+      "url": "https://example.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://example.com/images/example.png",
+        "width": 400,
+        "height": 400
+      }
+    }
+  }
+}

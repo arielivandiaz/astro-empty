@@ -1,0 +1,77 @@
+---
+import SEO from "@/components/utils/seo/SEO.astro";
+import GTMBody from "@/components/utils/seo/GTMBody.astro";
+import theme from "@/config/theme.json";
+import { AstroFont } from "astro-font";
+import "@/styles/global.css";
+import type { BaseProps } from "@/lib/types/baseProps";
+
+// font families
+const principalFont = theme.fonts.font_family.primary;
+const secondaryFont = theme.fonts.font_family.secondary;
+
+let fontPrimary, fontSecondary;
+if (theme.fonts.font_family.primary) {
+  fontPrimary = theme.fonts.font_family.primary
+    .replace(/\+/g, " ")
+    .replace(/:[ital,]*[ital@]*[wght@]*[0-9,;.]+/gi, "");
+}
+if (theme.fonts.font_family.secondary) {
+  fontSecondary = theme.fonts.font_family.secondary
+    .replace(/\+/g, " ")
+    .replace(/:[ital,]*[ital@]*[wght@]*[0-9,;.]+/gi, "");
+}
+
+// types for frontmatters
+export interface Props extends BaseProps {}
+
+// destructure frontmatter
+const { title, meta_title, description, image, noindex, canonical } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- SEO Component - Maneja todos los meta tags -->
+    <SEO 
+      title={title}
+      description={description}
+      image={image}
+      canonical={canonical}
+      noindex={noindex}
+    />
+
+    <!-- google font css -->
+    <AstroFont
+      config={[
+        {
+          src: [],
+          preload: false,
+          display: "swap",
+          name: fontPrimary!,
+          fallback: "sans-serif",
+          cssVariable: "font-primary",
+          googleFontsURL: `https://fonts.googleapis.com/css2?family=${principalFont}&display=swap`,
+        },
+        {
+          src: [],
+          preload: false,
+          display: "swap",
+          name: fontSecondary!,
+          fallback: "sans-serif",
+          cssVariable: "font-secondary",
+          googleFontsURL: `https://fonts.googleapis.com/css2?family=${secondaryFont}&display=swap`,
+        },
+      ]}
+    />
+  </head>
+  <body>
+    <GTMBody />
+    <main id="main-content">
+      <slot />
+    </main>
+
+  
+  </body>
+</html>

@@ -1,0 +1,203 @@
+---
+/**
+ * SEO - Componente SEO completo
+ * 
+ * Gestiona todos los meta tags, Open Graph, Twitter Cards, JSON-LD y más
+ * usando la configuración desde src/config/seo.json
+ */
+
+import { getContent } from "@/lib/utils/contentManager";
+import config from "@/config/config.json";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  canonical?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article' | 'product' | 'profile';
+  article?: {
+    publishedTime?: string;
+    modifiedTime?: string;
+    author?: string;
+    section?: string;
+    tags?: string[];
+  };
+}
+
+// Cargar configuración SEO
+const seoConfig = await getContent("seo");
+
+// Props con valores por defecto
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  canonical,
+  noindex = false,
+  type = 'website',
+  article
+} = Astro.props;
+
+// Construir datos finales con fallbacks
+const finalTitle = title 
+  ? `${title} | ${config.site.title}` 
+  : seoConfig.meta?.title || config.site.title;
+
+const finalDescription = description || seoConfig.meta?.description;
+
+const finalImage = image || seoConfig.openGraph?.image || '/og-image.jpg';
+const finalImageAlt = imageAlt || seoConfig.openGraph?.imageAlt || finalTitle;
+
+const siteUrl = config.site.base_url || seoConfig.jsonLd?.url || 'https://yoursite.com';
+const currentUrl = canonical || `${siteUrl}${Astro.url.pathname}`;
+
+// Keywords
+const keywords = seoConfig.meta?.keywords?.join(', ') || '';
+
+// Generar JSON-LD
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": type === 'article' ? 'Article' : 'WebPage',
+  "name": finalTitle,
+  "description": finalDescription,
+  "url": currentUrl,
+  "image": `${siteUrl}${finalImage}`,
+  ...(type === 'article' && article && {
+    "headline": title,
+    "datePublished": article.publishedTime,
+    "dateModified": article.modifiedTime || article.publishedTime,
+    "author": {
+      "@type": "Person",
+      "name": article.author || seoConfig.jsonLd?.author?.name
+    },
+    "publisher": seoConfig.jsonLd?.publisher,
+    "articleSection": article.section,
+    "keywords": article.tags?.join(', ') || keywords
+  }),
+  ...(seoConfig.jsonLd?.author && type !== 'article' && {
+    "author": seoConfig.jsonLd.author
+  }),
+  ...(seoConfig.jsonLd?.publisher && {
+    "publisher": seoConfig.jsonLd.publisher
+  })
+};
+---
+
+<!-- SEO Meta Tags -->
+<title>{finalTitle}</title>
+<meta name="description" content={finalDescription} />
+{keywords && <meta name="keywords" content={keywords} />}
+<meta name="author" content={seoConfig.meta?.author} />
+<meta name="language" content={seoConfig.meta?.language || "es"} />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={currentUrl} />
+
+<!-- Robots -->
+{noindex ? (
+  <meta name="robots" content="noindex, nofollow" />
+) : seoConfig.robots ? (
+  <meta name="robots" content={[
+    seoConfig.robots.index ? 'index' : 'noindex',
+    seoConfig.robots.follow ? 'follow' : 'nofollow',
+    seoConfig.robots.archive ? 'archive' : 'noarchive',
+    seoConfig.robots.snippet ? 'snippet' : 'nosnippet',
+    seoConfig.robots.imageindex ? 'imageindex' : 'noimageindex'
+  ].join(', ')} />
+) : (
+  <meta name="robots" content="index, follow" />
+)}
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:title" content={finalTitle} />
+<meta property="og:description" content={finalDescription} />
+<meta property="og:image" content={`${siteUrl}${finalImage}`} />
+<meta property="og:image:alt" content={finalImageAlt} />
+<meta property="og:image:width" content={seoConfig.openGraph?.imageWidth?.toString() || "1200"} />
+<meta property="og:image:height" content={seoConfig.openGraph?.imageHeight?.toString() || "630"} />
+<meta property="og:url" content={currentUrl} />
+<meta property="og:site_name" content={seoConfig.openGraph?.siteName || config.site.title} />
+<meta property="og:locale" content={seoConfig.meta?.language === 'en' ? 'en_US' : 'es_ES'} />
+
+{type === 'article' && article && (
+  <>
+    <meta property="article:published_time" content={article.publishedTime} />
+    {article.modifiedTime && <meta property="article:modified_time" content={article.modifiedTime} />}
+    {article.author && <meta property="article:author" content={article.author} />}
+    {article.section && <meta property="article:section" content={article.section} />}
+    {article.tags && article.tags.map(tag => (
+      <meta property="article:tag" content={tag} />
+    ))}
+  </>
+)}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content={seoConfig.twitter?.card || "summary_large_image"} />
+{seoConfig.twitter?.site && <meta name="twitter:site" content={seoConfig.twitter.site} />}
+{seoConfig.twitter?.creator && <meta name="twitter:creator" content={seoConfig.twitter.creator} />}
+<meta name="twitter:title" content={finalTitle} />
+<meta name="twitter:description" content={finalDescription} />
+<meta name="twitter:image" content={`${siteUrl}${seoConfig.twitter?.image || finalImage}`} />
+<meta name="twitter:image:alt" content={seoConfig.twitter?.imageAlt || finalImageAlt} />
+
+<!-- Favicons -->
+{seoConfig.favicon?.icon && <link rel="icon" href={seoConfig.favicon.icon} />}
+{seoConfig.favicon?.icon32 && <link rel="icon" type="image/png" sizes="32x32" href={seoConfig.favicon.icon32} />}
+{seoConfig.favicon?.icon16 && <link rel="icon" type="image/png" sizes="16x16" href={seoConfig.favicon.icon16} />}
+{seoConfig.favicon?.appleTouchIcon && <link rel="apple-touch-icon" href={seoConfig.favicon.appleTouchIcon} />}
+{seoConfig.favicon?.webmanifest && <link rel="manifest" href={seoConfig.favicon.webmanifest} />}
+
+<!-- Search Engine Verification -->
+{seoConfig.verification?.google && <meta name="google-site-verification" content={seoConfig.verification.google} />}
+{seoConfig.verification?.bing && <meta name="msvalidate.01" content={seoConfig.verification.bing} />}
+{seoConfig.verification?.yandex && <meta name="yandex-verification" content={seoConfig.verification.yandex} />}
+
+<!-- Analytics -->
+{seoConfig.analytics?.googleAnalyticsId && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${seoConfig.analytics.googleAnalyticsId}`}></script>
+    <script define:vars={{ gaId: seoConfig.analytics.googleAnalyticsId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', gaId);
+    </script>
+  </>
+)}
+
+{seoConfig.analytics?.googleTagManagerId && (
+  <script define:vars={{ gtmId: seoConfig.analytics.googleTagManagerId }}>
+    (function(w,d,s,l,i){
+      w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s);
+      j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i;
+      if(f && f.parentNode) f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',gtmId);
+  </script>
+)}
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<!-- Additional Technical Meta Tags -->
+<meta name="generator" content={Astro.generator} />
+<meta http-equiv="Content-Type" content={`text/html; charset=${seoConfig.meta?.charset || 'UTF-8'}`} />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+
+<!-- Theme Color -->
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
+<meta name="msapplication-TileColor" content="#000000" />
+
+<!-- Preconnect for Performance -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+{seoConfig.analytics?.googleAnalyticsId && <link rel="preconnect" href="https://www.googletagmanager.com" />}
+{seoConfig.analytics?.googleTagManagerId && <link rel="preconnect" href="https://www.googletagmanager.com" />}

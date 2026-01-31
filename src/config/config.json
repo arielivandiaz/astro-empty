@@ -1,0 +1,43 @@
+{
+  "site": {
+    "title": "Ariel Ivan Diaz",
+    "base_url": "https://www.arielivandiaz.com.ar",
+    "base_path": "/",
+    "trailing_slash": false,
+    "favicon": "/images/favicon.png",
+    "logo": "/images/logo-laguna.png",
+    "logo_width": "122",
+    "logo_height": "50",
+    "logo_text": "laguna"
+  },
+
+  "settings": {
+    "default_theme": "system",
+    "pagination": 2,
+    "summary_length": 200,
+    "blog_folder": "blog"
+  },
+
+  "params": {
+    "contact_form_action": "#",
+    "copyright": "Designed And Developed by Ariel Ivan Diaz"
+  },
+
+  "navigation_button": {
+    "enable": false,
+    "label": "Contact",
+    "link": "https://#"
+  },
+
+  "disqus": {
+    "enable": false,
+    "shortname": "laguna-lading",
+    "settings": {}
+  },
+
+  "metadata": {
+    "meta_author": "Ariel Ivan Diaz",
+    "meta_image": "/images/chia.png",
+    "meta_description": "Ariel Ivan Diaz"
+  }
+}

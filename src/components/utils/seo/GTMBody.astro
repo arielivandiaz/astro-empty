@@ -1,0 +1,25 @@
+---
+/**
+ * GTMBody - Componente para Google Tag Manager Body
+ * 
+ * Debe incluirse justo después del <body> tag
+ * cuando se usa Google Tag Manager
+ */
+
+import { getContent } from "@/lib/utils/contentManager";
+
+// Cargar configuración SEO
+const seoConfig = await getContent("seo");
+---
+
+{seoConfig.analytics?.googleTagManagerId && (
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe 
+      src={`https://www.googletagmanager.com/ns.html?id=${seoConfig.analytics.googleTagManagerId}`}
+      height="0" 
+      width="0" 
+      style="display:none;visibility:hidden">
+    </iframe>
+  </noscript>
+)}
