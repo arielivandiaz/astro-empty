@@ -1,11 +1,14 @@
 ---
 import Base from "@/components/layout/Base.astro";
+import HomePage from "@/components/pages/HomePage.astro";
+import "@/styles/pages/index.css";
+import content from "@/data/index.en.json";
 
-const pageTitle = 'Test';
-const pageDescription = 'This is a test page.';
-
+if (import.meta.env.DEV) {
+  console.log("[pages/index.astro] ruta / (inglés por defecto)");
+}
 ---
 
-<Base title={pageTitle} description={pageDescription}>
-	asdasdasd
+<Base title={content.pageTitle} description={content.pageDescription}>
+  <HomePage t={content} />
 </Base>

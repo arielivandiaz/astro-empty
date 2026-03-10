@@ -6,8 +6,8 @@
  * usando la configuración desde src/config/seo.json
  */
 
-import { getContent } from "@/lib/utils/contentManager";
 import config from "@/config/config.json";
+import seoConfig from "@/config/seo.json";
 
 export interface Props {
   title?: string;
@@ -25,9 +25,6 @@ export interface Props {
     tags?: string[];
   };
 }
-
-// Cargar configuración SEO
-const seoConfig = await getContent("seo");
 
 // Props con valores por defecto
 const {

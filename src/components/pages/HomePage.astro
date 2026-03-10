@@ -1,0 +1,18 @@
+---
+interface Props {
+  t: {
+    pageTitle: string;
+    pageDescription: string;
+    heroTitle: string;
+    heroDescription: string;
+  };
+}
+const { t } = Astro.props;
+---
+
+<div class="page-index">
+  <div class="hero-section">
+    <h1 class="hero-title">{t.heroTitle}</h1>
+    <p class="hero-description">{t.heroDescription}</p>
+  </div>
+</div>

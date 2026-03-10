@@ -1,0 +1,19 @@
+/* Estilos dedicados a la página Index (/) - scoped bajo .page-index */
+
+.page-index .hero-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+}
+
+.page-index .hero-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.page-index .hero-description {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: #4b5563;
+}

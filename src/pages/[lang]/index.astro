@@ -1,0 +1,19 @@
+---
+import Base from "@/components/layout/Base.astro";
+import HomePage from "@/components/pages/HomePage.astro";
+import "@/styles/pages/index.css";
+import contentEn from "@/data/index.en.json";
+import contentEs from "@/data/index.es.json";
+
+const lang = Astro.params.lang ?? "en";
+const t = lang === "es" ? contentEs : contentEn;
+
+// Debug: ver en terminal al hacer request (solo en dev)
+if (import.meta.env.DEV) {
+  console.log("[pages/[lang]/index.astro] params:", Astro.params, "→ lang:", lang);
+}
+---
+
+<Base title={t.pageTitle} description={t.pageDescription}>
+  <HomePage t={t} />
+</Base>

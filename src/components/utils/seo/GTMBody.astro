@@ -6,10 +6,7 @@
  * cuando se usa Google Tag Manager
  */
 
-import { getContent } from "@/lib/utils/contentManager";
-
-// Cargar configuración SEO
-const seoConfig = await getContent("seo");
+import seoConfig from "@/config/seo.json";
 ---
 
 {seoConfig.analytics?.googleTagManagerId && (

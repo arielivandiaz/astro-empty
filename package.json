@@ -1,7 +1,7 @@
 {
   "name": "",
   "type": "module",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -19,11 +19,9 @@
     "@astrojs/mdx": "*",
     "@astrojs/react": "*",
     "@astrojs/sitemap": "*",
-    "@tailwindcss/vite": "*",
     "astro-auto-import": "*",
     "remark-collapse": "*",
     "remark-toc": "*",
-    "shiki": "*",
-    "tailwindcss": "*"
+    "shiki": "*"
   }
 }

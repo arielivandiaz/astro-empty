@@ -1,0 +1,83 @@
+---
+import Base from "@/components/layout/Base.astro";
+import Navbar from "@/components/Navbar.astro";
+import Map from "@/components/ui/Map.astro";
+
+const pageTitle = 'Test';
+const pageDescription = 'This is a test page.';
+
+// Configuración del navbar
+const navbarConfig = {
+	logo: "/images/logo.png",
+	logoAlt: "Finsy Logo",
+	siteName: "Finsy",
+	menuItems: [
+		{ 
+			label: "Products", 
+			href: "#products",
+			dropdown: [
+				{ label: "Product 1", href: "#product1" },
+				{ label: "Product 2", href: "#product2" },
+				{ label: "Product 3", href: "#product3" }
+			]
+		},
+		{ 
+			label: "Company", 
+			href: "#company",
+			dropdown: [
+				{ label: "About Us", href: "#about" },
+				{ label: "Team", href: "#team" },
+				{ label: "Careers", href: "#careers" }
+			]
+		},
+		{ label: "Features", href: "#features" },
+		{ label: "Pricing", href: "#pricing" },
+		{ 
+			label: "Support", 
+			href: "#support",
+			dropdown: [
+				{ label: "Documentation", href: "#docs" },
+				{ label: "Contact", href: "#contact" }
+			]
+		}
+	],
+	loginUrl: "#login",
+	ctaText: "Open account",
+	ctaUrl: "#open-account"
+};
+
+---
+
+<Base title={pageTitle} description={pageDescription}>
+	<Navbar {...navbarConfig} />
+	<div class="hero-section">
+		<h1 class="hero-title">Welcome to Finsy</h1>
+		<p class="hero-description">A modern web application</p>
+	</div>
+
+	<style>
+		.hero-section {
+			max-width: 1280px;
+			margin: 0 auto;
+			padding: 4rem 1rem;
+		}
+		.hero-title {
+			font-size: 2.25rem;
+			font-weight: 700;
+			color: #111827;
+		}
+		.hero-description {
+			margin-top: 1rem;
+			font-size: 1.125rem;
+			color: #4b5563;
+		}
+	</style>
+	
+	<Map  lat={40.4168} lng={-3.7038} zoom={14} height="500px" marker scrollZoom={true} />
+	<Map style="carto"  lat={40.4168} lng={-3.7038} zoom={14} height="500px" marker scrollZoom={false} />
+	<Map style="stadia-dark" height="450px" marker scrollZoom={false} />
+<Map style="toner" zoom={15} scrollZoom={false} />
+<Map style="carto-nolabels" height="300px" scrollZoom={true} />
+	
+
+</Base>
