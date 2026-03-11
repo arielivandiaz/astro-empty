@@ -1,17 +1,17 @@
 ---
 import Base from "@/components/layout/Base.astro";
-import HomePage from "@/components/pages/HomePage.astro";
+import HomePage from "@/components/pages/home/HomePage.astro";
 import "@/styles/pages/index.css";
+import { getStaticPathsForLang, getContentForLang } from "@/lib/languages";
 import contentEn from "@/data/index.en.json";
 import contentEs from "@/data/index.es.json";
 
-const lang = Astro.params.lang ?? "en";
-const t = lang === "es" ? contentEs : contentEn;
-
-// Debug: ver en terminal al hacer request (solo en dev)
-if (import.meta.env.DEV) {
-  console.log("[pages/[lang]/index.astro] params:", Astro.params, "→ lang:", lang);
+export function getStaticPaths() {
+  return getStaticPathsForLang();
 }
+
+const lang = Astro.params.lang;
+const t = getContentForLang(lang, { en: contentEn, es: contentEs });
 ---
 
 <Base title={t.pageTitle} description={t.pageDescription}>

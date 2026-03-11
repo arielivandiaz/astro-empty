@@ -1,0 +1,48 @@
+---
+import Base from "@/components/layout/Base.astro";
+import "@/styles/pages/404.css";
+import contentEn from "@/data/404.en.json";
+import contentEs from "@/data/404.es.json";
+
+const pathname = Astro.url.pathname;
+const isSpanish = pathname.startsWith("/es") || pathname.startsWith("/es/");
+const t = isSpanish ? contentEs : contentEn;
+const homeHref = isSpanish ? "/es" : "/";
+---
+
+<Base title={t.pageTitle} description={t.pageDescription} noindex={true}>
+  <div class="page-404" data-404-content data-i18n-es={JSON.stringify(contentEs)} data-i18n-en={JSON.stringify(contentEn)}>
+    <img
+      class="page-404__image"
+      src="/images/404.svg"
+      alt={t.imageAlt}
+      width="280"
+      height="224"
+    />
+    <h1 class="page-404__heading" data-404-heading>{t.heading}</h1>
+    <p class="page-404__message" data-404-message>{t.message}</p>
+    <a class="page-404__link" href={homeHref} data-404-back>{t.backHome}</a>
+  </div>
+
+  <script>
+    (function () {
+      const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+      const useSpanish = pathname.startsWith('/es') || pathname.startsWith('/es/');
+      if (!useSpanish) return;
+      const root = document.querySelector('[data-404-content]');
+      if (!root) return;
+      try {
+        const content = JSON.parse(root.getAttribute('data-i18n-es') || '{}');
+        const heading = root.querySelector('[data-404-heading]');
+        const message = root.querySelector('[data-404-message]');
+        const back = root.querySelector('[data-404-back]');
+        if (heading) heading.textContent = content.heading;
+        if (message) message.textContent = content.message;
+        if (back) {
+          back.textContent = content.backHome;
+          back.setAttribute('href', '/es');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</Base>

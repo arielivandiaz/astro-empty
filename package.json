@@ -1,7 +1,7 @@
 {
   "name": "",
   "type": "module",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -9,19 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.17.1",
-    "astro-font": "^1.1.0",
-    "marked": "^17.0.1",
-    "react": "*",
-    "react-dom": "*"
+    "astro": "^5.17.1"
   },
-  "devDependencies": {
-    "@astrojs/mdx": "*",
-    "@astrojs/react": "*",
-    "@astrojs/sitemap": "*",
-    "astro-auto-import": "*",
-    "remark-collapse": "*",
-    "remark-toc": "*",
-    "shiki": "*"
-  }
+  "devDependencies": {}
 }
