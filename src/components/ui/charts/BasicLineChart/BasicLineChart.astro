@@ -1,0 +1,45 @@
+---
+import "./BasicLineChart.css";
+---
+
+<article class="chart-card">
+  <h3>Basic Line</h3>
+  <div id="basic-line-chart" class="chart-card__mount" aria-label="Basic line chart"></div>
+</article>
+
+<script>
+  import ApexCharts from "apexcharts";
+  import type { ApexOptions } from "apexcharts";
+
+  const mount = document.getElementById("basic-line-chart");
+  if (mount) {
+    const options: ApexOptions = {
+      chart: { type: "area", height: 220, toolbar: { show: false } },
+      series: [{ name: "Visits", data: [120, 160, 140, 180, 220, 210, 260] }],
+      stroke: { curve: "smooth", width: 3.5, colors: ["#22d3ee"] },
+      fill: {
+        type: "gradient",
+        gradient: {
+          shade: "dark", type: "vertical", shadeIntensity: .2,
+          opacityFrom: .7, opacityTo: .06, stops: [0, 95, 100],
+          colorStops: [[
+            { offset: 0,   color: "#22d3ee", opacity: .75 },
+            { offset: 65,  color: "#3b82f6", opacity: .32 },
+            { offset: 100, color: "#8b5cf6", opacity: .08 },
+          ]],
+        },
+      },
+      markers: { size: 0, hover: { size: 6, sizeOffset: 3 } },
+      xaxis: { categories: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], labels: { style: { colors: "#9fb1d1" } } },
+      yaxis: { labels: { style: { colors: "#9fb1d1" } } },
+      grid: { borderColor: "rgba(148,163,184,.2)" },
+      theme: { mode: "dark" },
+      dataLabels: { enabled: false },
+      tooltip: {
+        theme: "dark", style: { fontSize: "12px" }, x: { show: true },
+        y: { formatter: (value: number) => `${value} visits (+12% vs prev)` },
+      },
+    };
+    new ApexCharts(mount as HTMLElement, options).render();
+  }
+</script>

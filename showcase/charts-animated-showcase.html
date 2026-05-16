@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Charts Showcase — Laguna Style</title>
+  <style>
+    :root {
+      --bg:        #050505;
+      --bg2:       #0a0a0a;
+      --border:    #1a1a1a;
+      --border2:   #222222;
+      --blue:      #2476ff;
+      --cyan:      #22d3ee;
+      --blue-rgb:  36, 118, 255;
+      --cyan-rgb:  34, 211, 238;
+      --text:      #cccccc;
+      --text-dim:  #555555;
+      --font-mono: 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 3rem 2rem 2rem;
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-dim);
+      font-size: 0.875rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .chart-cell {
+      background: var(--bg2);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-height: 340px;
+    }
+
+    .chart-cell.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .chart-label {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .chart-label h2 {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #fff;
+    }
+
+    .chart-label span {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      flex: 1;
+    }
+
+    .tide-wrapper {
+      display: flex;
+      gap: 2rem;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tide-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .tide-container {
+      position: relative;
+      width: 110px;
+      height: 140px;
+      border: 1px solid var(--border2);
+      overflow: hidden;
+      background: #060606;
+    }
+
+    .tide-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      flex: none;
+    }
+
+    .tide-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: #fff;
+      text-shadow: 0 0 12px rgba(0,0,0,0.8);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .tide-label {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      .chart-cell.full-width { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Animated Charts</h1>
+  <p>Laguna design system — dark canvas, wave physics, blue/cyan palette</p>
+</header>
+
+<div class="grid">
+
+  <!-- 1. Wave Area Chart -->
+  <div class="chart-cell">
+    <div class="chart-label">
+      <h2>Wave Area Chart</h2>
+      <span>Canvas · Bézier fill</span>
+    </div>
+    <canvas id="area-chart"></canvas>
+  </div>
+
+  <!-- 2. Oscilloscope Bars -->
+  <div class="chart-cell">
+    <div class="chart-label">
+      <h2>Oscilloscope Bars</h2>
+      <span>Canvas · Wave offset per bar</span>
+    </div>
+    <canvas id="osc-chart"></canvas>
+  </div>
+
+  <!-- 3. Tide Gauges -->
+  <div class="chart-cell">
+    <div class="chart-label">
+      <h2>Tide Gauge</h2>
+      <span>Canvas · Water fill + surface wave</span>
+    </div>
+    <div class="tide-wrapper" id="tide-wrapper">
+      <!-- built by JS -->
+    </div>
+  </div>
+
+  <!-- 4. Radial Ripple -->
+  <div class="chart-cell">
+    <div class="chart-label">
+      <h2>Radial Ripple</h2>
+      <span>Canvas · Sonar pulse rings</span>
+    </div>
+    <canvas id="radial-chart"></canvas>
+  </div>
+
+  <!-- 5. Horizon / Seismograph — full width -->
+  <div class="chart-cell full-width">
+    <div class="chart-label">
+      <h2>Horizon Scrolling</h2>
+      <span>Canvas · Real-time seismograph</span>
+    </div>
+    <canvas id="horizon-chart" style="min-height:160px;"></canvas>
+  </div>
+
+</div>
+
+<footer>Laguna Waves — Animated Charts Showcase · 2026</footer>
+
+<script>
+/* ─── Shared helpers ────────────────────────────────────────────── */
+
+const BLUE     = [36, 118, 255];
+const CYAN     = [34, 211, 238];
+const BG       = '#050505';
+const BG2      = '#0a0a0a';
+
+function rgba(rgb, a) { return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`; }
+function hex(rgb)     { return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; }
+
+function dpr(canvas) {
+  const ratio = window.devicePixelRatio || 1;
+  const rect  = canvas.getBoundingClientRect();
+  canvas.width  = rect.width  * ratio;
+  canvas.height = rect.height * ratio;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio, ratio);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+function onResize(canvas, fn) {
+  const ro = new ResizeObserver(() => fn());
+  ro.observe(canvas);
+  fn();
+}
+
+/* ─── 1. Wave Area Chart ────────────────────────────────────────── */
+(function() {
+  const canvas = document.getElementById('area-chart');
+
+  const DATA_SETS = [
+    { label: 'Revenue',  values: [42, 58, 51, 73, 68, 82, 79, 91, 85, 95, 88, 100], color: BLUE },
+    { label: 'Sessions', values: [30, 45, 39, 55, 61, 70, 66, 75, 71, 80, 78,  85], color: CYAN },
+  ];
+
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  let t = 0;
+  let raf;
+
+  function draw() {
+    const { ctx, w, h } = dpr(canvas);
+    const pad = { top: 20, right: 20, bottom: 32, left: 36 };
+    const cw = w - pad.left - pad.right;
+    const ch = h - pad.top  - pad.bottom;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // grid lines
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.top + ch * (1 - i / 4);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y);
+      ctx.lineTo(pad.left + cw, y);
+      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.font = '10px system-ui';
+      ctx.textAlign = 'right';
+      ctx.fillText((i * 25) + '%', pad.left - 6, y + 4);
+    }
+
+    // month labels
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.font = '10px system-ui';
+    const n = MONTHS.length;
+    for (let i = 0; i < n; i++) {
+      const x = pad.left + (i / (n - 1)) * cw;
+      ctx.fillText(MONTHS[i], x, h - pad.bottom + 16);
+    }
+
+    // datasets — back to front
+    DATA_SETS.slice().reverse().forEach(ds => {
+      const pts = ds.values.map((v, i) => ({
+        x: pad.left + (i / (n - 1)) * cw,
+        y: pad.top + ch * (1 - v / 100),
+      }));
+
+      // wave offset per point
+      const waved = pts.map((p, i) => ({
+        x: p.x,
+        y: p.y + Math.sin(t * 1.4 + i * 0.7) * 4 + Math.sin(t * 0.9 + i * 1.2) * 2,
+      }));
+
+      // fill
+      ctx.beginPath();
+      ctx.moveTo(waved[0].x, waved[0].y);
+      for (let i = 1; i < waved.length; i++) {
+        const prev = waved[i - 1], curr = waved[i];
+        const cpx = (prev.x + curr.x) / 2;
+        ctx.bezierCurveTo(cpx, prev.y, cpx, curr.y, curr.x, curr.y);
+      }
+      ctx.lineTo(waved[waved.length - 1].x, pad.top + ch);
+      ctx.lineTo(waved[0].x, pad.top + ch);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + ch);
+      grad.addColorStop(0,   rgba(ds.color, 0.22));
+      grad.addColorStop(0.6, rgba(ds.color, 0.06));
+      grad.addColorStop(1,   rgba(ds.color, 0));
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // stroke
+      ctx.beginPath();
+      ctx.moveTo(waved[0].x, waved[0].y);
+      for (let i = 1; i < waved.length; i++) {
+        const prev = waved[i - 1], curr = waved[i];
+        const cpx = (prev.x + curr.x) / 2;
+        ctx.bezierCurveTo(cpx, prev.y, cpx, curr.y, curr.x, curr.y);
+      }
+      ctx.strokeStyle = rgba(ds.color, 0.75);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // dots
+      waved.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = hex(ds.color);
+        ctx.fill();
+      });
+    });
+
+    t += 0.016;
+    raf = requestAnimationFrame(draw);
+  }
+
+  onResize(canvas, () => { cancelAnimationFrame(raf); draw(); });
+})();
+
+
+/* ─── 2. Oscilloscope Bars ──────────────────────────────────────── */
+(function() {
+  const canvas = document.getElementById('osc-chart');
+
+  const BARS = [
+    { label: 'API',    value: 0.82 },
+    { label: 'CDN',    value: 0.65 },
+    { label: 'DB',     value: 0.91 },
+    { label: 'Cache',  value: 0.48 },
+    { label: 'Queue',  value: 0.73 },
+    { label: 'Search', value: 0.59 },
+    { label: 'Auth',   value: 0.87 },
+    { label: 'Media',  value: 0.42 },
+  ];
+
+  let t = 0, raf;
+
+  function draw() {
+    const { ctx, w, h } = dpr(canvas);
+    const pad = { top: 16, right: 16, bottom: 36, left: 16 };
+    const cw  = w - pad.left - pad.right;
+    const ch  = h - pad.top  - pad.bottom;
+    const n   = BARS.length;
+    const gap = 8;
+    const bw  = (cw - gap * (n - 1)) / n;
+
+    ctx.clearRect(0, 0, w, h);
+
+    BARS.forEach((bar, i) => {
+      const osc   = bar.value + Math.sin(t * 2.2 + i * 0.8) * 0.06
+                              + Math.sin(t * 0.7 + i * 1.3) * 0.03;
+      const v     = Math.max(0.04, Math.min(1, osc));
+      const x     = pad.left + i * (bw + gap);
+      const bh    = ch * v;
+      const y     = pad.top + ch - bh;
+
+      // bar gradient
+      const grad = ctx.createLinearGradient(0, y, 0, y + bh);
+      grad.addColorStop(0,   rgba(CYAN, 0.9));
+      grad.addColorStop(0.4, rgba(BLUE, 0.8));
+      grad.addColorStop(1,   rgba(BLUE, 0.15));
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, bw, bh);
+
+      // crest glow
+      const glowH = 3;
+      const glow  = ctx.createLinearGradient(0, y - glowH, 0, y + 4);
+      glow.addColorStop(0, rgba(CYAN, 0));
+      glow.addColorStop(0.5, rgba(CYAN, 0.9));
+      glow.addColorStop(1, rgba(CYAN, 0));
+      ctx.fillStyle = glow;
+      ctx.fillRect(x - 1, y - glowH, bw + 2, glowH * 2);
+
+      // percentage text
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.font = '9px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText(Math.round(v * 100) + '%', x + bw / 2, y - 5);
+
+      // label
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.font = '10px system-ui';
+      ctx.fillText(bar.label, x + bw / 2, pad.top + ch + 20);
+
+      // baseline
+      ctx.fillStyle = rgba(BLUE, 0.15);
+      ctx.fillRect(x, pad.top + ch - 1, bw, 1);
+    });
+
+    t += 0.016;
+    raf = requestAnimationFrame(draw);
+  }
+
+  onResize(canvas, () => { cancelAnimationFrame(raf); draw(); });
+})();
+
+
+/* ─── 3. Tide Gauges ────────────────────────────────────────────── */
+(function() {
+  const GAUGES = [
+    { label: 'Uptime',    value: 0.997, color: BLUE },
+    { label: 'CPU',       value: 0.42,  color: CYAN },
+    { label: 'Memory',    value: 0.67,  color: BLUE },
+    { label: 'Disk',      value: 0.29,  color: CYAN },
+  ];
+
+  const wrapper = document.getElementById('tide-wrapper');
+
+  GAUGES.forEach(g => {
+    const card   = document.createElement('div');
+    card.className = 'tide-card';
+
+    const cont   = document.createElement('div');
+    cont.className = 'tide-container';
+
+    const cnv    = document.createElement('canvas');
+    cnv.className = 'tide-canvas';
+
+    const val    = document.createElement('div');
+    val.className = 'tide-value';
+    val.textContent = Math.round(g.value * 100) + '%';
+
+    const lbl    = document.createElement('div');
+    lbl.className = 'tide-label';
+    lbl.textContent = g.label;
+
+    cont.appendChild(cnv);
+    cont.appendChild(val);
+    card.appendChild(cont);
+    card.appendChild(lbl);
+    wrapper.appendChild(card);
+
+    let t = Math.random() * 100;
+
+    function draw() {
+      const ratio = window.devicePixelRatio || 1;
+      const rect  = cont.getBoundingClientRect();
+      const W     = rect.width;
+      const H     = rect.height;
+      cnv.width   = W * ratio;
+      cnv.height  = H * ratio;
+      const ctx   = cnv.getContext('2d');
+      ctx.scale(ratio, ratio);
+
+      ctx.clearRect(0, 0, W, H);
+
+      const fillY = H * (1 - g.value);
+
+      // water fill gradient
+      const grad = ctx.createLinearGradient(0, fillY, 0, H);
+      grad.addColorStop(0,   rgba(g.color, 0.55));
+      grad.addColorStop(0.5, rgba(g.color, 0.30));
+      grad.addColorStop(1,   rgba(g.color, 0.10));
+
+      // wave surface path
+      const segs  = 6;
+      const segW  = W / segs;
+
+      ctx.beginPath();
+      ctx.moveTo(0, fillY + Math.sin(t) * 4);
+
+      for (let s = 0; s < segs; s++) {
+        const x1 = s * segW;
+        const x2 = (s + 1) * segW;
+        const y1 = fillY + Math.sin(t + s * 1.1) * 4;
+        const y2 = fillY + Math.sin(t + (s + 1) * 1.1) * 4;
+        const mx = (x1 + x2) / 2;
+        ctx.bezierCurveTo(mx, y1, mx, y2, x2, y2);
+      }
+
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // surface line highlight
+      ctx.beginPath();
+      ctx.moveTo(0, fillY + Math.sin(t) * 4);
+      for (let s = 0; s < segs; s++) {
+        const x1 = s * segW;
+        const x2 = (s + 1) * segW;
+        const y1 = fillY + Math.sin(t + s * 1.1) * 4;
+        const y2 = fillY + Math.sin(t + (s + 1) * 1.1) * 4;
+        const mx = (x1 + x2) / 2;
+        ctx.bezierCurveTo(mx, y1, mx, y2, x2, y2);
+      }
+      ctx.strokeStyle = rgba(g.color, 0.8);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // foam bubbles
+      for (let b = 0; b < 5; b++) {
+        const bx = (Math.sin(t * 0.7 + b * 2.1) * 0.5 + 0.5) * W;
+        const by = fillY + Math.sin(t + b * 1.4) * 4
+                         + Math.sin(t * 0.5 + b) * 6;
+        ctx.beginPath();
+        ctx.arc(bx, by, 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(g.color, 0.6);
+        ctx.fill();
+      }
+
+      // scanlines overlay (subtle)
+      ctx.fillStyle = 'rgba(0,0,0,0.06)';
+      for (let y = 0; y < H; y += 3) {
+        ctx.fillRect(0, y, W, 1);
+      }
+
+      t += 0.022;
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  });
+})();
+
+
+/* ─── 4. Radial Ripple ──────────────────────────────────────────── */
+(function() {
+  const canvas = document.getElementById('radial-chart');
+
+  const METRICS = [
+    { label: 'Latency',    value: 0.72, color: BLUE  },
+    { label: 'Throughput', value: 0.88, color: CYAN  },
+    { label: 'Error rate', value: 0.15, color: BLUE  },
+  ];
+
+  const ripples = METRICS.map(() => []);
+  let t = 0, lastPulse = [0, 0, 0], raf;
+
+  function draw() {
+    const { ctx, w, h } = dpr(canvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const colW   = w / METRICS.length;
+    const radius = Math.min(colW, h) * 0.34;
+
+    METRICS.forEach((m, mi) => {
+      const cx = colW * mi + colW / 2;
+      const cy = h / 2;
+
+      // spawn ripples periodically
+      if (t - lastPulse[mi] > (1.2 + mi * 0.4)) {
+        ripples[mi].push({ r: 0, age: 0 });
+        lastPulse[mi] = t;
+      }
+
+      // update & draw ripples
+      ripples[mi] = ripples[mi].filter(rp => rp.age < 1);
+      ripples[mi].forEach(rp => {
+        rp.r   += 0.016 * radius * 2.4;
+        rp.age += 0.016 / 1.4;
+        const alpha = (1 - rp.age) * 0.25;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = rgba(m.color, alpha);
+        ctx.lineWidth   = 1;
+        ctx.stroke();
+      });
+
+      // arc track background
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, -Math.PI / 2, Math.PI * 2 - Math.PI / 2);
+      ctx.strokeStyle = rgba(m.color, 0.08);
+      ctx.lineWidth   = 8;
+      ctx.stroke();
+
+      // arc fill
+      const end = -Math.PI / 2 + Math.PI * 2 * m.value;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, -Math.PI / 2, end);
+      ctx.strokeStyle = rgba(m.color, 0.85);
+      ctx.lineWidth   = 8;
+      ctx.lineCap     = 'round';
+      ctx.stroke();
+
+      // crest dot
+      const dotX = cx + Math.cos(end) * radius;
+      const dotY = cy + Math.sin(end) * radius;
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 4, 0, Math.PI * 2);
+      ctx.fillStyle = hex(m.color);
+      ctx.fill();
+
+      // center value
+      ctx.fillStyle = '#ffffff';
+      ctx.font      = `bold ${Math.round(radius * 0.52)}px Georgia`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(Math.round(m.value * 100) + '%', cx, cy);
+
+      // label
+      ctx.fillStyle    = 'rgba(255,255,255,0.28)';
+      ctx.font         = '11px system-ui';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(m.label, cx, cy + radius + 22);
+    });
+
+    t += 0.016;
+    raf = requestAnimationFrame(draw);
+  }
+
+  onResize(canvas, () => { cancelAnimationFrame(raf); draw(); });
+})();
+
+
+/* ─── 5. Horizon Scrolling Chart ────────────────────────────────── */
+(function() {
+  const canvas  = document.getElementById('horizon-chart');
+  const HISTORY = 240;
+
+  const LINES = [
+    { label: 'req/s',    buf: [], base: 0.55, amp: 0.25, freq: 0.07, color: BLUE, phase: 0    },
+    { label: 'errors',   buf: [], base: 0.18, amp: 0.10, freq: 0.13, color: CYAN, phase: 1.5  },
+  ];
+
+  // seed buffers
+  for (let i = 0; i < HISTORY; i++) {
+    LINES.forEach(l => {
+      const v = l.base + Math.sin(i * l.freq + l.phase) * l.amp
+                       + (Math.random() - 0.5) * 0.05;
+      l.buf.push(Math.max(0, Math.min(1, v)));
+    });
+  }
+
+  let t = 0, raf;
+
+  function draw() {
+    const { ctx, w, h } = dpr(canvas);
+    const pad = { top: 20, right: 90, bottom: 28, left: 36 };
+    const cw  = w - pad.left - pad.right;
+    const ch  = h - pad.top  - pad.bottom;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // vertical time marks
+    for (let x = 0; x <= 4; x++) {
+      const px = pad.left + (x / 4) * cw;
+      ctx.beginPath();
+      ctx.moveTo(px, pad.top);
+      ctx.lineTo(px, pad.top + ch);
+      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      const secs = -Math.round((4 - x) * (HISTORY / 60));
+      ctx.fillStyle = 'rgba(255,255,255,0.15)';
+      ctx.font = '9px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText(secs + 's', px, pad.top + ch + 16);
+    }
+
+    // horizontal value marks
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.top + ch * (1 - i / 4);
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y);
+      ctx.lineTo(pad.left + cw, y);
+      ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    LINES.forEach((line, li) => {
+      // add new sample
+      const newV = line.base
+                 + Math.sin(t * line.freq * 60 + line.phase) * line.amp
+                 + (Math.random() - 0.5) * 0.04;
+      line.buf.push(Math.max(0, Math.min(1, newV)));
+      if (line.buf.length > HISTORY) line.buf.shift();
+
+      const n = line.buf.length;
+
+      // fill
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + ch * (1 - line.buf[0]));
+      for (let i = 1; i < n; i++) {
+        const x    = pad.left + (i / (HISTORY - 1)) * cw;
+        const xp   = pad.left + ((i - 1) / (HISTORY - 1)) * cw;
+        const y    = pad.top + ch * (1 - line.buf[i]);
+        const yp   = pad.top + ch * (1 - line.buf[i - 1]);
+        const cpx  = (xp + x) / 2;
+        ctx.bezierCurveTo(cpx, yp, cpx, y, x, y);
+      }
+      ctx.lineTo(pad.left + cw, pad.top + ch);
+      ctx.lineTo(pad.left, pad.top + ch);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + ch);
+      grad.addColorStop(0,   rgba(line.color, 0.20));
+      grad.addColorStop(1,   rgba(line.color, 0.02));
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // stroke
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top + ch * (1 - line.buf[0]));
+      for (let i = 1; i < n; i++) {
+        const x    = pad.left + (i / (HISTORY - 1)) * cw;
+        const xp   = pad.left + ((i - 1) / (HISTORY - 1)) * cw;
+        const y    = pad.top + ch * (1 - line.buf[i]);
+        const yp   = pad.top + ch * (1 - line.buf[i - 1]);
+        const cpx  = (xp + x) / 2;
+        ctx.bezierCurveTo(cpx, yp, cpx, y, x, y);
+      }
+      ctx.strokeStyle = rgba(line.color, 0.7);
+      ctx.lineWidth   = 1.5;
+      ctx.stroke();
+
+      // live dot at the right edge
+      const last  = line.buf[line.buf.length - 1];
+      const liveX = pad.left + cw;
+      const liveY = pad.top + ch * (1 - last);
+
+      ctx.beginPath();
+      ctx.arc(liveX, liveY, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = hex(line.color);
+      ctx.fill();
+
+      // pulse ring around live dot
+      const pulse = (Math.sin(t * 5 + li) * 0.5 + 0.5);
+      ctx.beginPath();
+      ctx.arc(liveX, liveY, 3.5 + pulse * 7, 0, Math.PI * 2);
+      ctx.strokeStyle = rgba(line.color, (1 - pulse) * 0.5);
+      ctx.lineWidth   = 1;
+      ctx.stroke();
+
+      // legend
+      ctx.fillStyle  = hex(line.color);
+      ctx.font       = '10px system-ui';
+      ctx.textAlign  = 'left';
+      ctx.fillText('●', liveX + 10, liveY + 4);
+      ctx.fillStyle  = 'rgba(255,255,255,0.45)';
+      ctx.fillText(line.label, liveX + 20, liveY + 4);
+    });
+
+    t += 0.016;
+    raf = requestAnimationFrame(draw);
+  }
+
+  onResize(canvas, () => { cancelAnimationFrame(raf); draw(); });
+})();
+</script>
+</body>
+</html>

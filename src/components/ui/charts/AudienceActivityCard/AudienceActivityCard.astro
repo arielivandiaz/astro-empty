@@ -1,0 +1,62 @@
+---
+import "./AudienceActivityCard.css";
+---
+
+<article class="poc-card" aria-label="Audience Online Activity demo">
+  <div class="poc-card__top">
+    <p class="poc-card__eyebrow">Audience Online Activity</p>
+    <p class="poc-card__metric">4,235</p>
+    <p class="poc-card__sub">Visiting now</p>
+  </div>
+
+  <div class="poc-card__chart-wrap">
+    <div id="audience-chart" class="poc-card__chart" aria-hidden="true"></div>
+  </div>
+
+  <aside class="revenue-card" aria-label="Revenue Summary">
+    <div class="revenue-card__head">
+      <h2>Revenue Summary</h2>
+      <span>Last 30 Days</span>
+    </div>
+    <ul class="revenue-card__list">
+      <li><span>Product Sales</span><strong>$12,900</strong></li>
+      <li><span>Development Service</span><strong>$9950</strong></li>
+      <li><span>Subscription</span><strong>$3700</strong></li>
+      <li><span>Digital Assets</span><strong>$3700</strong></li>
+    </ul>
+  </aside>
+</article>
+
+<script>
+  import ApexCharts from "apexcharts";
+  import type { ApexOptions } from "apexcharts";
+
+  const mount = document.getElementById("audience-chart");
+  if (mount) {
+    const options: ApexOptions = {
+      chart: { type: "area", height: 210, toolbar: { show: false }, sparkline: { enabled: true } },
+      series: [{ name: "Active", data: [32, 44, 58, 56, 50, 47, 49, 66, 98, 124, 140, 132] }],
+      stroke: { curve: "smooth", width: 3.5, colors: ["#ff4d9f"] },
+      fill: {
+        type: "gradient",
+        gradient: {
+          shadeIntensity: .2, opacityFrom: .58, opacityTo: .08, stops: [0, 90, 100],
+          colorStops: [[
+            { offset: 0,   color: "#7c3aed", opacity: .58 },
+            { offset: 45,  color: "#2563eb", opacity: .4 },
+            { offset: 75,  color: "#ff2d95", opacity: .26 },
+            { offset: 100, color: "#f973a8", opacity: .1 },
+          ]],
+        },
+      },
+      markers: { size: 0, hover: { size: 6, sizeOffset: 2 }, colors: ["#ffffff"], strokeColors: "#8b5cf6", strokeWidth: 3 },
+      tooltip: { enabled: true, theme: "dark", marker: { show: false }, y: { formatter: (value: number) => `${value.toFixed(1)}K Active (+22% peak)` } },
+      dataLabels: { enabled: false },
+      grid: { show: false },
+      xaxis: { labels: { show: false }, axisTicks: { show: false }, axisBorder: { show: false } },
+      yaxis: { show: false },
+    };
+    const chart = new ApexCharts(mount as HTMLElement, options);
+    chart.render();
+  }
+</script>

@@ -1,0 +1,274 @@
+---
+import BlogHomeFooter from "@/components/ui/blog/BlogHomeFooter/BlogHomeFooter.astro";
+import blogHomeEn from "@/data/blog-home.en.json";
+
+const footer = blogHomeEn.footer;
+
+const copy = {
+  en: {
+    code:        "404",
+    eyebrow:     "Page not found",
+    title:       "This article doesn't exist",
+    message:     "The post you're looking for may have moved or been deleted.",
+    redirect:    "Redirecting to the blog in",
+    seconds:     "seconds",
+    cta:         "Go to blog now",
+    blogHref:    "/en/blog",
+  },
+  es: {
+    code:        "404",
+    eyebrow:     "Página no encontrada",
+    title:       "Este artículo no existe",
+    message:     "El post que buscas puede haber cambiado de URL o sido eliminado.",
+    redirect:    "Redirigiendo al blog en",
+    seconds:     "segundos",
+    cta:         "Ir al blog ahora",
+    blogHref:    "/es/blog",
+  },
+};
+---
+
+<div class="blog-nf" id="blog-not-found" hidden>
+
+  <div class="blog-nf__scene">
+
+    <div class="blog-nf__center">
+
+      <!-- Countdown ring -->
+      <div class="blog-nf__ring" aria-hidden="true">
+        <svg class="blog-nf__ring-svg" viewBox="0 0 120 120">
+          <circle class="blog-nf__ring-track" cx="60" cy="60" r="54" />
+          <circle class="blog-nf__ring-fill" cx="60" cy="60" r="54" id="blog-nf-ring" />
+        </svg>
+        <span class="blog-nf__count" id="blog-nf-count">3</span>
+      </div>
+
+      <!-- Copy -->
+      <p class="blog-nf__eyebrow" id="blog-nf-eyebrow">{copy.en.eyebrow}</p>
+      <h1 class="blog-nf__title"   id="blog-nf-title">{copy.en.title}</h1>
+      <p class="blog-nf__message"  id="blog-nf-message">{copy.en.message}</p>
+
+      <p class="blog-nf__redirect" id="blog-nf-redirect">
+        {copy.en.redirect} <strong id="blog-nf-secs">3</strong> {copy.en.seconds}
+      </p>
+
+      <a class="blog-nf__cta" href="/en/blog" id="blog-nf-cta">
+        {copy.en.cta}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+
+    </div>
+  </div>
+
+  <BlogHomeFooter
+    brand={footer.brand}
+    columns={footer.columns}
+    social={footer.social}
+    copyright={footer.copyright}
+  />
+
+</div>
+
+<script define:vars={{ copy }}>
+  (function () {
+    const el = document.getElementById("blog-not-found");
+    if (!el) return;
+
+    /* ── Language detection ── */
+    const lang = window.location.pathname.startsWith("/es") ? "es" : "en";
+    const t = copy[lang];
+
+    /* ── Show this section, hide general 404 ── */
+    const general = document.getElementById("general-404");
+    if (general) general.hidden = true;
+    el.hidden = false;
+
+    /* ── Localise copy ── */
+    const set = (id, val) => { const n = document.getElementById(id); if (n) n.textContent = val; };
+    set("blog-nf-eyebrow",  t.eyebrow);
+    set("blog-nf-title",    t.title);
+    set("blog-nf-message",  t.message);
+    set("blog-nf-count",    "3");
+    set("blog-nf-secs",     "3");
+
+    const ctaEl = document.getElementById("blog-nf-cta");
+    const redirectEl = document.getElementById("blog-nf-redirect");
+    if (ctaEl) {
+      ctaEl.textContent = t.cta;
+      ctaEl.setAttribute("href", t.blogHref);
+    }
+    if (redirectEl) {
+      redirectEl.innerHTML =
+        `${t.redirect} <strong id="blog-nf-secs">3</strong> ${t.seconds}`;
+    }
+
+    /* ── Ring animation ── */
+    const TOTAL = 3;
+    const ring = document.getElementById("blog-nf-ring");
+    const circumference = 2 * Math.PI * 54; // r = 54
+    if (ring) {
+      ring.style.strokeDasharray  = String(circumference);
+      ring.style.strokeDashoffset = "0";
+    }
+
+    /* ── Countdown ── */
+    let remaining = TOTAL;
+    const tick = () => {
+      remaining -= 1;
+      set("blog-nf-count", String(remaining));
+      set("blog-nf-secs",  String(remaining));
+      if (ring) {
+        const progress = (TOTAL - remaining) / TOTAL;
+        ring.style.strokeDashoffset = String(circumference * progress);
+      }
+      if (remaining <= 0) {
+        window.location.href = t.blogHref;
+      }
+    };
+
+    const timer = setInterval(tick, 1000);
+
+    /* Cancel redirect if user clicks "go now" */
+    if (ctaEl) {
+      ctaEl.addEventListener("click", () => clearInterval(timer));
+    }
+  })();
+</script>
+
+<style>
+  .blog-nf {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(
+      to bottom,
+      #2476ff 0%,
+      #0d3fcc 30%,
+      #061a6e 65%,
+      #040e3a 100%
+    );
+  }
+
+  /* ── Main scene ─────────────────────────────────── */
+  .blog-nf__scene {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 1.5rem;
+  }
+
+  .blog-nf__center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 540px;
+  }
+
+  /* ── Countdown ring ──────────────────────────────── */
+  .blog-nf__ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 2.5rem;
+  }
+
+  .blog-nf__ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .blog-nf__ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 6;
+  }
+
+  .blog-nf__ring-fill {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.9s linear;
+  }
+
+  .blog-nf__count {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.25rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.04em;
+  }
+
+  /* ── Copy ────────────────────────────────────────── */
+  .blog-nf__eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 0.75rem;
+  }
+
+  .blog-nf__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 1rem;
+  }
+
+  .blog-nf__message {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+    margin: 0 0 1.75rem;
+  }
+
+  .blog-nf__redirect {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0 0 1.5rem;
+  }
+
+  .blog-nf__redirect strong {
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 700;
+  }
+
+  /* ── CTA button ──────────────────────────────────── */
+  .blog-nf__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    border-radius: 9999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
+  }
+
+  .blog-nf__cta:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.6);
+    gap: 0.75rem;
+  }
+</style>

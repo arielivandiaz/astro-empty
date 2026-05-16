@@ -1,0 +1,29 @@
+---
+import "./InputText.css";
+
+export type InputTextVariant = "surface" | "muted" | "onDark" | "search";
+export type InputTextSize = "sm" | "md" | "lg";
+
+type NativeInput = astroHTML.JSX.InputHTMLAttributes;
+
+export interface Props extends Omit<NativeInput, "class" | "size"> {
+  variant?: InputTextVariant;
+  fieldSize?: InputTextSize;
+  class?: string;
+}
+
+const rawProps = Astro.props as Props;
+const {
+  variant = "surface",
+  fieldSize = "md",
+  class: className,
+  type = "text",
+  ...rest
+} = rawProps;
+---
+
+<input
+  type={type}
+  class:list={["ui-input", `ui-input--${variant}`, `ui-input--sz-${fieldSize}`, className]}
+  {...rest}
+/>

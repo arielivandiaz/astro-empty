@@ -1,0 +1,220 @@
+---
+import Base from "@/components/layout/Base.astro";
+import HeroSection from "@/components/ui/sections/HeroSection/HeroSection.astro";
+import SplitSection from "@/components/ui/sections/SplitSection/SplitSection.astro";
+import FeaturesSection from "@/components/ui/sections/FeaturesSection/FeaturesSection.astro";
+import TestimonialsSection from "@/components/ui/sections/TestimonialsSection/TestimonialsSection.astro";
+import PricingSection from "@/components/ui/sections/PricingSection/PricingSection.astro";
+import CtaSection from "@/components/ui/sections/CtaSection/CtaSection.astro";
+import LogosSection from "@/components/ui/sections/LogosSection/LogosSection.astro";
+---
+
+<Base
+  title="Sections Showcase"
+  description="Landing page section components built with the colocation pattern and design tokens."
+  lang="en"
+>
+
+  <!-- ① HERO -->
+  <HeroSection
+    badge="New in v2.0"
+    title="Build landing pages"
+    titleHighlight="10× faster."
+    description="A complete library of modern, accessible, and fully customizable landing page sections. Drop them in, pass your data, done."
+    ctaPrimary={{ label: "Get started free", href: "#pricing" }}
+    ctaSecondary={{ label: "See all sections", href: "#features" }}
+    imageSrc="https://placehold.co/560x460/e0f2fe/0ea5e9?text=Hero+Visual"
+    imageAlt="Product preview"
+    stats={[
+      { value: "7+", label: "Section types" },
+      { value: "100%", label: "Token-driven" },
+      { value: "A11y", label: "WCAG AA" },
+    ]}
+  />
+
+  <!-- ② LOGOS BAR -->
+  <LogosSection
+    label="Trusted by teams at"
+    logos={[
+      { name: "Vercel",    src: "https://placehold.co/120x36/f0f9ff/94a3b8?text=Vercel" },
+      { name: "Netlify",   src: "https://placehold.co/120x36/f0f9ff/94a3b8?text=Netlify" },
+      { name: "Astro",     src: "https://placehold.co/120x36/f0f9ff/94a3b8?text=Astro" },
+      { name: "Supabase",  src: "https://placehold.co/120x36/f0f9ff/94a3b8?text=Supabase" },
+      { name: "PlanetScale", src: "https://placehold.co/120x36/f0f9ff/94a3b8?text=PlanetScale" },
+    ]}
+  />
+
+  <!-- ③ FEATURES GRID -->
+  <FeaturesSection
+    id="features"
+    badge="Why choose us"
+    title="Everything you need to ship faster"
+    description="Production-ready components built on design tokens. Change one value, update the entire system."
+    columns={3}
+    background="muted"
+    features={[
+      {
+        icon: "⚡",
+        title: "Design Tokens",
+        description: "Every color, space, font and shadow lives in one CSS file. Update the whole system in seconds.",
+        tag: "Core",
+      },
+      {
+        icon: "🧩",
+        title: "Colocation Pattern",
+        description: "Each component ships with its own .astro, .css and .ts — nothing scattered across the project.",
+      },
+      {
+        icon: "♿",
+        title: "Accessible by Default",
+        description: "WCAG AA contrast, keyboard navigation, focus rings, aria labels and reduced-motion support baked in.",
+      },
+      {
+        icon: "📐",
+        title: "Responsive",
+        description: "Mobile-first layouts that work at 375px, 768px, 1024px and 1440px without extra effort.",
+      },
+      {
+        icon: "🎨",
+        title: "Theme-Ready",
+        description: "Light and dark mode out of the box. Swap --color-* tokens to match any brand in minutes.",
+      },
+      {
+        icon: "🚀",
+        title: "Astro Native",
+        description: "Zero JS by default. Scripts are extracted and loaded only when the component needs interactivity.",
+      },
+    ]}
+  />
+
+  <!-- ④ SPLIT — text left, image right -->
+  <SplitSection
+    badge="How it works"
+    title="One token to rule them all"
+    description="Edit _tokens.css and every component updates automatically — buttons, cards, badges, shadows, gradients. No hunting for hardcoded values."
+    imagePosition="right"
+    imageSrc="https://placehold.co/560x460/e0f2fe/0ea5e9?text=Token+System"
+    imageAlt="Design tokens diagram"
+    background="default"
+    features={[
+      { icon: "🎯", title: "Single source of truth", description: "All values in src/styles/_tokens.css — fonts, colors, gradients, spacing." },
+      { icon: "🔗", title: "CSS custom properties", description: "Components inherit tokens via var(). No framework, no build step needed." },
+      { icon: "🌓", title: "Dark mode included", description: "Override semantic aliases under [data-theme='dark'] — palette stays intact." },
+    ]}
+    cta={{ label: "Read the docs", href: "#" }}
+  />
+
+  <!-- ⑤ SPLIT — image left, text right -->
+  <SplitSection
+    badge="Colocation pattern"
+    title="Every file belongs to its component"
+    description="ComponentName.astro + ComponentName.css + ComponentName.ts in the same folder. No more searching across the project to find a style."
+    imagePosition="left"
+    imageSrc="https://placehold.co/560x460/0c4a6e/38bdf8?text=File+Structure"
+    imageAlt="Colocation file structure"
+    background="muted"
+    features={[
+      { icon: "📦", title: "Self-contained", description: "Move or delete a component and all its files move with it." },
+      { icon: "✂️", title: "Easy extraction", description: "Use astro-extract-css or astro-extract-script skills to split any monolithic file." },
+    ]}
+    cta={{ label: "See the skills", href: "#" }}
+  />
+
+  <!-- ⑥ TESTIMONIALS -->
+  <TestimonialsSection
+    badge="Social proof"
+    title="Loved by developers"
+    description="Teams that ship landing pages without fighting their component library."
+    background="default"
+    testimonials={[
+      {
+        quote: "The design token system alone saved us two weeks of refactoring. We updated our brand colors in 30 seconds.",
+        author: "Sara M.",
+        role: "Frontend Lead",
+        company: "Acme Inc.",
+        rating: 5,
+      },
+      {
+        quote: "Colocation makes code reviews so much faster. Everything a component needs is right there in one folder.",
+        author: "Diego R.",
+        role: "Senior Engineer",
+        company: "BuildCo",
+        rating: 5,
+      },
+      {
+        quote: "Accessibility out of the box is a huge win. We passed our WCAG audit without any extra work.",
+        author: "Priya K.",
+        role: "Product Designer",
+        company: "Launchpad",
+        rating: 5,
+      },
+    ]}
+  />
+
+  <!-- ⑦ PRICING -->
+  <PricingSection
+    id="pricing"
+    badge="Pricing"
+    title="Simple, transparent pricing"
+    description="Start free. Upgrade when you need more. Cancel anytime."
+    background="muted"
+    plans={[
+      {
+        name: "Starter",
+        price: "$0",
+        period: "month",
+        description: "Perfect for personal projects and prototypes.",
+        cta: { label: "Get started free", href: "#" },
+        features: [
+          { label: "All 7 section types", included: true },
+          { label: "Design token system", included: true },
+          { label: "Light & dark mode", included: true },
+          { label: "Priority support", included: false },
+          { label: "Custom branding kit", included: false },
+        ],
+      },
+      {
+        name: "Pro",
+        price: "$29",
+        period: "month",
+        description: "For teams shipping production landing pages.",
+        highlighted: true,
+        badge: "Most popular",
+        cta: { label: "Start free trial", href: "#" },
+        features: [
+          { label: "All 7 section types", included: true },
+          { label: "Design token system", included: true },
+          { label: "Light & dark mode", included: true },
+          { label: "Priority support", included: true },
+          { label: "Custom branding kit", included: true },
+        ],
+      },
+      {
+        name: "Enterprise",
+        price: "$99",
+        period: "month",
+        description: "Dedicated support and custom component development.",
+        cta: { label: "Contact sales", href: "#" },
+        features: [
+          { label: "Everything in Pro", included: true },
+          { label: "Custom components", included: true },
+          { label: "SLA guarantee", included: true },
+          { label: "Dedicated Slack channel", included: true },
+          { label: "White-label license", included: true },
+        ],
+      },
+    ]}
+  />
+
+  <!-- ⑧ CTA FINAL -->
+  <CtaSection
+    badge="Ready to ship?"
+    title="Start building your landing page today."
+    description="No credit card required. Set up in under 5 minutes with the astro-new-component skill."
+    ctaPrimary={{ label: "Get started free", href: "#" }}
+    ctaSecondary={{ label: "Browse sections", href: "#features" }}
+    note="Free forever for personal projects."
+    variant="gradient"
+  />
+
+</Base>

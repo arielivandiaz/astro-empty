@@ -1,0 +1,36 @@
+---
+import "./NewsletterSubscribe.css";
+import Button from "@/components/ui/buttons/Button/Button.astro";
+import InputText from "@/components/ui/inputs/InputText/InputText.astro";
+import type { NewsletterFormBaseProps } from "../newsletter-types";
+import { newsletterDefaultCopy } from "../newsletter-types";
+
+export interface Props extends NewsletterFormBaseProps {}
+
+const {
+  action, method = "post",
+  title = newsletterDefaultCopy.title,
+  description = newsletterDefaultCopy.description,
+  emailLabel = newsletterDefaultCopy.emailLabel,
+  emailPlaceholder = newsletterDefaultCopy.emailPlaceholder,
+  submitLabel = newsletterDefaultCopy.submitLabel,
+  emailFieldName = newsletterDefaultCopy.emailFieldName,
+} = Astro.props as Props;
+
+const formId = `newsletter-form-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<section class="newsletter-cta" aria-labelledby={`${formId}-title`}>
+  <div class="newsletter-cta__inner">
+    <h2 class="newsletter-cta__title" id={`${formId}-title`}>{title}</h2>
+    {description ? <p class="newsletter-cta__desc">{description}</p> : null}
+
+    <form class="newsletter-cta__form" method={method} {...(action ? { action } : {})}>
+      <label class="newsletter-cta__label" for={`${formId}-email`}>
+        <span class="newsletter-cta__label-text">{emailLabel}</span>
+        <InputText id={`${formId}-email`} variant="surface" fieldSize="md" type="email" name={emailFieldName} placeholder={emailPlaceholder} autocomplete="email" inputmode="email" required />
+      </label>
+      <Button variant="primary" size="md" type="submit">{submitLabel}</Button>
+    </form>
+  </div>
+</section>

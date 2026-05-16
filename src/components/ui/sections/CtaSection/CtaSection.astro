@@ -1,0 +1,46 @@
+---
+import "./CtaSection.css";
+
+export interface Props {
+  badge?: string;
+  title: string;
+  description?: string;
+  ctaPrimary: { label: string; href: string };
+  ctaSecondary?: { label: string; href: string };
+  note?: string;
+  variant?: "gradient" | "dark" | "split";
+}
+
+const {
+  badge,
+  title,
+  description,
+  ctaPrimary,
+  ctaSecondary,
+  note,
+  variant = "gradient",
+} = Astro.props;
+---
+
+<section class:list={["cta-section", `cta-section--${variant}`]}>
+  <div class="cta-section__container">
+    <div class="cta-section__content">
+      {badge && <span class="cta-section__badge">{badge}</span>}
+      <h2 class="cta-section__title">{title}</h2>
+      {description && <p class="cta-section__description">{description}</p>}
+
+      <div class="cta-section__actions">
+        <a href={ctaPrimary.href} class="cta-section__btn cta-section__btn--primary">
+          {ctaPrimary.label}
+        </a>
+        {ctaSecondary && (
+          <a href={ctaSecondary.href} class="cta-section__btn cta-section__btn--ghost">
+            {ctaSecondary.label}
+          </a>
+        )}
+      </div>
+
+      {note && <p class="cta-section__note">{note}</p>}
+    </div>
+  </div>
+</section>

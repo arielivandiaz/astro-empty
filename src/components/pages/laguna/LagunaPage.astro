@@ -1,0 +1,138 @@
+---
+import LagunaNavbar from "@/components/ui/sections/LagunaNavbar/LagunaNavbar.astro";
+import LagunaHero from "@/components/ui/sections/LagunaHero/LagunaHero.astro";
+import LagunaStats from "@/components/ui/sections/LagunaStats/LagunaStats.astro";
+import FeaturesSection from "@/components/ui/sections/FeaturesSection/FeaturesSection.astro";
+import TestimonialsSection from "@/components/ui/sections/TestimonialsSection/TestimonialsSection.astro";
+import CtaSection from "@/components/ui/sections/CtaSection/CtaSection.astro";
+---
+
+<div class="laguna-page">
+
+  <!-- 0. Sticky dark navbar -->
+  <LagunaNavbar />
+
+  <!-- 1. Hero — full-mesh background, terminal badge, large headline -->
+  <LagunaHero />
+
+  <!-- 2. Métricas clave -->
+  <LagunaStats />
+
+  <!-- 3. Servicios — FeaturesSection con override dark -->
+  <div class="laguna-dark-wrap">
+    <FeaturesSection
+      badge="Lo que hacemos"
+      title="Infraestructura que escala contigo"
+      description="Cada solución está diseñada para crecer con tu negocio, sin fricciones y sin techo."
+      columns={3}
+      background="default"
+      features={[
+        {
+          icon: "☁️",
+          title: "Arquitectura Cloud",
+          description: "Diseñamos y migramos tu infraestructura a AWS, GCP o Azure con zero-downtime y costos optimizados.",
+          tag: "Core",
+        },
+        {
+          icon: "⚡",
+          title: "Performance Engineering",
+          description: "Identificamos y eliminamos cuellos de botella. Latencia reducida, throughput multiplicado.",
+        },
+        {
+          icon: "🔒",
+          title: "Seguridad & Compliance",
+          description: "SOC 2, ISO 27001, PCI DSS. Blindamos tu stack para que puedas crecer con confianza.",
+        },
+        {
+          icon: "🔄",
+          title: "DevOps & CI/CD",
+          description: "Pipelines automatizados, despliegues sin miedo y rollbacks instantáneos cuando los necesitás.",
+        },
+        {
+          icon: "📊",
+          title: "Observabilidad 24/7",
+          description: "Monitoreo proactivo, alertas inteligentes y on-call dedicado. Nos enteramos antes que vos.",
+        },
+        {
+          icon: "🚀",
+          title: "Escalabilidad Horizontal",
+          description: "De 100 a 10 millones de usuarios sin reescribir tu arquitectura. Eso es hyper-growth.",
+        },
+      ]}
+    />
+  </div>
+
+  <!-- 4. Por qué Laguna — diferenciadores -->
+  <div class="laguna-dark-wrap laguna-dark-wrap--alt">
+    <FeaturesSection
+      badge="Nuestra ventaja"
+      title="Por qué las empresas de hyper-growth nos eligen"
+      columns={2}
+      background="muted"
+      features={[
+        {
+          icon: "🎯",
+          title: "Enfoque en resultados de negocio",
+          description: "No somos un proveedor de horas. Somos socios. Nuestro éxito está alineado con el tuyo: facturamos sobre outcomes, no tareas.",
+        },
+        {
+          icon: "🧠",
+          title: "Equipo senior desde el día uno",
+          description: "Sin juniors aprendiendo a tu costa. Cada proyecto es liderado por architects con +8 años en sistemas de alta disponibilidad.",
+        },
+        {
+          icon: "⏱️",
+          title: "Time-to-value en semanas, no meses",
+          description: "Metodología probada: assessment en 5 días, roadmap en semana 1, primeras mejoras medibles en el mes 1.",
+        },
+        {
+          icon: "🌎",
+          title: "Expertise en el mercado latam",
+          description: "Entendemos las restricciones regulatorias, la infraestructura bancaria y los patrones de tráfico únicos de la región.",
+        },
+      ]}
+    />
+  </div>
+
+  <!-- 5. Testimonios — background dark nativo -->
+  <TestimonialsSection
+    badge="Lo que dicen nuestros clientes"
+    title="Empresas que cruzaron el umbral del hyper-growth"
+    background="dark"
+    testimonials={[
+      {
+        quote: "En 6 meses pasamos de 50k a 2M de usuarios activos sin un solo incidente crítico. El equipo de Laguna fue clave en ese salto.",
+        author: "Sebastián Morales",
+        role: "CTO",
+        company: "Nexo Fintech",
+        rating: 5,
+      },
+      {
+        quote: "Redujeron nuestra latencia promedio un 73% y bajaron los costos de infra un 40%. Números que parecían imposibles antes de trabajar con ellos.",
+        author: "Valentina Cruz",
+        role: "VP of Engineering",
+        company: "MercaData",
+        rating: 5,
+      },
+      {
+        quote: "Lo que más valoro es la transparencia. Sabemos exactamente qué está pasando en nuestra infra en todo momento. Eso no tiene precio.",
+        author: "Diego Ríos",
+        role: "CEO",
+        company: "Stackly",
+        rating: 5,
+      },
+    ]}
+  />
+
+  <!-- 6. CTA final — dark variant -->
+  <CtaSection
+    badge="¿Listo para crecer?"
+    title="Tu próxima etapa de crecimiento empieza acá"
+    description="Agendá una sesión de diagnóstico gratuita con nuestros architects. En 60 minutos identificamos los mayores riesgos y oportunidades de tu stack actual."
+    variant="dark"
+    ctaPrimary={{ label: "Agendar diagnóstico gratuito", href: "#contacto" }}
+    ctaSecondary={{ label: "Ver casos de éxito", href: "#casos" }}
+    note="Sin compromisos. Sin ventas de hora. Solo valor desde el primer contacto."
+  />
+
+</div>

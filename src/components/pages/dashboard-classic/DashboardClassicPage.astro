@@ -1,0 +1,69 @@
+---
+import FocusSidebar from "@/components/ui/dashboard-classic/FocusSidebar/FocusSidebar.astro";
+import FocusTopBar from "@/components/ui/dashboard-classic/FocusTopBar/FocusTopBar.astro";
+import FocusProgressHero from "@/components/ui/dashboard-classic/FocusProgressHero/FocusProgressHero.astro";
+import FocusTaskList from "@/components/ui/dashboard-classic/FocusTaskList/FocusTaskList.astro";
+import FocusQuickAdd from "@/components/ui/dashboard-classic/FocusQuickAdd/FocusQuickAdd.astro";
+import FocusFab from "@/components/ui/dashboard-classic/FocusFab/FocusFab.astro";
+import type {
+  FocusNavItem,
+  FocusTaskItem,
+  FocusThemeMode,
+} from "@/components/ui/dashboard-classic/classic-types";
+
+export interface Props {
+  theme?: FocusThemeMode;
+  boardTitle?: string;
+  boardSubtitle?: string;
+  navItems: FocusNavItem[];
+  tasks: FocusTaskItem[];
+  completedCount: number;
+  totalCount: number;
+  streakLabel?: string;
+  apiSource?: string;
+  fetchedAt?: string;
+}
+
+const {
+  theme = "dark",
+  boardTitle = "Classic Dashboard",
+  boardSubtitle = "Productivity Dashboard",
+  navItems,
+  tasks,
+  completedCount,
+  totalCount,
+  streakLabel = "Streak: 12 Days",
+  apiSource,
+  fetchedAt,
+} = Astro.props as Props;
+---
+
+<section class="classic-dashboard-page" data-theme={theme}>
+  <FocusSidebar title={boardTitle} subtitle={boardSubtitle} navItems={navItems} theme={theme} />
+  <div class="classic-dashboard-main">
+    <FocusTopBar navItems={navItems} theme={theme} />
+    <FocusProgressHero completed={completedCount} total={totalCount} streakLabel={streakLabel} theme={theme} />
+    {apiSource && (
+      <section class="classic-dashboard-api">
+        <p><strong>API</strong> Mock backend connected</p>
+        <p>Source: <code>{apiSource}</code></p>
+        {fetchedAt && <p>Fetched: {new Date(fetchedAt).toLocaleString()}</p>}
+      </section>
+    )}
+    <FocusTaskList tasks={tasks} theme={theme} />
+    <FocusQuickAdd theme={theme} />
+  </div>
+  <FocusFab theme={theme} />
+</section>
+
+<style>
+  .classic-dashboard-page { --ff-bg:#09090b; min-height:100dvh; background:var(--ff-bg); color:#f4f4f5; }
+  .classic-dashboard-page[data-theme="light"] { --ff-bg:#f4f5fb; color:#111827; }
+  .classic-dashboard-main { margin-left:18rem; min-height:100dvh; padding:0 2.5rem 7rem; }
+  .classic-dashboard-api { margin-top: 1rem; border: 1px dashed rgba(124, 58, 237, 0.42); border-radius: 10px; padding: 0.65rem 0.8rem; background: color-mix(in srgb, #7c3aed 10%, transparent); }
+  .classic-dashboard-api p { margin: 0.1rem 0; font-size: 0.78rem; color: #c9c6d9; }
+  .classic-dashboard-api code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  .classic-dashboard-page[data-theme="light"] .classic-dashboard-api { background: color-mix(in srgb, #7c3aed 8%, #ffffff); border-color: rgba(124, 58, 237, 0.28); }
+  .classic-dashboard-page[data-theme="light"] .classic-dashboard-api p { color: #4b5563; }
+  @media (max-width:1024px){ .classic-dashboard-main{ margin-left:0; padding:0 1rem 7rem; } }
+</style>

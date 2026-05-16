@@ -1,0 +1,9 @@
+---
+import "./FocusFab.css";
+import type { FocusThemeMode } from "@/lib/types/components";
+
+export interface Props { theme?: FocusThemeMode; }
+const { theme = "dark" } = Astro.props as Props;
+---
+
+<button class="focus-fab" data-theme={theme} type="button" aria-label="Create task">＋</button>

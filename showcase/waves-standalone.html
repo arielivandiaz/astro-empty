@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waves Standalone</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --wave: #2476ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+    }
+
+    .stage {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    svg {
+      width: min(1400px, 100vw);
+      height: auto;
+      display: block;
+    }
+
+    .wave {
+      fill: none;
+      stroke: var(--wave);
+      vector-effect: non-scaling-stroke;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Patron de olas">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Waves">
+      <rect width="1200" height="800" fill="#050505" />
+
+      <path class="wave" d="M0,560 C200,500 400,620 600,560 C800,500 1000,620 1200,560" stroke-width="1.5" opacity="0.5" />
+      <path class="wave" d="M0,590 C200,530 400,650 600,590 C800,530 1000,650 1200,590" stroke-width="1" opacity="0.35" />
+      <path class="wave" d="M0,615 C200,560 400,670 600,615 C800,560 1000,670 1200,615" stroke-width="0.8" opacity="0.22" />
+      <path class="wave" d="M0,635 C200,590 400,680 600,635 C800,590 1000,680 1200,635" stroke-width="0.6" opacity="0.14" />
+    </svg>
+  </main>
+</body>
+</html>

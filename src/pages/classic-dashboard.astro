@@ -1,0 +1,26 @@
+---
+import Base from "@/components/layout/Base.astro";
+import DashboardClassicPage from "@/components/pages/dashboard-classic/DashboardClassicPage.astro";
+import type { FocusThemeMode } from "@/components/ui/dashboard-classic/classic-types";
+import { getTodoBoard } from "@/api/todoBoards";
+
+const pageTitle = "Classic Dashboard";
+const pageDescription = "Classic dashboard with modular reusable components.";
+const themeMode: FocusThemeMode = "dark";
+const board = await getTodoBoard("classic");
+---
+
+<Base title={pageTitle} description={pageDescription}>
+  <DashboardClassicPage
+    theme={themeMode}
+    boardTitle={board.title}
+    boardSubtitle={board.subtitle}
+    navItems={board.navItems}
+    tasks={board.tasks}
+    completedCount={board.completedCount}
+    totalCount={board.totalCount}
+    streakLabel={board.streakLabel}
+    apiSource={board.apiSource}
+    fetchedAt={board.fetchedAt}
+  />
+</Base>

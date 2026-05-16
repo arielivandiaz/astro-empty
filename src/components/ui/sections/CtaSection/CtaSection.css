@@ -1,0 +1,175 @@
+.cta-section {
+  padding: var(--section-py) var(--container-px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Variants */
+.cta-section--gradient {
+  background: var(--gradient-primary);
+}
+
+.cta-section--dark {
+  background: var(--gradient-dark);
+}
+
+.cta-section--split {
+  background: var(--color-bg-surface);
+}
+
+/* Decorative blobs */
+.cta-section--gradient::before,
+.cta-section--dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 80% at 10% 50%, rgb(255 255 255 / 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 90% 50%, rgb(249 115 22 / 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cta-section--split::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--gradient-dark);
+}
+
+.cta-section__container {
+  max-width: var(--container-lg);
+  margin: 0 auto;
+  position: relative;
+}
+
+.cta-section__content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* Badge */
+.cta-section__badge {
+  display: inline-flex;
+  padding: var(--badge-py) var(--badge-px);
+  background: rgb(255 255 255 / 0.15);
+  color: var(--color-neutral-0);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--badge-radius);
+  font-family: var(--font-heading);
+  font-size: var(--badge-fs);
+  font-weight: var(--badge-weight);
+  letter-spacing: var(--badge-tracking);
+  text-transform: uppercase;
+}
+
+.cta-section--split .cta-section__badge {
+  background: rgb(14 165 233 / 0.08);
+  color: var(--color-primary);
+  border-color: rgb(14 165 233 / 0.2);
+}
+
+/* Title */
+.cta-section__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-inverted);
+  max-width: 16ch;
+}
+
+.cta-section--split .cta-section__title { color: var(--color-text); }
+
+/* Description */
+.cta-section__description {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  line-height: var(--leading-relaxed);
+  color: rgb(255 255 255 / 0.75);
+  max-width: 52ch;
+}
+
+.cta-section--split .cta-section__description { color: var(--color-text-muted); }
+
+/* Actions */
+.cta-section__actions {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cta-section__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--btn-lg-py) var(--btn-lg-px);
+  border-radius: var(--btn-radius);
+  font-family: var(--btn-font);
+  font-size: var(--btn-lg-fs);
+  font-weight: var(--btn-weight);
+  letter-spacing: var(--btn-tracking);
+  text-decoration: none;
+  transition: var(--btn-transition);
+  cursor: pointer;
+}
+
+.cta-section__btn--primary {
+  background: var(--gradient-cta);
+  color: var(--color-neutral-0);
+  box-shadow: var(--shadow-cta);
+}
+
+.cta-section__btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgb(249 115 22 / 0.5);
+}
+
+.cta-section__btn--ghost {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--color-neutral-0);
+  border: 1.5px solid rgb(255 255 255 / 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.cta-section__btn--ghost:hover {
+  background: rgb(255 255 255 / 0.2);
+  transform: translateY(-1px);
+}
+
+.cta-section--split .cta-section__btn--ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.cta-section--split .cta-section__btn--ghost:hover {
+  background: var(--color-primary);
+  color: var(--color-neutral-0);
+}
+
+/* Note */
+.cta-section__note {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: rgb(255 255 255 / 0.55);
+}
+
+.cta-section--split .cta-section__note { color: var(--color-text-subtle); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .cta-section__title   { font-size: var(--text-3xl); }
+  .cta-section__actions { flex-direction: column; width: 100%; max-width: 320px; }
+  .cta-section__btn     { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-section__btn { transition: none; }
+}

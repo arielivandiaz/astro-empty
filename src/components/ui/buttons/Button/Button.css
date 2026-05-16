@@ -1,0 +1,60 @@
+.ui-btn {
+  box-sizing: border-box;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease, background .15s ease, color .15s ease;
+}
+
+.ui-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+/* ── Size tokens ───────────────────────────────── */
+.ui-btn--sz-sm { --_px: 1.1rem;  --_py: .55rem; --_fs: .88rem; --_r: 10px; }
+.ui-btn--sz-md { --_px: 1.15rem; --_py: .6rem;  --_fs: .92rem; --_r: 10px; letter-spacing: .02em; }
+.ui-btn--sz-lg { --_px: 1.2rem;  --_py: .65rem; --_fs: .95rem; --_r: 10px; }
+
+/* ── Primary ───────────────────────────────────── */
+.ui-btn--primary {
+  flex-shrink: 0;
+  padding: var(--_py, .6rem) var(--_px, 1.15rem);
+  font-size: var(--_fs, .92rem);
+  white-space: nowrap;
+  color: #fff;
+  border-radius: var(--_r, 10px);
+  background: linear-gradient(180deg, #6d28d9 0%, #5b21b6 100%);
+  box-shadow: 0 4px 14px rgba(91, 33, 182, .35);
+}
+.ui-btn--primary:hover:not(:disabled)  { filter: brightness(1.05); box-shadow: 0 6px 18px rgba(91, 33, 182, .42); }
+.ui-btn--primary:active:not(:disabled) { transform: scale(.98); }
+.ui-btn--pill                          { border-radius: 9999px; }
+
+/* ── Inverse ───────────────────────────────────── */
+.ui-btn--inverse {
+  flex-shrink: 0;
+  padding: .75rem 1.35rem;
+  font-size: .95rem;
+  color: #312e81;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .25);
+}
+.ui-btn--inverse:hover:not(:disabled)  { filter: brightness(1.03); box-shadow: 0 10px 32px rgba(0, 0, 0, .3); }
+.ui-btn--inverse:active:not(:disabled) { transform: scale(.98); }
+
+/* ── Ghost icon ────────────────────────────────── */
+.ui-btn--ghostIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #64748b;
+  border-radius: 10px;
+  background: transparent;
+}
+.ui-btn--ghostIcon:hover:not(:disabled) { background: #f1f5f9; color: #0f172a; }

@@ -1,0 +1,51 @@
+---
+import type { PostCardData } from "@/lib/types/components";
+
+export interface Props {
+  post: PostCardData;
+  lang: string;
+}
+
+const { post, lang } = Astro.props;
+const href = `/${lang}/blog/${post.slug}`;
+---
+
+<article
+  class="blog-card"
+  data-title={post.title.toLowerCase()}
+  data-description={post.description.toLowerCase()}
+  data-tags={post.tags.map((t) => t.toLowerCase()).join(",")}
+>
+  {post.heroImage && (
+    <a href={href} class="blog-card__image-link" tabindex="-1" aria-hidden="true">
+      <img
+        class="blog-card__image"
+        src={post.heroImage.src}
+        alt={post.heroImage.alt}
+        loading="lazy"
+        transition:name={`blog-img-${post.slug}`}
+      />
+    </a>
+  )}
+
+  <div class="blog-card__body">
+    {post.tags.length > 0 && (
+      <div class="blog-card__tags">
+        {post.tags.map((tag) => (
+          <span class="blog-card__tag">{tag}</span>
+        ))}
+      </div>
+    )}
+
+    <h2 class="blog-card__title" transition:name={`blog-title-${post.slug}`}>
+      <a href={href} class="blog-card__title-link">{post.title}</a>
+    </h2>
+
+    <p class="blog-card__description">{post.description}</p>
+
+    <footer class="blog-card__footer">
+      <time class="blog-card__date" datetime={post.date}>{post.dateFormatted}</time>
+      {post.readingTime && <span class="blog-card__reading-time">{post.readingTime}</span>}
+    </footer>
+  </div>
+</article>

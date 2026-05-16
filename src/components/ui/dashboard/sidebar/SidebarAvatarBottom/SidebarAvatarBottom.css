@@ -1,0 +1,23 @@
+.sidebar-avatar-bottom {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid rgba(255,255,255,.85);
+  box-shadow: 0 6px 20px rgba(124,58,237,.22);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.sidebar-avatar-bottom:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 26px rgba(124,58,237,.32);
+}
+
+.sidebar-avatar-bottom__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sidebar-avatar-bottom__fallback { font-size: .95rem; font-weight: 800; color: #6d28d9; }

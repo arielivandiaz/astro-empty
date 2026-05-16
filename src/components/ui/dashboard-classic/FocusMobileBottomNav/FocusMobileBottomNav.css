@@ -1,0 +1,15 @@
+.focus-mobile-nav{--ff-nav-border:rgba(255,255,255,.12);--ff-nav-bg-top:rgba(24,24,27,.98);--ff-nav-bg-bottom:rgba(9,9,11,.98);--ff-nav-muted:#71717a;--ff-nav-active:#a78bfa;--ff-nav-fab-bg-1:#7c3aed;--ff-nav-fab-bg-2:#6d28d9;--ff-nav-fab-ring:rgba(9,9,11,.95);display:none}
+.focus-mobile-nav[data-theme="light"]{--ff-nav-border:rgba(148,163,184,.32);--ff-nav-bg-top:rgba(255,255,255,.98);--ff-nav-bg-bottom:rgba(243,244,246,.98);--ff-nav-muted:#6b7280;--ff-nav-active:#6d28d9;--ff-nav-fab-bg-1:#8b5cf6;--ff-nav-fab-bg-2:#7c3aed;--ff-nav-fab-ring:rgba(243,244,246,.95)}
+.focus-mobile-nav__a11y{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:767px){
+  .focus-mobile-nav{display:block;position:fixed;left:50%;bottom:.85rem;transform:translateX(-50%);z-index:45;width:min(92vw,28rem);pointer-events:none}
+  .focus-mobile-nav__bar{pointer-events:auto;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem;padding:1rem .55rem .7rem;border-radius:1rem;border:1px solid var(--ff-nav-border);background:linear-gradient(180deg,var(--ff-nav-bg-top) 0%,var(--ff-nav-bg-bottom) 100%);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);overflow:hidden}
+  .focus-mobile-nav__bar::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:rgba(255,255,255,.06)}
+  .focus-mobile-nav__link{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.28rem;min-height:3.2rem;text-decoration:none;color:var(--ff-nav-muted);transition:color .2s ease,transform .15s ease}
+  .focus-mobile-nav__link:active{transform:scale(.98)}
+  .focus-mobile-nav__icon{display:inline-flex;align-items:center;justify-content:center;min-width:1.5rem;font-size:1.25rem;line-height:1}
+  .focus-mobile-nav__label{font-size:.72rem;line-height:1;font-weight:800;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+  .focus-mobile-nav__link.is-active{color:var(--ff-nav-active)}
+  .focus-mobile-nav__fab{pointer-events:auto;position:absolute;right:1.1rem;top:-1.75rem;width:4rem;height:4rem;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;color:#fff;background:linear-gradient(180deg,var(--ff-nav-fab-bg-1) 0%,var(--ff-nav-fab-bg-2) 100%);box-shadow:0 10px 24px rgba(109,40,217,.45),0 0 0 6px var(--ff-nav-fab-ring)}
+  .focus-mobile-nav__fab span{font-size:2rem;line-height:1;font-weight:300;transform:translateY(-1px)}
+}

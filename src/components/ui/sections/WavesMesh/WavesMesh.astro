@@ -1,0 +1,74 @@
+---
+import "./WavesMesh.css";
+
+export interface Props {
+  /** Wave color as CSS hex or "r,g,b" string */
+  color?: string;
+  /** Background fill color */
+  background?: string;
+  /** Time speed multiplier (0.5 = calm, 1 = default, 2 = storm) */
+  speed?: number;
+  /** Amplitude multiplier (0.5 = subtle, 1 = default, 1.5 = dramatic) */
+  intensity?: number;
+  /**
+   * Where the water horizon sits as a fraction of container height.
+   * 0 = very top, 0.5 = middle (default), 1 = bottom.
+   */
+  horizonAt?: number;
+  class?: string;
+}
+
+const {
+  color      = "#2476ff",
+  background = "#050505",
+  speed      = 1,
+  intensity  = 1,
+  horizonAt  = 0.93,
+  class: className,
+} = Astro.props;
+
+// Convert hex to "r,g,b" for canvas rgba()
+function hexToRgb(hex: string): string {
+  const c = hex.replace("#", "");
+  const r = parseInt(c.substring(0, 2), 16);
+  const g = parseInt(c.substring(2, 4), 16);
+  const b = parseInt(c.substring(4, 6), 16);
+  return `${r},${g},${b}`;
+}
+
+const colorRgb = color.includes(",") ? color : hexToRgb(color);
+---
+
+<div
+  class:list={["wmesh", className]}
+  style={`--wmesh-bg: ${background}`}
+>
+  <canvas
+    class="wmesh__canvas"
+    data-color={colorRgb}
+    data-speed={speed}
+    data-intensity={intensity}
+    data-horizon={horizonAt}
+    aria-hidden="true"
+  ></canvas>
+</div>
+
+<script>
+  import { initWavesMesh } from "./WavesMesh.ts";
+
+  function mountAll() {
+    document.querySelectorAll<HTMLCanvasElement>(".wmesh__canvas").forEach((canvas) => {
+      const cleanup = initWavesMesh(canvas, {
+        color:     canvas.dataset.color,
+        speed:     parseFloat(canvas.dataset.speed     ?? "1"),
+        intensity: parseFloat(canvas.dataset.intensity ?? "1"),
+        horizonAt: parseFloat(canvas.dataset.horizon   ?? "0.93"),
+      });
+      // Cleanup on View Transition leave
+      document.addEventListener("astro:before-swap", cleanup, { once: true });
+    });
+  }
+
+  mountAll();
+  document.addEventListener("astro:page-load", mountAll);
+</script>

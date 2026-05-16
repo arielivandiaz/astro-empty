@@ -1,0 +1,48 @@
+{
+  "pageTitle": "Blog",
+  "posts": [
+    {
+      "slug": "entrada-ejemplo",
+      "title": "Como estructuramos una base limpia con Astro",
+      "subtitle": "Una guia practica para mantener paginas, componentes y estilos escalables desde el primer dia.",
+      "description": "Entrada de ejemplo para demostrar el sistema de componentes de blog.",
+      "datePublished": "2026-01-15T00:00:00Z",
+      "dateModified": "2026-03-01T00:00:00Z",
+      "section": "Arquitectura",
+      "heroImage": {
+        "src": "/images/404.svg",
+        "alt": "Ilustracion abstracta para el articulo",
+        "caption": "Imagen de portada de ejemplo usando el componente BlogImage"
+      },
+      "contentHtml": "<p>Cuando un proyecto empieza simple, es facil mezclar responsabilidades y avanzar rapido. El problema aparece despues, cuando el codigo crece y cada cambio toca demasiados archivos.</p><p>Esta base resuelve eso separando rutas de paginas, layouts compartidos y componentes UI aislados. El resultado es un mantenimiento mas facil e iteraciones mas seguras.</p><blockquote>Una estructura limpia no es escribir mas codigo. Es hacer que los cambios futuros cuesten menos.</blockquote><p>Para el contenido, usamos JSON plano para evitar dependencias innecesarias y hacer mas rapido el onboarding de cualquier desarrollador.</p>",
+      "author": {
+        "name": "Ariel Ivan Diaz",
+        "role": "Frontend Developer",
+        "bio": "Construye interfaces web mantenibles y arquitectura UI escalable.",
+        "avatarSrc": "/images/404.svg",
+        "href": "/es"
+      },
+      "tags": [
+        { "label": "Astro", "href": "/es/blog?tag=astro" },
+        { "label": "Arquitectura", "href": "/es/blog?tag=arquitectura" },
+        { "label": "Frontend", "href": "/es/blog?tag=frontend" }
+      ],
+      "relatedPosts": [
+        { "title": "Estrategia JSON para paginas multilenguaje", "href": "/es/blog/entrada-ejemplo" },
+        { "title": "Layouts reutilizables para proyectos estaticos", "href": "/es/blog/entrada-ejemplo" }
+      ],
+      "footer": {
+        "outroText": "Si esta estructura te ayuda, puedes usar este proyecto como base por defecto para tu proxima web.",
+        "cta": {
+          "label": "Ir al inicio",
+          "href": "/es"
+        }
+      },
+      "labels": {
+        "tagsTitle": "Etiquetas",
+        "relatedTitle": "Articulos relacionados"
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,125 @@
+---
+import SidebarRail from "@/components/ui/dashboard/sidebar/SidebarRail/SidebarRail.astro";
+import SidebarBrandTop from "@/components/ui/dashboard/sidebar/SidebarBrandTop/SidebarBrandTop.astro";
+import Sidebar from "@/components/ui/dashboard/sidebar/Sidebar/Sidebar.astro";
+import SidebarAvatarBottom from "@/components/ui/dashboard/sidebar/SidebarAvatarBottom/SidebarAvatarBottom.astro";
+import SidebarMobile from "@/components/ui/dashboard/sidebar/SidebarMobile/SidebarMobile.astro";
+import FloatingNavbar from "@/components/ui/dashboard/FloatingNavbar/FloatingNavbar.astro";
+import HeaderBar from "@/components/ui/dashboard/HeaderBar/HeaderBar.astro";
+import DashboardContent from "@/components/ui/dashboard/DashboardContent/DashboardContent.astro";
+import Table from "@/components/ui/table/Table/Table.astro";
+
+export interface Props {
+  title: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props as Props;
+
+const dashboardBrand = {
+  title: "Dashboard",
+  subtitle: "Overview and quick actions",
+  href: "/dashboard",
+};
+
+const sidebarNavItems = [
+  { label: "Overview", href: "/dashboard", active: true, icon: "✦" },
+  { label: "Blog", href: "/en/blog/example-entry", icon: "🗓" },
+  { label: "Spanish Home", href: "/es", icon: "…" },
+  { label: "404 Demo", href: "/404", icon: "▦" },
+] as const;
+
+const sampleTableColumns = [
+  { key: "id", label: "ID" },
+  { key: "code", label: "Código" },
+  { key: "name", label: "Nombre" },
+  { key: "role", label: "Rol" },
+  { key: "status", label: "Estado" },
+  { key: "updated", label: "Actualizado" },
+  { key: "owner", label: "Responsable" },
+  { key: "department", label: "Departamento" },
+  { key: "budget", label: "Presupuesto" },
+  { key: "region", label: "Región" },
+  { key: "priority", label: "Prioridad" },
+  { key: "sla", label: "SLA" },
+  { key: "notes", label: "Notas" },
+  { key: "externalId", label: "ID externo" },
+] as const;
+
+const roles = ["Editor", "Lector", "Admin", "Viewer"] as const;
+const statuses = ["Activo", "Pausado", "Archivado", "En revisión"] as const;
+const names = ["Alpha", "Beta", "Gamma", "Delta", "Omega", "Sigma"] as const;
+
+const sampleTableData = {
+  columns: [...sampleTableColumns],
+  rows: Array.from({ length: 48 }, (_, i) => ({
+    id: String(i + 1),
+    code: `PRJ-${String(i + 1).padStart(4, "0")}`,
+    name: `Proyecto ${names[i % names.length]} ${i + 1}`,
+    role: roles[i % roles.length],
+    status: statuses[i % statuses.length],
+    updated: `2025-03-${String((i % 28) + 1).padStart(2, "0")}`,
+    owner: `Equipo ${(i % 14) + 1}`,
+    department: ["Ingeniería", "Diseño", "Producto", "Marketing", "Ops"][i % 5],
+    budget: `${40 + ((i * 11) % 180)}k`,
+    region: ["EU", "LATAM", "NA", "APAC", "MEA"][i % 5],
+    priority: ["P0", "P1", "P2", "P3"][i % 4],
+    sla: `${(i % 9) + 1}d`,
+    notes:
+      "Texto largo para ensanchar columnas y forzar scroll horizontal en viewports estrechos. ".repeat(
+        1 + (i % 4),
+      ),
+    externalId: `svc_${i}_${"0".repeat(32)}${String(i).padStart(6, "0")}`,
+  })),
+};
+---
+
+<section class="page-dashboard">
+  <div class="dashboard-shell">
+    <SidebarRail title="Navigation">
+      <SidebarBrandTop href="/dashboard" icon="✦" label="Home" />
+      <Sidebar title="Navigation" items={[...sidebarNavItems]} />
+      <SidebarAvatarBottom
+        href="/dashboard"
+        avatarSrc="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=96&h=96&fit=crop&crop=faces"
+        avatarAlt="Profile"
+      />
+    </SidebarRail>
+
+    <SidebarMobile title="Navigation" items={[...sidebarNavItems]} />
+    <FloatingNavbar
+      title="Quick actions"
+      brandLabel={dashboardBrand.title}
+      avatarSrc="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=168&h=168&fit=crop&crop=faces"
+      avatarAlt="Profile"
+      avatarName="Ariel"
+      profileHref="/dashboard"
+      items={[
+        { label: "Alerts", href: "/dashboard", icon: "🔔" },
+        { label: "Messages", href: "/dashboard", icon: "✉" },
+        { label: "Profile", href: "/dashboard", icon: "⚙", active: true },
+      ]}
+    />
+
+    <DashboardContent>
+      <div class="dashboard-main">
+        <HeaderBar {...dashboardBrand} />
+
+        <div class="dashboard-panel">
+          <h2 class="dashboard-panel__title">Quick links</h2>
+          <div class="dashboard-links">
+            <a class="dashboard-link" href="/en/blog/example-entry">Latest blog post</a>
+            <a class="dashboard-link" href="/es">Spanish home</a>
+            <a class="dashboard-link" href="/404">404 example</a>
+          </div>
+        </div>
+
+        <div class="dashboard-panel">
+          <h2 class="dashboard-panel__title" id="dash-sample-table">Datos de ejemplo</h2>
+          <Table data={sampleTableData} labelledBy="dash-sample-table" />
+        </div>
+      </div>
+    </DashboardContent>
+  </div>
+</section>
+

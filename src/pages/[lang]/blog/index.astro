@@ -1,0 +1,18 @@
+---
+import Base from "@/components/layout/Base.astro";
+import BlogHomePage from "@/components/pages/blog/BlogHomePage.astro";
+import { getStaticPathsForLang, getContentForLang } from "@/lib/languages";
+import blogHomeEn from "@/data/blog-home.en.json";
+import blogHomeEs from "@/data/blog-home.es.json";
+
+export function getStaticPaths() {
+  return getStaticPathsForLang();
+}
+
+const { lang } = Astro.params;
+const t = getContentForLang(lang, { en: blogHomeEn, es: blogHomeEs });
+---
+
+<Base title={t.pageTitle} description={t.pageDescription} lang={lang}>
+  <BlogHomePage t={t} lang={lang!} />
+</Base>

@@ -1,0 +1,9 @@
+---
+export interface Props { title: string; subtitle?: string; }
+const { title, subtitle } = Astro.props as Props;
+---
+
+<header class="blog-header">
+  <h1 class="blog-header__title">{title}</h1>
+  {subtitle ? <p class="blog-header__subtitle">{subtitle}</p> : null}
+</header>

@@ -1,0 +1,90 @@
+---
+import "./FocusTaskItem.css";
+import Checkbox from "@/components/ui/inputs/Checkbox/Checkbox.astro";
+import type { FocusTaskItem, FocusThemeMode } from "@/lib/types/components";
+import { slugify } from "@/lib/utils/slugify";
+
+export interface Props { task: FocusTaskItem; theme?: FocusThemeMode; }
+const { task, theme = "dark" } = Astro.props as Props;
+const subtaskItems = task.subtaskItems ?? [];
+const completedSubtasks = subtaskItems.filter((item) => item.completed).length;
+const subtaskSummary =
+  subtaskItems.length > 0 ? `${completedSubtasks}/${subtaskItems.length} subtasks` : task.subtasks;
+const hasSubtasks = subtaskItems.length > 0;
+const taskId = task.id ?? slugify(task.title);
+---
+
+<article
+  class:list={["focus-task", task.completed && "is-completed"]}
+  data-theme={theme}
+  data-task-id={taskId}
+  data-has-subtasks={hasSubtasks ? "true" : undefined}
+  style={`--task-accent:${task.color};`}
+>
+  <div class="focus-task__main">
+    <div class="focus-task__left-hit" data-left-toggle="true">
+      <Checkbox
+        checked={task.completed}
+        accentColor={task.color}
+        class="focus-task__checkbox"
+        aria-label={`Toggle ${task.title}`}
+        data-task-toggle="true"
+      />
+    </div>
+    <button
+      type="button"
+      class="focus-task__right-toggle"
+      data-right-toggle="true"
+      aria-expanded="false"
+      aria-label={`Toggle subtasks for ${task.title}`}
+    >
+      <div class="focus-task__title-wrap">
+        <h4>{task.title}</h4>
+        {task.urgent && <span class="focus-task__urgent">Urgent</span>}
+      </div>
+      <p class="focus-task__meta" data-subtask-summary="true">{subtaskSummary ?? ""}</p>
+      {task.note && <p class="focus-task__meta">{task.note}</p>}
+    </button>
+  </div>
+  {typeof task.progress === "number" && <div class="focus-task__progress" aria-hidden="true"><span style={`width:${Math.max(0, Math.min(task.progress, 100))}%;`}></span></div>}
+  {subtaskItems.length > 0 && (
+    <div class="focus-task__subtasks">
+      <ul>
+        {subtaskItems.map((subtask, index) => (
+          <li>
+            <Checkbox
+              checkboxSize="s"
+              checked={subtask.completed}
+              accentColor={task.color}
+              class="focus-task__subtask-checkbox"
+              data-subtask-toggle="true"
+              data-subtask-id={subtask.id ?? `${slugify(subtask.label)}-${index}`}
+              aria-label={`Toggle ${subtask.label}`}
+            />
+            <span class:list={["focus-task__subtask-label", subtask.completed && "is-completed"]}>
+              {subtask.label}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div class="focus-task__subtask-adder">
+        <input type="text" placeholder="Add subtask..." data-subtask-input="true" />
+        <button type="button" data-subtask-add="true">Add</button>
+      </div>
+      <div class="focus-task__subtask-template" hidden aria-hidden="true">
+        <li>
+          <Checkbox
+            checkboxSize="s"
+            checked={false}
+            accentColor={task.color}
+            class="focus-task__subtask-checkbox"
+            data-subtask-toggle="true"
+            data-subtask-id="__template__"
+            aria-label="Toggle subtask"
+          />
+          <span class="focus-task__subtask-label">Template subtask</span>
+        </li>
+      </div>
+    </div>
+  )}
+</article>

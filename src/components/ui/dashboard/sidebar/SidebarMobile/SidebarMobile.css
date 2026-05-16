@@ -1,0 +1,89 @@
+.sidebar-mobile { display: none; }
+
+.sidebar-mobile__a11y-title {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 959px) {
+  .sidebar-mobile {
+    display: block;
+    position: fixed;
+    left: 50%;
+    bottom: .85rem;
+    transform: translateX(-50%);
+    z-index: 30;
+    box-sizing: border-box;
+    width: min(92vw, 560px);
+    padding: .55rem .65rem;
+    border-radius: 22px;
+    background: rgba(22, 27, 47, .92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 40px rgba(8, 13, 30, .45), inset 0 1px 0 rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+  }
+
+  .sidebar-mobile__nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: .45rem;
+    margin: 0; padding: 0;
+  }
+
+  .sidebar-mobile__link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    min-height: 2.85rem;
+    padding: .45rem .35rem .5rem;
+    border-radius: 14px;
+    text-decoration: none;
+    color: rgba(255,255,255,.82);
+    font-weight: 700;
+    font-size: 1rem;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.08);
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
+  }
+
+  .sidebar-mobile__link:hover,
+  .sidebar-mobile__link:focus-visible { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.14); }
+  .sidebar-mobile__link:active        { transform: scale(.98); }
+
+  .sidebar-mobile__label {
+    font-size: .72rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: rgba(255,255,255,.85);
+    text-align: center;
+  }
+
+  .sidebar-mobile__link.is-active {
+    background: #ffffff;
+    color: #111827;
+    border-color: rgba(255,255,255,.35);
+    box-shadow: 0 4px 16px rgba(124,58,237,.2);
+  }
+  .sidebar-mobile__link.is-active .sidebar-mobile__label { color: #111827; }
+
+  .sidebar-mobile__link.is-active:hover,
+  .sidebar-mobile__link.is-active:focus-visible {
+    background: rgba(91, 33, 182, .92);
+    color: #fff;
+    border-color: rgba(196, 181, 253, .35);
+  }
+  .sidebar-mobile__link.is-active:hover .sidebar-mobile__label,
+  .sidebar-mobile__link.is-active:focus-visible .sidebar-mobile__label { color: rgba(255,255,255,.92); }
+}

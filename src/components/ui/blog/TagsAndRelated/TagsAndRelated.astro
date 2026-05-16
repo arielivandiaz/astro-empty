@@ -1,0 +1,35 @@
+---
+export interface TagLink { label: string; href: string; }
+export interface RelatedPostLink { title: string; href: string; }
+
+export interface Props {
+  tags?: TagLink[];
+  relatedPosts?: RelatedPostLink[];
+  tagsTitle?: string;
+  relatedTitle?: string;
+}
+
+const { tags = [], relatedPosts = [], tagsTitle = "Tags", relatedTitle = "Related articles" } = Astro.props as Props;
+---
+
+<section class="blog-tags-related">
+  {tags.length ? (
+    <div class="blog-tags">
+      <h3 class="blog-section-title">{tagsTitle}</h3>
+      <div class="blog-tags__list">
+        {tags.map((tag) => <a class="blog-tag" href={tag.href}>{tag.label}</a>)}
+      </div>
+    </div>
+  ) : null}
+
+  {relatedPosts.length ? (
+    <div class="blog-related">
+      <h3 class="blog-section-title">{relatedTitle}</h3>
+      <div class="blog-related__list">
+        {relatedPosts.map((post) => (
+          <div class="blog-related__item"><a href={post.href}>{post.title}</a></div>
+        ))}
+      </div>
+    </div>
+  ) : null}
+</section>

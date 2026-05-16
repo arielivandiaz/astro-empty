@@ -1,0 +1,21 @@
+---
+import AuthorCard, { type Props as AuthorCardProps } from "../AuthorCard/AuthorCard.astro";
+
+export interface Props {
+  author: AuthorCardProps;
+  outroText?: string;
+  cta?: { label: string; href: string; };
+}
+
+const { author, outroText, cta } = Astro.props as Props;
+---
+
+<footer class="blog-entry-footer">
+  <div class="blog-entry-footer__grid">
+    <AuthorCard {...author} />
+    <div>
+      {outroText ? <p class="blog-entry-footer__text">{outroText}</p> : null}
+      {cta ? <a class="blog-entry-footer__cta" href={cta.href}>{cta.label}</a> : null}
+    </div>
+  </div>
+</footer>

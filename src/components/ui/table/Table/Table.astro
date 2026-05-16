@@ -1,0 +1,44 @@
+---
+import "./Table.css";
+
+export interface TableColumn { key: string; label: string; }
+export interface TableData { columns: TableColumn[]; rows: Record<string, unknown>[]; }
+
+export interface Props {
+  data: TableData;
+  caption?: string;
+  labelledBy?: string;
+  emptyMessage?: string;
+}
+
+const { data, caption, labelledBy, emptyMessage = "No hay datos." } = Astro.props as Props;
+
+const columns = data?.columns ?? [];
+const rows = data?.rows ?? [];
+
+function cellText(value: unknown): string {
+  if (value === null || value === undefined) return "—";
+  if (typeof value === "boolean") return value ? "Sí" : "No";
+  return String(value);
+}
+---
+
+<div class="ui-table-wrap">
+  <table class="ui-table" aria-labelledby={labelledBy ?? undefined}>
+    {caption && !labelledBy ? <caption class="ui-table__caption">{caption}</caption> : null}
+    <thead class="ui-table__head">
+      <tr>{columns.map((col) => <th class="ui-table__th" scope="col">{col.label}</th>)}</tr>
+    </thead>
+    <tbody class="ui-table__body">
+      {rows.length === 0 ? (
+        <tr><td class="ui-table__td ui-table__td--empty" colspan={Math.max(columns.length, 1)}>{emptyMessage}</td></tr>
+      ) : (
+        rows.map((row) => (
+          <tr class="ui-table__row">
+            {columns.map((col) => <td class="ui-table__td">{cellText(row[col.key])}</td>)}
+          </tr>
+        ))
+      )}
+    </tbody>
+  </table>
+</div>

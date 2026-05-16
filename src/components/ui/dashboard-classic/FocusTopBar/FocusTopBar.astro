@@ -1,0 +1,45 @@
+---
+import "./FocusTopBar.css";
+import type { FocusNavItem, FocusThemeMode } from "@/lib/types/components";
+
+export interface Props {
+  title?: string;
+  navItems: FocusNavItem[];
+  userName?: string;
+  userPlan?: string;
+  avatarSrc?: string;
+  theme?: FocusThemeMode;
+}
+
+const {
+  title = "Today's Focus",
+  navItems,
+  userName = "Alex Rivera",
+  userPlan = "Pro Member",
+  avatarSrc = "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces",
+  theme = "dark",
+} = Astro.props as Props;
+---
+
+<header class="focus-topbar" data-theme={theme}>
+  <details class="focus-topbar__mobile-menu">
+    <summary aria-label="Open menu">☰</summary>
+    <div class="focus-topbar__mobile-panel">
+      <button class="focus-topbar__cta" type="button"><span>＋</span>New Task</button>
+      <nav aria-label="Mobile menu">
+        {navItems.map((item) => <a href={item.href} class:list={["focus-topbar__mobile-link", item.active && "is-active"]}><span>{item.icon}</span>{item.label}</a>)}
+      </nav>
+      <div class="focus-topbar__mobile-user">
+        <img src={avatarSrc} alt={`Avatar of ${userName}`} />
+        <div><p>{userName}</p><small>{userPlan}</small></div>
+      </div>
+    </div>
+  </details>
+  <h2>{title}</h2>
+  <div class="focus-topbar__actions">
+    <label class="focus-topbar__search"><span>⌕</span><input type="text" placeholder="Search tasks..." /></label>
+    <div class="focus-topbar__icons" aria-label="Quick actions">
+      <button type="button" aria-label="Notifications">🔔</button><button type="button" aria-label="Settings">⚙</button><button type="button" aria-label="Help">❔</button>
+    </div>
+  </div>
+</header>

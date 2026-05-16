@@ -1,0 +1,63 @@
+---
+import Base from "@/components/layout/Base.astro";
+import AudienceActivityCard from "@/components/ui/charts/AudienceActivityCard/AudienceActivityCard.astro";
+import BasicLineChart from "@/components/ui/charts/BasicLineChart/BasicLineChart.astro";
+import BasicBarChart from "@/components/ui/charts/BasicBarChart/BasicBarChart.astro";
+import BasicDonutChart from "@/components/ui/charts/BasicDonutChart/BasicDonutChart.astro";
+
+const pageTitle = "Charts PoC";
+const pageDescription = "Demo de gráfico dark con línea suave y tarjeta resumen.";
+---
+
+<Base title={pageTitle} description={pageDescription}>
+  <section class="charts-poc">
+    <header class="charts-poc__header">
+      <h1>Demo de graficos (PoC)</h1>
+      <p>Prueba visual con estilo dark, curva suave, gradiente y tarjeta flotante.</p>
+    </header>
+
+    <AudienceActivityCard />
+
+    <section class="charts-poc__examples" aria-label="Ejemplos básicos de ApexCharts">
+      <BasicLineChart />
+      <BasicBarChart />
+      <BasicDonutChart />
+    </section>
+  </section>
+</Base>
+
+<style>
+  .charts-poc {
+    min-height: 100vh;
+    padding: 2rem 1.2rem 4rem;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(38, 89, 255, 0.22) 0%, rgba(38, 89, 255, 0) 40%),
+      linear-gradient(180deg, #020617 0%, #02040f 50%, #020617 100%);
+    color: #e2e8f0;
+  }
+
+  .charts-poc__header {
+    max-width: 56rem;
+    margin: 0 auto 1.5rem;
+  }
+
+  .charts-poc__header h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 3vw, 1.9rem);
+    color: #f8fafc;
+  }
+
+  .charts-poc__header p {
+    margin: 0.5rem 0 0;
+    color: #93a6c7;
+  }
+
+  .charts-poc__examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.9rem;
+    margin: 0 auto;
+    width: min(100%, 720px);
+    margin-top: 1.2rem;
+  }
+</style>

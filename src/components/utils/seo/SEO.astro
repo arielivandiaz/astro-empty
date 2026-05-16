@@ -93,6 +93,10 @@ const jsonLd = {
 <!-- Canonical URL -->
 <link rel="canonical" href={currentUrl} />
 
+<!-- RSS Feed autodiscovery -->
+<link rel="alternate" type="application/rss+xml" title="Blog (EN)" href={`${siteUrl}/rss.xml`} />
+<link rel="alternate" type="application/rss+xml" title="Blog (ES)" href={`${siteUrl}/es/rss.xml`} />
+
 <!-- Robots -->
 {noindex ? (
   <meta name="robots" content="noindex, nofollow" />

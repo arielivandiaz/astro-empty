@@ -1,0 +1,53 @@
+---
+import "./FocusSidebar.css";
+import type { FocusNavItem, FocusThemeMode } from "@/lib/types/components";
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  navItems: FocusNavItem[];
+  userName?: string;
+  userPlan?: string;
+  avatarSrc?: string;
+  theme?: FocusThemeMode;
+}
+
+const {
+  title = "Classic Dashboard",
+  subtitle = "Productivity Dashboard",
+  navItems,
+  userName = "Alex Rivera",
+  userPlan = "Pro Member",
+  avatarSrc = "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces",
+  theme = "dark",
+} = Astro.props as Props;
+---
+
+<aside class="focus-sidebar" data-theme={theme}>
+  <div class="focus-sidebar__brand">
+    <h1>{title}</h1>
+    <p>{subtitle}</p>
+  </div>
+
+  <button class="focus-sidebar__cta" type="button">
+    <span>＋</span>
+    New Task
+  </button>
+
+  <nav class="focus-sidebar__nav" aria-label="Main">
+    {navItems.map((item) => (
+      <a href={item.href} class:list={["focus-sidebar__link", item.active && "is-active"]}>
+        <span>{item.icon}</span>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="focus-sidebar__user">
+    <img src={avatarSrc} alt={`Avatar of ${userName}`} />
+    <div>
+      <p>{userName}</p>
+      <small>{userPlan}</small>
+    </div>
+  </div>
+</aside>

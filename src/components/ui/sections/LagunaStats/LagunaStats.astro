@@ -1,0 +1,36 @@
+---
+import "./LagunaStats.css";
+
+export interface StatItem {
+  value: string;
+  label: string;
+  description?: string;
+}
+
+export interface Props {
+  stats?: StatItem[];
+}
+
+const {
+  stats = [
+    { value: "200+", label: "Empresas escaladas", description: "de toda Latinoamérica" },
+    { value: "$500M+", label: "En transacciones", description: "procesadas con 0 downtime" },
+    { value: "99.9%", label: "Disponibilidad", description: "garantizada por contrato" },
+    { value: "50+", label: "Expertos dedicados", description: "en tu stack tecnológico" },
+  ],
+} = Astro.props;
+---
+
+<section class="lstats">
+  <div class="lstats__container">
+    {stats.map((stat) => (
+      <div class="lstats__item">
+        <span class="lstats__value">{stat.value}</span>
+        <span class="lstats__label">{stat.label}</span>
+        {stat.description && (
+          <span class="lstats__description">{stat.description}</span>
+        )}
+      </div>
+    ))}
+  </div>
+</section>

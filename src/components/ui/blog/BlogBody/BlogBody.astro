@@ -1,0 +1,6 @@
+---
+export interface Props { contentHtml: string; }
+const { contentHtml } = Astro.props as Props;
+---
+
+<article class="blog-body" set:html={contentHtml} />

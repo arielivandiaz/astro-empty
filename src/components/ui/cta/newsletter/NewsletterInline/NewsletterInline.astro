@@ -1,0 +1,39 @@
+---
+import "./NewsletterInline.css";
+import Button from "@/components/ui/buttons/Button/Button.astro";
+import InputText from "@/components/ui/inputs/InputText/InputText.astro";
+import type { NewsletterFormBaseProps } from "../newsletter-types";
+import { newsletterDefaultCopy } from "../newsletter-types";
+
+export interface Props extends NewsletterFormBaseProps {
+  lead?: string;
+}
+
+const {
+  action, method = "post",
+  lead = "Suscríbete y no te pierdas las novedades.",
+  title, description,
+  emailLabel = newsletterDefaultCopy.emailLabel,
+  emailPlaceholder = newsletterDefaultCopy.emailPlaceholder,
+  submitLabel = newsletterDefaultCopy.submitLabel,
+  emailFieldName = newsletterDefaultCopy.emailFieldName,
+} = Astro.props as Props;
+
+const uid = `nl-inline-${Math.random().toString(36).slice(2, 10)}`;
+const heading = title ?? newsletterDefaultCopy.title;
+---
+
+<section class="newsletter-inline" aria-label={heading}>
+  {description ? <p id={`${uid}-desc`} class="sr-only">{description}</p> : null}
+  <form
+    class="newsletter-inline__form"
+    method={method}
+    {...(action ? { action } : {})}
+    {...(description ? { "aria-describedby": `${uid}-desc` } : {})}
+  >
+    <p class="newsletter-inline__lead">{lead}</p>
+    <label class="newsletter-inline__label sr-only" for={`${uid}-email`}>{emailLabel}</label>
+    <InputText id={`${uid}-email`} variant="muted" fieldSize="sm" type="email" name={emailFieldName} placeholder={emailPlaceholder} autocomplete="email" inputmode="email" required />
+    <Button variant="primary" size="sm" type="submit">{submitLabel}</Button>
+  </form>
+</section>

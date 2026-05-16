@@ -1,0 +1,11 @@
+.focus-hero :global(.focus-hero__chart.chart-card){margin:0;padding:0;border:0;background:transparent;box-shadow:none;align-self:center}
+.focus-hero :global(.focus-hero__chart .chart-card h3){display:none}
+.focus-hero{--ff-border:#27272a;--ff-surface:#18181b;--ff-muted:#a1a1aa;margin-top:1.8rem;border-radius:1.5rem;border:1px solid color-mix(in srgb,var(--ff-border) 70%,transparent);padding:1.6rem;background:color-mix(in srgb,var(--ff-surface) 82%,transparent);display:flex;justify-content:space-between;gap:1rem}
+.focus-hero[data-theme="light"]{--ff-border:#d6d9e4;--ff-surface:#ffffff;--ff-muted:#4b5563}
+.focus-hero__copy h3{margin:0;font-size:clamp(1.5rem,3vw,2rem)}
+.focus-hero__copy p{margin:.6rem 0 0;color:var(--ff-muted)}
+.focus-hero__chips{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.55rem}
+.focus-hero__chips span{border-radius:999px;padding:.28rem .65rem;font-size:.7rem;font-weight:800}
+.focus-hero__chips span:first-child{background:rgba(124,58,237,.25);color:#c4b5fd}
+.focus-hero__chips span:last-child{background:var(--ff-border);color:var(--ff-muted)}
+@media (max-width:720px){.focus-hero{flex-direction:column}}

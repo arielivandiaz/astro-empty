@@ -1,0 +1,39 @@
+.lw {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.lw--full   { inset: 0; }
+.lw--bottom { bottom: 0; height: 200px; }
+.lw--center { top: 50%; transform: translateY(-50%); height: 200px; }
+
+.lw__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Static diagonal layers — no transform needed */
+.lw__layer-static { will-change: auto; }
+
+/* Horizontal animated paths */
+@keyframes lw-left  { from { transform: translateX(0); }        to { transform: translateX(-1440px); } }
+@keyframes lw-right { from { transform: translateX(-1440px); }  to { transform: translateX(0); } }
+
+.lw__animated {
+  animation-name: lw-left;
+  animation-duration: var(--dur, 14s);
+  animation-delay: var(--del, 0s);
+  animation-direction: var(--dir, normal);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lw__animated { animation: none; }
+}

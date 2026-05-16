@@ -1,5 +1,6 @@
 ---
 import Base from "@/components/layout/Base.astro";
+import BlogNotFound from "@/components/pages/blog/BlogNotFound.astro";
 import "@/styles/pages/404.css";
 import contentEn from "@/data/404.en.json";
 import contentEs from "@/data/404.es.json";
@@ -11,7 +12,9 @@ const homeHref = isSpanish ? "/es" : "/";
 ---
 
 <Base title={t.pageTitle} description={t.pageDescription} noindex={true}>
-  <div class="page-404" data-404-content data-i18n-es={JSON.stringify(contentEs)} data-i18n-en={JSON.stringify(contentEn)}>
+  <BlogNotFound />
+
+  <div id="general-404" class="page-404" data-404-content data-i18n-es={JSON.stringify(contentEs)} data-i18n-en={JSON.stringify(contentEn)}>
     <img
       class="page-404__image"
       src="/images/404.svg"
@@ -27,6 +30,11 @@ const homeHref = isSpanish ? "/es" : "/";
   <script>
     (function () {
       const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+
+      /* If it's a blog URL the BlogNotFound script handles everything */
+      const isBlog = pathname.includes('/blog/') || /\/(en|es)\/blog$/.test(pathname);
+      if (isBlog) return;
+
       const useSpanish = pathname.startsWith('/es') || pathname.startsWith('/es/');
       if (!useSpanish) return;
       const root = document.querySelector('[data-404-content]');

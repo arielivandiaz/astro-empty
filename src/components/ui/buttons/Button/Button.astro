@@ -1,0 +1,37 @@
+---
+import "./Button.css";
+
+export type ButtonVariant = "primary" | "inverse" | "ghostIcon";
+export type ButtonSize = "sm" | "md" | "lg";
+
+type NativeButton = astroHTML.JSX.ButtonHTMLAttributes;
+
+export interface Props extends Omit<NativeButton, "class"> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  pill?: boolean;
+  class?: string;
+}
+
+const rawProps = Astro.props as Props;
+const {
+  variant = "primary",
+  size = "md",
+  pill = false,
+  class: className,
+  type = "button",
+  ...rest
+} = rawProps;
+
+const effectiveSize = variant === "ghostIcon" ? null : variant === "inverse" ? "lg" : size;
+const sizeClass = effectiveSize ? `ui-btn--sz-${effectiveSize}` : null;
+const pillClass = pill && variant === "primary" ? "ui-btn--pill" : null;
+---
+
+<button
+  type={type}
+  class:list={["ui-btn", `ui-btn--${variant}`, sizeClass, pillClass, className]}
+  {...rest}
+>
+  <slot />
+</button>

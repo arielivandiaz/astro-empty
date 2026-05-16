@@ -1,0 +1,72 @@
+---
+import "./SplitSection.css";
+
+export interface Props {
+  badge?: string;
+  title: string;
+  description: string;
+  features?: { icon: string; title: string; description: string }[];
+  cta?: { label: string; href: string };
+  imageSrc: string;
+  imageAlt?: string;
+  imagePosition?: "left" | "right";
+  background?: "default" | "muted" | "dark";
+}
+
+const {
+  badge,
+  title,
+  description,
+  features = [],
+  cta,
+  imageSrc,
+  imageAlt = "",
+  imagePosition = "right",
+  background = "default",
+} = Astro.props;
+---
+
+<section class:list={["split", `split--bg-${background}`, { "split--reversed": imagePosition === "left" }]}>
+  <div class="split__container">
+
+    <div class="split__content">
+      {badge && <span class="split__badge">{badge}</span>}
+      <h2 class="split__title">{title}</h2>
+      <p class="split__description">{description}</p>
+
+      {features.length > 0 && (
+        <ul class="split__features">
+          {features.map((f) => (
+            <li class="split__feature">
+              <span class="split__feature-icon" aria-hidden="true">{f.icon}</span>
+              <div>
+                <strong class="split__feature-title">{f.title}</strong>
+                <p class="split__feature-desc">{f.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {cta && (
+        <a href={cta.href} class="split__btn">
+          {cta.label}
+        </a>
+      )}
+    </div>
+
+    <div class="split__visual">
+      <div class="split__image-wrapper">
+        <img
+          src={imageSrc}
+          alt={imageAlt}
+          class="split__image"
+          loading="lazy"
+          width="560"
+          height="460"
+        />
+      </div>
+    </div>
+
+  </div>
+</section>

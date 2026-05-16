@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laguna — Waves Scroll</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #050505; font-family: system-ui, sans-serif; }
+
+    /* Fixed canvas sits behind all content */
+    #c {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+
+    /* ── Scrollable content ── */
+    .content {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      padding: 4rem 2rem;
+      pointer-events: auto;
+    }
+
+    /* ── Typography ── */
+    .eyebrow {
+      font-size: clamp(0.6rem, 1.2vw, 0.78rem);
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: #2476ff;
+    }
+
+    .headline {
+      font-family: Georgia, serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      color: #eee;
+      text-align: center;
+    }
+    .headline em { color: #2476ff; font-style: italic; }
+
+    .sub {
+      font-size: clamp(0.8rem, 1.8vw, 1.05rem);
+      color: #444;
+      letter-spacing: 0.05em;
+      text-align: center;
+      max-width: 38ch;
+      line-height: 1.65;
+    }
+
+    .scroll-hint {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      translate: -50% 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 1;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .scroll-hint.hidden { opacity: 0; }
+    .scroll-hint span {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #333;
+    }
+    .scroll-hint svg { animation: bounce 1.8s ease-in-out infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(5px); }
+    }
+
+    .divider {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, #1a2a5e, transparent);
+      margin: 0 auto;
+    }
+
+    .cta-btn {
+      margin-top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 2rem;
+      border-radius: 6px;
+      background: #2476ff;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: background 0.2s;
+      pointer-events: auto;
+    }
+    .cta-btn:hover { background: #1a60d0; }
+
+    /* progress bar */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: #2476ff;
+      z-index: 20;
+      width: 0%;
+      transition: width 0.05s linear;
+    }
+
+    /* ── Controls ── */
+    .controls {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: rgba(10,10,10,0.88);
+      border: 1px solid #1e1e1e;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: #666;
+      backdrop-filter: blur(8px);
+    }
+    .controls label { display: flex; align-items: center; gap: 0.5rem; color: #888; }
+    .controls input[type="range"] { width: 90px; accent-color: #2476ff; }
+    .controls .val { color: #2476ff; min-width: 2.8rem; }
+    .controls .group { color: #333; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="progress" id="progress"></div>
+
+  <main class="content">
+    <!-- HERO -->
+    <section id="s1">
+      <p class="eyebrow">Laguna Group</p>
+      <h1 class="headline">La<em>g</em>una</h1>
+      <p class="sub">Infraestructura para el hyper-growth</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 2 -->
+    <section id="s2">
+      <p class="eyebrow">Producto</p>
+      <h2 class="headline" style="font-size:clamp(2rem,5vw,4rem)">Escala sin<br><em>fricción</em></h2>
+      <p class="sub">Conectamos equipos, datos y decisiones en una sola plataforma diseñada para crecer contigo.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 3 -->
+    <section id="s3">
+      <p class="eyebrow">Únete</p>
+      <h2 class="headline" style="font-size:clamp(2rem,5vw,4rem)">El futuro<br>es <em>fluido</em></h2>
+      <p class="sub">Miles de equipos ya confían en Laguna para mover lo que importa.</p>
+      <a href="#" class="cta-btn">Comenzar ahora →</a>
+    </section>
+  </main>
+
+  <div class="scroll-hint" id="scroll-hint">
+    <span>scroll</span>
+    <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+      <path d="M8 1v14M2 9l6 6 6-6" stroke="#2476ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="controls">
+    <div class="group">Global</div>
+    <label>
+      Speed
+      <input type="range" id="ctrl-speed" min="0" max="3" step="0.05" value="0.4" />
+      <span class="val" id="val-speed">0.40</span>
+    </label>
+    <label>
+      Amplitude
+      <input type="range" id="ctrl-amp" min="0.1" max="2.5" step="0.05" value="1" />
+      <span class="val" id="val-amp">1.00</span>
+    </label>
+    <label>
+      Spacing
+      <input type="range" id="ctrl-spacing" min="0.02" max="0.28" step="0.01" value="0.10" />
+      <span class="val" id="val-spacing">0.10</span>
+    </label>
+    <label>
+      Scroll drive
+      <input type="range" id="ctrl-scroll" min="0" max="20" step="0.5" value="8" />
+      <span class="val" id="val-scroll">8.0</span>
+    </label>
+    <label>
+      Amp boost
+      <input type="range" id="ctrl-boost" min="0" max="20" step="0.1" value="1.8" />
+      <span class="val" id="val-boost">1.8</span>
+    </label>
+  </div>
+
+  <script>
+    (function () {
+      const canvas   = document.getElementById('c');
+      const ctx      = canvas.getContext('2d');
+      const hint     = document.getElementById('scroll-hint');
+      const progress = document.getElementById('progress');
+
+      /* ── State ── */
+      let raf         = 0;
+      let lastTs      = 0;
+      let tDrift      = 0;      // continuous slow drift
+      let scrollRaw   = 0;      // raw window.scrollY
+      let scrollLerp  = 0;      // smoothed scroll progress 0..1
+      let scrollPrev  = 0;      // previous scrollY for velocity
+      let scrollVel   = 0;      // px/frame — decays each frame
+      let ampBoost    = 0;      // momentary amplitude boost from scroll velocity
+
+      /* ── Options (live-editable) ── */
+      let speedMul    = 0.4;
+      let ampMul      = 1.0;
+      let baseSpacing = 0.10;
+      let scrollDrive = 8.0;    // how many radians of phase per full scroll
+      let boostScale  = 1.8;    // max extra amplitude multiplier from scroll velocity
+
+      const CENTER    = 0.55;   // vertical anchor of middle wave (fraction of H)
+
+      /* ── Wave definitions ── */
+      // offset: position relative to CENTER, scaled by (baseSpacing + scrollSpread)
+      // each wave has slightly different scroll response for parallax depth
+      const waves = [
+        {
+          offset: -1,
+          scrollWeight: 0.80,   // back wave responds less to scroll spread
+          lineWidth: 0.9,
+          alpha: 0.28,
+          color: [36, 118, 255],
+          harmonics: [
+            { amp: 36, freq: 1.20, spd: 0.30, phase: 0.00 },
+            { amp: 18, freq: 2.60, spd: 0.50, phase: 1.20 },
+            { amp:  9, freq: 0.50, spd: 0.17, phase: 2.40 },
+            { amp:  4, freq: 4.00, spd: 0.72, phase: 0.70 },
+          ],
+        },
+        {
+          offset: 0,
+          scrollWeight: 1.00,
+          lineWidth: 1.4,
+          alpha: 0.50,
+          color: [56, 138, 255],
+          harmonics: [
+            { amp: 30, freq: 1.00, spd: 0.42, phase: 0.80 },
+            { amp: 15, freq: 2.20, spd: 0.64, phase: 2.10 },
+            { amp:  8, freq: 0.38, spd: 0.23, phase: 0.50 },
+            { amp:  4, freq: 3.50, spd: 0.93, phase: 1.80 },
+          ],
+        },
+        {
+          offset: +1,
+          scrollWeight: 1.25,   // front wave spreads more aggressively
+          lineWidth: 2.0,
+          alpha: 0.68,
+          color: [90, 165, 255],
+          harmonics: [
+            { amp: 25, freq: 0.82, spd: 0.54, phase: 1.50 },
+            { amp: 12, freq: 1.85, spd: 0.80, phase: 0.30 },
+            { amp:  6, freq: 0.28, spd: 0.31, phase: 3.10 },
+            { amp:  3, freq: 2.90, spd: 1.18, phase: 2.60 },
+          ],
+        },
+      ];
+
+      /* ── Resize ── */
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width  = Math.floor(canvas.clientWidth  * dpr);
+        canvas.height = Math.floor(canvas.clientHeight * dpr);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+      }
+
+      /* ── Sample wave Y values across width ── */
+      function sampleWave(cfg, W, H, t, effectiveAmp) {
+        const N       = 200;
+        const spread  = baseSpacing + scrollLerp * 0.14;
+        const baseY   = H * (CENTER + cfg.offset * spread * cfg.scrollWeight);
+        const pts     = [];
+        for (let i = 0; i <= N; i++) {
+          const x  = (i / N) * W;
+          const px = (x / W) * Math.PI * 2;
+          let y = baseY;
+          for (const h of cfg.harmonics) {
+            y += Math.sin(px * h.freq + t * h.spd + h.phase) * h.amp * effectiveAmp;
+          }
+          pts.push({ x, y });
+        }
+        return pts;
+      }
+
+      /* ── Trace the wave curve (quadratic bezier midpoint) ── */
+      function traceCurve(pts) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const mx = (pts[i].x + pts[i + 1].x) / 2;
+          const my = (pts[i].y + pts[i + 1].y) / 2;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+        }
+        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+      }
+
+      /* ── Draw single wave line ── */
+      function drawWave(cfg, W, H, t, effectiveAmp) {
+        const pts = sampleWave(cfg, W, H, t, effectiveAmp);
+        const [r, g, b] = cfg.color;
+
+        /* subtle glow on front wave */
+        if (cfg.offset === 1) {
+          traceCurve(pts);
+          ctx.strokeStyle = `rgba(${r},${g},${b},0.12)`;
+          ctx.lineWidth   = cfg.lineWidth + 5;
+          ctx.stroke();
+        }
+
+        /* main stroke */
+        traceCurve(pts);
+        ctx.strokeStyle = `rgba(${r},${g},${b},${cfg.alpha})`;
+        ctx.lineWidth   = cfg.lineWidth;
+        ctx.stroke();
+
+        /* bright crest dashes — peaks only */
+        for (let i = 2; i < pts.length - 2; i++) {
+          const prev = pts[i - 1];
+          const cur  = pts[i];
+          const next = pts[i + 1];
+          if (cur.y >= prev.y || cur.y >= next.y) continue;   // not a local peak
+          const dip   = Math.min(prev.y, next.y) - cur.y;
+          const strength = Math.min(1, dip / (18 * effectiveAmp));
+          if (strength < 0.15) continue;
+          const fa = strength * 0.45;
+          ctx.beginPath();
+          ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+          ctx.lineTo(pts[i + 1].x, pts[i + 1].y);
+          ctx.strokeStyle = `rgba(180,225,255,${fa.toFixed(3)})`;
+          ctx.lineWidth   = 0.7 + strength * 1.0;
+          ctx.stroke();
+        }
+      }
+
+      /* ── Main draw loop ── */
+      function draw(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        /* smooth scroll lerp */
+        const maxScroll  = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const targetProg = Math.min(1, scrollRaw / maxScroll);
+        scrollLerp += (targetProg - scrollLerp) * 0.06;
+
+        /* amplitude boost: rises with scroll velocity, decays when idle */
+        const velNorm  = Math.min(1, Math.abs(scrollVel) / 60);  // 60px/event = max
+        ampBoost      += (velNorm * boostScale - ampBoost) * 0.18;
+        ampBoost      *= 0.88;                                    // passive decay each frame
+        scrollVel     *= 0.80;                                    // velocity decays too
+        const effectiveAmp = ampMul * (1 + ampBoost);
+
+        /* time: continuous drift + scroll-driven phase */
+        tDrift += dt * speedMul;
+        const t = tDrift + scrollLerp * scrollDrive;
+
+        /* progress bar */
+        progress.style.width = (scrollLerp * 100).toFixed(1) + '%';
+
+        const W = canvas.clientWidth;
+        const H = canvas.clientHeight;
+        ctx.clearRect(0, 0, W, H);
+
+        for (const cfg of waves) drawWave(cfg, W, H, t, effectiveAmp);
+
+        raf = requestAnimationFrame(draw);
+      }
+
+      /* ── Start / stop ── */
+      function start() {
+        cancelAnimationFrame(raf);
+        lastTs = 0;
+        resize();
+        raf = requestAnimationFrame(draw);
+      }
+
+      /* ── Events ── */
+      window.addEventListener('resize', () => { resize(); }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        const y   = window.scrollY;
+        scrollVel = y - scrollPrev;   // px delta since last scroll event
+        scrollPrev = y;
+        scrollRaw  = y;
+        hint.classList.toggle('hidden', y > 40);
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(raf);
+        else start();
+      });
+
+      /* ── Controls wiring ── */
+      function wire(id, valId, decimals, apply) {
+        const el = document.getElementById(id);
+        const vEl = document.getElementById(valId);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          const v = parseFloat(el.value);
+          if (vEl) vEl.textContent = v.toFixed(decimals);
+          apply(v);
+        });
+      }
+
+      wire('ctrl-speed',  'val-speed',  2, v => { speedMul    = v; });
+      wire('ctrl-amp',    'val-amp',    2, v => { ampMul      = v; });
+      wire('ctrl-spacing','val-spacing',2, v => { baseSpacing = v; });
+      wire('ctrl-scroll', 'val-scroll', 1, v => { scrollDrive = v; });
+      wire('ctrl-boost',  'val-boost',  1, v => { boostScale  = v; });
+
+      start();
+    })();
+  </script>
+</body>
+</html>

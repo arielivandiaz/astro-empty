@@ -1,0 +1,36 @@
+---
+import "./NewsletterHero.css";
+import Button from "@/components/ui/buttons/Button/Button.astro";
+import InputText from "@/components/ui/inputs/InputText/InputText.astro";
+import type { NewsletterFormBaseProps } from "../newsletter-types";
+import { newsletterDefaultCopy } from "../newsletter-types";
+
+export interface Props extends NewsletterFormBaseProps {}
+
+const {
+  action, method = "post",
+  title = newsletterDefaultCopy.title,
+  description = newsletterDefaultCopy.description,
+  emailLabel = newsletterDefaultCopy.emailLabel,
+  emailPlaceholder = newsletterDefaultCopy.emailPlaceholder,
+  submitLabel = newsletterDefaultCopy.submitLabel,
+  emailFieldName = newsletterDefaultCopy.emailFieldName,
+} = Astro.props as Props;
+
+const uid = `nl-hero-${Math.random().toString(36).slice(2, 10)}`;
+---
+
+<section class="newsletter-hero" aria-labelledby={`${uid}-title`}>
+  <div class="newsletter-hero__inner">
+    <h2 class="newsletter-hero__title" id={`${uid}-title`}>{title}</h2>
+    {description ? <p class="newsletter-hero__desc">{description}</p> : null}
+
+    <form class="newsletter-hero__form" method={method} {...(action ? { action } : {})}>
+      <label class="newsletter-hero__label" for={`${uid}-email`}>
+        <span class="newsletter-hero__label-text">{emailLabel}</span>
+        <InputText id={`${uid}-email`} variant="onDark" fieldSize="lg" type="email" name={emailFieldName} placeholder={emailPlaceholder} autocomplete="email" inputmode="email" required />
+      </label>
+      <Button variant="inverse" type="submit">{submitLabel}</Button>
+    </form>
+  </div>
+</section>

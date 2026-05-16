@@ -1,0 +1,79 @@
+---
+import "./TestimonialsSection.css";
+
+export interface Testimonial {
+  quote: string;
+  author: string;
+  role: string;
+  company?: string;
+  avatarSrc?: string;
+  rating?: number;
+}
+
+export interface Props {
+  badge?: string;
+  title: string;
+  description?: string;
+  testimonials: Testimonial[];
+  background?: "default" | "muted" | "dark";
+}
+
+const {
+  badge,
+  title,
+  description,
+  testimonials,
+  background = "muted",
+} = Astro.props;
+---
+
+<section class:list={["testimonials", `testimonials--bg-${background}`]}>
+  <div class="testimonials__container">
+
+    <div class="testimonials__header">
+      {badge && <span class="testimonials__badge">{badge}</span>}
+      <h2 class="testimonials__title">{title}</h2>
+      {description && <p class="testimonials__description">{description}</p>}
+    </div>
+
+    <div class="testimonials__grid">
+      {testimonials.map((t) => (
+        <blockquote class="testimonial-card">
+          {t.rating && (
+            <div class="testimonial-card__stars" aria-label={`${t.rating} out of 5 stars`}>
+              {Array.from({ length: 5 }, (_, i) => (
+                <span class:list={["star", { "star--filled": i < t.rating! }]} aria-hidden="true">★</span>
+              ))}
+            </div>
+          )}
+
+          <p class="testimonial-card__quote">{t.quote}</p>
+
+          <footer class="testimonial-card__footer">
+            {t.avatarSrc ? (
+              <img
+                src={t.avatarSrc}
+                alt={t.author}
+                class="testimonial-card__avatar"
+                width="44"
+                height="44"
+                loading="lazy"
+              />
+            ) : (
+              <div class="testimonial-card__avatar-placeholder" aria-hidden="true">
+                {t.author.charAt(0)}
+              </div>
+            )}
+            <div class="testimonial-card__author">
+              <cite class="testimonial-card__name">{t.author}</cite>
+              <span class="testimonial-card__role">
+                {t.role}{t.company && `, ${t.company}`}
+              </span>
+            </div>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+
+  </div>
+</section>

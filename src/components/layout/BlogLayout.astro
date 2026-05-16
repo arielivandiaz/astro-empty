@@ -1,0 +1,62 @@
+---
+import "@/styles/pages/blog.css";
+import BlogHero from "@/components/ui/blog/BlogHero/BlogHero.astro";
+import BlogHomeFooter from "@/components/ui/blog/BlogHomeFooter/BlogHomeFooter.astro";
+import { getContentForLang } from "@/lib/languages";
+import blogHomeEn from "@/data/blog-home.en.json";
+import blogHomeEs from "@/data/blog-home.es.json";
+
+export interface Props {
+  heroTitle?: string;
+  heroSubtitle?: string;
+  heroImageSrc?: string;
+  heroImageAlt?: string;
+  transitionKey?: string;
+  lang?: string;
+}
+
+const { heroTitle, heroSubtitle, heroImageSrc, heroImageAlt, transitionKey, lang = "en" } = Astro.props;
+const footer = getContentForLang(lang, { en: blogHomeEn, es: blogHomeEs }).footer;
+const hasHeroImage = !!heroImageSrc;
+---
+
+<div class="blog-layout">
+
+  {heroTitle && (
+    <div class:list={["blog-layout__hero", { "blog-layout__hero--has-image": hasHeroImage }]}>
+      {hasHeroImage ? (
+        /* Image case: reuse the same wrap+container chain as the white card
+           so both cards share identical width and horizontal position */
+        <div class="blog-layout__wrap">
+          <div class="blog-layout__hero-card">
+            <BlogHero
+              title={heroTitle}
+              subtitle={heroSubtitle}
+              image={{ src: heroImageSrc!, alt: heroImageAlt ?? "" }}
+              transitionKey={transitionKey}
+            />
+          </div>
+        </div>
+      ) : (
+        /* No image: plain text in a centered container */
+        <div class="blog-layout__hero-container">
+          <BlogHero title={heroTitle} subtitle={heroSubtitle} />
+        </div>
+      )}
+    </div>
+  )}
+
+  <div class="blog-layout__wrap">
+    <article class="blog-layout__container">
+      <slot />
+    </article>
+  </div>
+
+  <BlogHomeFooter
+    brand={footer.brand}
+    columns={footer.columns}
+    social={footer.social}
+    copyright={footer.copyright}
+  />
+
+</div>

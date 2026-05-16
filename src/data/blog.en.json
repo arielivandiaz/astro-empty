@@ -1,0 +1,48 @@
+{
+  "pageTitle": "Blog",
+  "posts": [
+    {
+      "slug": "example-entry",
+      "title": "How we structure a clean Astro base",
+      "subtitle": "A practical guide to keep pages, components and styles scalable from day one.",
+      "description": "Example blog entry to demonstrate the blog component system.",
+      "datePublished": "2026-01-15T00:00:00Z",
+      "dateModified": "2026-03-01T00:00:00Z",
+      "section": "Architecture",
+      "heroImage": {
+        "src": "/images/404.svg",
+        "alt": "Abstract illustration for the article",
+        "caption": "Example hero image using the BlogImage component"
+      },
+      "contentHtml": "<p>When a project starts simple, it is easy to mix concerns and move fast. The problem appears later, when the codebase grows and each change starts touching too many files.</p><p>This base solves that by separating page routes, shared layouts and isolated UI components. The result is easier maintenance and safer iterations.</p><blockquote>A clean structure is not about writing more code. It is about making future changes cheaper.</blockquote><p>For content, we use plain JSON to avoid unnecessary dependencies and keep onboarding fast for any developer.</p>",
+      "author": {
+        "name": "Ariel Ivan Diaz",
+        "role": "Frontend Developer",
+        "bio": "Builds maintainable web interfaces and scalable UI architecture.",
+        "avatarSrc": "/images/404.svg",
+        "href": "/en"
+      },
+      "tags": [
+        { "label": "Astro", "href": "/en/blog?tag=astro" },
+        { "label": "Architecture", "href": "/en/blog?tag=architecture" },
+        { "label": "Frontend", "href": "/en/blog?tag=frontend" }
+      ],
+      "relatedPosts": [
+        { "title": "JSON content strategy for multilingual pages", "href": "/en/blog/example-entry" },
+        { "title": "Reusable layouts for static projects", "href": "/en/blog/example-entry" }
+      ],
+      "footer": {
+        "outroText": "If this structure helps you, you can use this project as the default base for your next website.",
+        "cta": {
+          "label": "Go to homepage",
+          "href": "/en"
+        }
+      },
+      "labels": {
+        "tagsTitle": "Tags",
+        "relatedTitle": "Related articles"
+      }
+    }
+  ]
+}
+

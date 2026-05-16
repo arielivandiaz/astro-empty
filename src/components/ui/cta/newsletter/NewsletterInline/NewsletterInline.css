@@ -1,0 +1,18 @@
+.newsletter-inline { width: 100%; box-sizing: border-box; }
+
+.newsletter-inline__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem .75rem;
+  padding: .85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.1);
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(15,23,42,.06);
+}
+
+.newsletter-inline__lead { flex: 1 1 12rem; margin: 0; min-width: 0; font-size: .92rem; font-weight: 600; line-height: 1.35; color: #0f172a; }
+.newsletter-inline__form :global(.ui-input) { flex: 1 1 10rem; min-width: 0; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

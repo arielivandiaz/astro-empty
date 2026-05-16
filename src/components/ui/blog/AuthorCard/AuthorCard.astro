@@ -1,0 +1,28 @@
+---
+export interface Props {
+  name: string;
+  role?: string;
+  bio?: string;
+  avatarSrc?: string;
+  href?: string;
+}
+
+const { name, role, bio, avatarSrc, href } = Astro.props as Props;
+const avatarAlt = `${name} avatar`;
+---
+
+<aside class="blog-author-card">
+  {avatarSrc ? (
+    <img class="blog-author-card__avatar" src={avatarSrc} alt={avatarAlt} loading="lazy" />
+  ) : (
+    <div class="blog-author-card__avatar" aria-hidden="true" />
+  )}
+
+  <div>
+    <h2 class="blog-author-card__name">
+      {href ? <a href={href}>{name}</a> : name}
+    </h2>
+    {role ? <div class="blog-author-card__role">{role}</div> : null}
+    {bio ? <p class="blog-author-card__bio">{bio}</p> : null}
+  </div>
+</aside>

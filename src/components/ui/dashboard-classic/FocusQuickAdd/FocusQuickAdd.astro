@@ -1,0 +1,23 @@
+---
+import "./FocusQuickAdd.css";
+import type { FocusThemeMode } from "@/lib/types/components";
+
+export interface Props { theme?: FocusThemeMode; }
+const { theme = "dark" } = Astro.props as Props;
+---
+
+<section class="focus-quick-add" data-theme={theme}>
+  <div class="focus-quick-add__top">
+    <span>⊕</span>
+    <input type="text" placeholder="Add a quick task..." data-quick-add-input="true" />
+  </div>
+  <div class="focus-quick-add__bottom">
+    <div><button type="button" aria-label="Calendar">📅</button><button type="button" aria-label="Priority">⚑</button><button type="button" aria-label="Label">🏷</button></div>
+    <button type="button" data-quick-add-submit="true">Quick Add</button>
+  </div>
+</section>
+
+<script>
+  import { initFocusQuickAdd } from "./FocusQuickAdd.ts";
+  initFocusQuickAdd();
+</script>

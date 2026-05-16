@@ -1,0 +1,23 @@
+---
+import "./FocusProgressHero.css";
+import CircularProgressChart from "@/components/ui/charts/CircularProgressChart/CircularProgressChart.astro";
+import type { FocusThemeMode } from "@/lib/types/components";
+
+export interface Props {
+  completed?: number;
+  total?: number;
+  streakLabel?: string;
+  theme?: FocusThemeMode;
+}
+
+const { completed = 5, total = 7, streakLabel = "Streak: 12 Days", theme = "dark" } = Astro.props as Props;
+---
+
+<section class="focus-hero" data-theme={theme}>
+  <div class="focus-hero__copy">
+    <h3>Almost there!</h3>
+    <p>You have completed {completed} out of {total} tasks today.</p>
+    <div class="focus-hero__chips"><span>High Focus Day</span><span>{streakLabel}</span></div>
+  </div>
+  <CircularProgressChart class="focus-hero__chart" title="Today's progress" value={completed} total={total} theme={theme} color="var(--ff-primary, #7c3aed)" trackColor="color-mix(in srgb, var(--ff-border, #27272a) 80%, transparent)" subtitle={`Tasks ${completed}/${total}`} />
+</section>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laguna Waves Mesh - Standalone</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --wave: 36, 118, 255;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="scene" aria-label="Waves mesh background">
+    <canvas id="wave-canvas" aria-hidden="true"></canvas>
+  </main>
+
+  <script>
+    (function() {
+      const canvas = document.getElementById('wave-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const COLS = 48;
+      const ROWS = 32;
+      const SPACING = 80;
+      const W_HALF = ((COLS - 1) * SPACING) / 2;
+
+      const CAM_Y = 420;
+      const CAM_Z = -80;
+      const FOCAL = 560;
+
+      const TIME_SCALE = 1.35;
+      const SWELL_SPEED = 0.8;
+      const SWELL_AMOUNT = 0.24;
+      const RIPPLE_AMP = 9;
+      const RIPPLE_SPEED = 1.45;
+
+      const waves = [
+        { amp: 28, freqX: 0.012, freqZ: 0.018, speed: 0.55 },
+        { amp: 18, freqX: 0.022, freqZ: 0.010, speed: 0.80 },
+        { amp: 12, freqX: 0.038, freqZ: 0.026, speed: 1.10 },
+        { amp:  7, freqX: 0.060, freqZ: 0.042, speed: 1.60 }
+      ];
+
+      let t = 0;
+      let raf = null;
+      let lastTs = 0;
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+      }
+
+      function waveY(wx, wz, time) {
+        let y = 0;
+        const swell = 1 + SWELL_AMOUNT * Math.sin(time * SWELL_SPEED + wz * 0.004);
+        for (const w of waves) {
+          y += (w.amp * swell) * Math.sin(wx * w.freqX + wz * w.freqZ + time * w.speed);
+        }
+        const ripple = RIPPLE_AMP * Math.sin(wx * 0.013 + wz * 0.009 - time * RIPPLE_SPEED);
+        return y + ripple;
+      }
+
+      function project(wx, wy, wz, width, height) {
+        const dx = wx;
+        const dy = wy - CAM_Y;
+        const dz = wz - CAM_Z;
+
+        if (dz <= 0) return null;
+
+        const scale = FOCAL / dz;
+        const sx = width / 2 + dx * scale;
+        const sy = height * 0.70 + dy * scale;
+
+        return { x: sx, y: sy };
+      }
+
+      function depthOpacity(zIndex) {
+        return 0.04 + (zIndex / (ROWS - 1)) * 0.22;
+      }
+
+      function draw(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        ctx.clearRect(0, 0, width, height);
+
+        const pts = [];
+
+        for (let zi = 0; zi < ROWS; zi++) {
+          pts[zi] = [];
+          const wz = zi * SPACING + 60;
+
+          for (let xi = 0; xi < COLS; xi++) {
+            const wx = xi * SPACING - W_HALF;
+            const wy = waveY(wx, wz, t);
+            pts[zi][xi] = project(wx, wy, wz, width, height);
+          }
+        }
+
+        for (let xi = 0; xi < COLS; xi++) {
+          ctx.beginPath();
+          let started = false;
+
+          for (let zi = 0; zi < ROWS; zi++) {
+            const p = pts[zi][xi];
+            if (!p) continue;
+            if (!started) {
+              ctx.moveTo(p.x, p.y);
+              started = true;
+            } else {
+              ctx.lineTo(p.x, p.y);
+            }
+          }
+
+          const edgeFade = 1 - Math.abs((xi / (COLS - 1)) - 0.5) * 1.6;
+          const alpha = Math.max(0, 0.12 * edgeFade);
+          ctx.strokeStyle = 'rgba(' + getComputedStyle(document.documentElement).getPropertyValue('--wave').trim() + ',' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+
+        for (let zi = 0; zi < ROWS; zi++) {
+          ctx.beginPath();
+          let started = false;
+
+          for (let xi = 0; xi < COLS; xi++) {
+            const p = pts[zi][xi];
+            if (!p) continue;
+            if (!started) {
+              ctx.moveTo(p.x, p.y);
+              started = true;
+            } else {
+              ctx.lineTo(p.x, p.y);
+            }
+          }
+
+          const alpha = depthOpacity(zi);
+          const lw = 0.4 + (zi / (ROWS - 1)) * 0.8;
+          ctx.strokeStyle = 'rgba(' + getComputedStyle(document.documentElement).getPropertyValue('--wave').trim() + ',' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = lw;
+          ctx.stroke();
+        }
+
+        t += dt * TIME_SCALE;
+        raf = requestAnimationFrame(draw);
+      }
+
+      function start() {
+        if (raf) cancelAnimationFrame(raf);
+        lastTs = 0;
+        resize();
+        raf = requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', start);
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+          if (raf) cancelAnimationFrame(raf);
+          raf = null;
+        } else {
+          start();
+        }
+      });
+
+      requestAnimationFrame(start);
+    })();
+  </script>
+</body>
+</html>

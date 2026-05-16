@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laguna — Waves Fill</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; background: #050505; overflow: hidden; }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      pointer-events: none;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: clamp(4rem, 10vw, 7rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      color: #eeeeee;
+      line-height: 1;
+    }
+    .logo span { color: #2476ff; font-style: italic; }
+
+    .tagline {
+      font-family: system-ui, sans-serif;
+      font-size: clamp(0.65rem, 1.5vw, 0.9rem);
+      letter-spacing: 0.28em;
+      color: #444;
+      text-transform: uppercase;
+    }
+
+    /* Controls */
+    .controls {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: rgba(10,10,10,0.88);
+      border: 1px solid #1e1e1e;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: #666;
+      backdrop-filter: blur(8px);
+    }
+    .controls label { display: flex; align-items: center; gap: 0.5rem; color: #888; }
+    .controls input[type="range"] { width: 90px; accent-color: #2476ff; }
+    .controls span.val { color: #2476ff; min-width: 2.5rem; }
+    .controls .group-label {
+      color: #444;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 0.5rem;
+      margin-top: 0.1rem;
+    }
+    .controls input[type="color"] {
+      width: 28px;
+      height: 18px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 3px;
+    }
+    .wave-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .wave-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="c" aria-hidden="true"></canvas>
+
+  <div class="overlay">
+    <div class="logo">La<span>g</span>una</div>
+    <p class="tagline">Infraestructura para el hyper-growth</p>
+  </div>
+
+  <div class="controls">
+    <label>
+      Speed
+      <input type="range" id="ctrl-speed" min="0.1" max="3" step="0.05" value="1" />
+      <span class="val" id="val-speed">1.00</span>
+    </label>
+    <label>
+      Amplitude
+      <input type="range" id="ctrl-amp" min="0.1" max="2.5" step="0.05" value="1" />
+      <span class="val" id="val-amp">1.00</span>
+    </label>
+    <label>
+      Spacing
+      <input type="range" id="ctrl-spacing" min="0.02" max="0.28" step="0.01" value="0.13" />
+      <span class="val" id="val-spacing">0.13</span>
+    </label>
+
+    <div class="group-label">Wave colors</div>
+
+    <div class="wave-row">
+      <div class="wave-dot" id="dot-1"></div>
+      <label style="margin:0">
+        Back
+        <input type="color" id="ctrl-c1" value="#0c1a60" />
+      </label>
+    </div>
+    <div class="wave-row">
+      <div class="wave-dot" id="dot-2"></div>
+      <label style="margin:0">
+        Mid
+        <input type="color" id="ctrl-c2" value="#102e98" />
+      </label>
+    </div>
+    <div class="wave-row">
+      <div class="wave-dot" id="dot-3"></div>
+      <label style="margin:0">
+        Front
+        <input type="color" id="ctrl-c3" value="#1a52d8" />
+      </label>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('c');
+      const ctx    = canvas.getContext('2d');
+
+      let t       = 0;
+      let raf     = null;
+      let lastTs  = 0;
+      let speedMul = 1;
+      let ampMul   = 1;
+      let spacing  = 0.13;   // vertical gap between waves (fraction of height)
+      const CENTER = 0.65;   // anchor point for the middle wave
+
+      function hexToRgb(hex) {
+        const h = hex.replace('#', '');
+        return [
+          parseInt(h.slice(0, 2), 16),
+          parseInt(h.slice(2, 4), 16),
+          parseInt(h.slice(4, 6), 16),
+        ];
+      }
+
+      const waves = [
+        {
+          color: hexToRgb('#0c1a60'),
+          offset: -1,
+          harmonics: [
+            { amp: 40, freq: 1.30, spd: 0.30, phase: 0.00 },
+            { amp: 20, freq: 2.70, spd: 0.48, phase: 1.20 },
+            { amp: 10, freq: 0.55, spd: 0.18, phase: 2.40 },
+            { amp:  5, freq: 4.10, spd: 0.75, phase: 0.70 },
+          ],
+        },
+        {
+          color: hexToRgb('#102e98'),
+          offset: 0,
+          harmonics: [
+            { amp: 34, freq: 1.05, spd: 0.42, phase: 0.80 },
+            { amp: 16, freq: 2.30, spd: 0.65, phase: 2.10 },
+            { amp:  8, freq: 0.40, spd: 0.24, phase: 0.50 },
+            { amp:  4, freq: 3.60, spd: 0.95, phase: 1.80 },
+          ],
+        },
+        {
+          color: hexToRgb('#1a52d8'),
+          offset: +1,
+          harmonics: [
+            { amp: 28, freq: 0.85, spd: 0.55, phase: 1.50 },
+            { amp: 13, freq: 1.90, spd: 0.82, phase: 0.30 },
+            { amp:  7, freq: 0.30, spd: 0.32, phase: 3.10 },
+            { amp:  3, freq: 3.00, spd: 1.20, phase: 2.60 },
+          ],
+        },
+      ];
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width  = Math.floor(canvas.clientWidth  * dpr);
+        canvas.height = Math.floor(canvas.clientHeight * dpr);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+      }
+
+      function sampleWave(cfg, W, H) {
+        const N     = 180;
+        const baseY = H * (CENTER + cfg.offset * spacing);
+        const pts   = [];
+        for (let i = 0; i <= N; i++) {
+          const x  = (i / N) * W;
+          const px = (x / W) * Math.PI * 2;
+          let y = baseY;
+          for (const h of cfg.harmonics) {
+            y += Math.sin(px * h.freq + t * h.spd * speedMul + h.phase) * h.amp * ampMul;
+          }
+          pts.push({ x, y });
+        }
+        return pts;
+      }
+
+      function traceCrest(pts) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const mx = (pts[i].x + pts[i + 1].x) / 2;
+          const my = (pts[i].y + pts[i + 1].y) / 2;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+        }
+        ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+      }
+
+      function drawWave(cfg, W, H) {
+        const pts  = sampleWave(cfg, W, H);
+        const [r, g, b] = cfg.color;
+        const minY = Math.min(...pts.map(p => p.y));
+
+        /* --- filled body --- */
+        traceCrest(pts);
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, minY, 0, H);
+        grad.addColorStop(0,    `rgba(${r},${g},${b},0.55)`);
+        grad.addColorStop(0.45, `rgba(${r},${g},${b},0.78)`);
+        grad.addColorStop(1,    `rgba(${r >> 1},${g >> 1},${b >> 1},0.96)`);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        /* --- crest highlight stroke --- */
+        traceCrest(pts);
+        const hr = Math.min(r + 110, 255);
+        const hg = Math.min(g +  90, 255);
+        const hb = Math.min(b +  60, 255);
+        ctx.strokeStyle = `rgba(${hr},${hg},${hb},0.22)`;
+        ctx.lineWidth   = 1.8;
+        ctx.stroke();
+
+        /* --- foam micro-dashes on high crests --- */
+        ctx.save();
+        for (let i = 2; i < pts.length - 2; i++) {
+          const prev = pts[i - 1];
+          const cur  = pts[i];
+          const next = pts[i + 1];
+          const localMin = Math.min(prev.y, cur.y, next.y);
+          if (cur.y > localMin + 0.5) continue;
+          const dy   = prev.y - next.y;
+          const peak = Math.max(0, Math.min(1, dy / (30 * ampMul)));
+          if (peak < 0.18) continue;
+          const foamAlpha = peak * 0.28;
+          ctx.strokeStyle = `rgba(180,220,255,${foamAlpha.toFixed(3)})`;
+          ctx.lineWidth   = 0.8 + peak * 1.0;
+          ctx.beginPath();
+          ctx.moveTo(prev.x, prev.y);
+          ctx.lineTo(cur.x, cur.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function draw(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        t += dt;
+
+        const W = canvas.clientWidth;
+        const H = canvas.clientHeight;
+
+        ctx.clearRect(0, 0, W, H);
+
+        /* subtle vignette */
+        const vgn = ctx.createRadialGradient(W/2, H/2, H*0.1, W/2, H/2, W*0.75);
+        vgn.addColorStop(0, 'rgba(0,0,0,0)');
+        vgn.addColorStop(1, 'rgba(0,0,0,0.45)');
+        ctx.fillStyle = vgn;
+        ctx.fillRect(0, 0, W, H);
+
+        for (const cfg of waves) drawWave(cfg, W, H);
+
+        raf = requestAnimationFrame(draw);
+      }
+
+      function start() {
+        if (raf) cancelAnimationFrame(raf);
+        lastTs = 0;
+        resize();
+        raf = requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', start);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+        else start();
+      });
+
+      /* --- controls wiring --- */
+      function wireRange(id, valId, apply) {
+        const el = document.getElementById(id);
+        const vEl = document.getElementById(valId);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          const v = parseFloat(el.value);
+          if (vEl) vEl.textContent = v.toFixed(2);
+          apply(v);
+        });
+      }
+
+      wireRange('ctrl-speed',   'val-speed',   v => { speedMul = v; });
+      wireRange('ctrl-amp',     'val-amp',     v => { ampMul   = v; });
+      wireRange('ctrl-spacing', 'val-spacing', v => { spacing  = v; });
+
+      function wireColor(pickerId, dotId, waveIndex) {
+        const el  = document.getElementById(pickerId);
+        const dot = document.getElementById(dotId);
+        if (!el) return;
+        if (dot) dot.style.background = el.value;
+        el.addEventListener('input', () => {
+          waves[waveIndex].color = hexToRgb(el.value);
+          if (dot) dot.style.background = el.value;
+        });
+      }
+
+      wireColor('ctrl-c1', 'dot-1', 0);
+      wireColor('ctrl-c2', 'dot-2', 1);
+      wireColor('ctrl-c3', 'dot-3', 2);
+
+      start();
+    })();
+  </script>
+</body>
+</html>

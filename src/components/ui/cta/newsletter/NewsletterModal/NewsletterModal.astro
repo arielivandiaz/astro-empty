@@ -1,0 +1,66 @@
+---
+import "./NewsletterModal.css";
+import Button from "@/components/ui/buttons/Button/Button.astro";
+import InputText from "@/components/ui/inputs/InputText/InputText.astro";
+import type { NewsletterFormBaseProps } from "../newsletter-types";
+import { newsletterDefaultCopy } from "../newsletter-types";
+
+export interface Props extends NewsletterFormBaseProps {
+  openButtonLabel?: string;
+  closeLabel?: string;
+}
+
+const {
+  action, method = "post",
+  title = newsletterDefaultCopy.title,
+  description = newsletterDefaultCopy.description,
+  emailLabel = newsletterDefaultCopy.emailLabel,
+  emailPlaceholder = newsletterDefaultCopy.emailPlaceholder,
+  submitLabel = newsletterDefaultCopy.submitLabel,
+  emailFieldName = newsletterDefaultCopy.emailFieldName,
+  openButtonLabel = "Suscribirme al newsletter",
+  closeLabel = "Cerrar",
+} = Astro.props as Props;
+
+const uid = `nl-modal-${Math.random().toString(36).slice(2, 10)}`;
+const rootId = `newsletter-modal-root-${uid}`;
+---
+
+<div class="newsletter-modal" id={rootId}>
+  <Button variant="primary" size="md" pill type="button" data-newsletter-open="">
+    {openButtonLabel}
+  </Button>
+
+  <dialog class="newsletter-modal__dialog" aria-labelledby={`${uid}-title`} data-newsletter-dialog>
+    <div class="newsletter-modal__panel">
+      <Button variant="ghostIcon" type="button" class="newsletter-modal__close" aria-label={closeLabel} data-newsletter-close="">
+        <span aria-hidden="true">×</span>
+      </Button>
+
+      <h2 class="newsletter-modal__title" id={`${uid}-title`}>{title}</h2>
+      {description ? <p class="newsletter-modal__desc">{description}</p> : null}
+
+      <form class="newsletter-modal__form" method={method} {...(action ? { action } : {})}>
+        <label class="newsletter-modal__label" for={`${uid}-email`}>
+          <span class="newsletter-modal__label-text">{emailLabel}</span>
+          <InputText id={`${uid}-email`} variant="surface" fieldSize="md" type="email" name={emailFieldName} placeholder={emailPlaceholder} autocomplete="email" inputmode="email" required />
+        </label>
+        <Button variant="primary" size="md" type="submit">{submitLabel}</Button>
+      </form>
+    </div>
+  </dialog>
+</div>
+
+<script define:vars={{ rootId }}>
+  (function () {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    const openBtn = root.querySelector("[data-newsletter-open]");
+    const dialog = root.querySelector("dialog[data-newsletter-dialog]");
+    const closeBtns = root.querySelectorAll("[data-newsletter-close]");
+    if (!(openBtn instanceof HTMLElement) || !(dialog instanceof HTMLDialogElement)) return;
+    openBtn.addEventListener("click", () => { dialog.showModal(); });
+    closeBtns.forEach((btn) => { btn.addEventListener("click", () => { dialog.close(); }); });
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) { dialog.close(); } });
+  })();
+</script>

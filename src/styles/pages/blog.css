@@ -1,0 +1,332 @@
+/* =====================================================
+   Blog Entry — same visual system as blog home
+   Blue gradient bg · floating white card
+   ===================================================== */
+
+/* ── Page wrapper — gradient background ──────────── */
+
+.blog-layout {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #2476ff 0%, #0d3fcc 30%, #061a6e 65%, #040e3a 100%);
+}
+
+/* ── Hero zone — title & subtitle on blue ─────────── */
+
+.blog-layout__hero {
+  padding: 4.5rem 0 5.5rem;
+}
+
+/* Image variant: tighten bottom so the white card -40px overlap works */
+.blog-layout__hero--has-image {
+  padding-top: 3rem;
+  padding-bottom: 0;
+}
+
+/* No-image text container */
+.blog-layout__hero-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .blog-layout__hero-container {
+    padding: 0 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .blog-layout__hero-container {
+    padding: 0 1.75rem;
+  }
+}
+
+/* Hero image card — same max-width and centering as .blog-layout__container
+   so both cards are pixel-perfectly aligned */
+.blog-layout__hero-card {
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  z-index: 0;
+}
+
+/* ── Wrap — side padding creates the blue margins ─── */
+
+.blog-layout__wrap {
+  padding: 0 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .blog-layout__wrap {
+    padding: 0 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .blog-layout__wrap {
+    padding: 0 1.75rem;
+  }
+}
+
+/* ── Article card — floating on blue bg ───────────── */
+
+.blog-layout__container {
+  max-width: 960px;
+  margin: -40px auto 0;
+  padding: 3rem 2rem 4.5rem;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow:
+    0 -6px 40px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .blog-layout__container {
+    padding: 3.5rem 3rem 5rem;
+  }
+}
+
+/* ── Blog header (default — inside card if no hero slot) */
+
+.blog-header {
+  margin: 0 0 2rem 0;
+}
+
+.blog-header__title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #111111;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.blog-header__subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  color: #555555;
+  max-width: 680px;
+  line-height: 1.65;
+}
+
+/* ── Author card ──────────────────────────────────── */
+
+.blog-author-card {
+  border: 1.5px solid #f0f0ea;
+  border-radius: 12px;
+  padding: 1.25rem;
+  background: #fafaf8;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.blog-author-card__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  object-fit: cover;
+  background: #e8ebe0;
+  flex-shrink: 0;
+}
+
+.blog-author-card__name {
+  font-weight: 700;
+  color: #111111;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.blog-author-card__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-author-card__name a:hover {
+  color: #2476ff;
+}
+
+.blog-author-card__role {
+  margin-top: 0.25rem;
+  color: #888888;
+  font-size: 0.9rem;
+}
+
+.blog-author-card__bio {
+  margin-top: 0.75rem;
+  color: #555555;
+  line-height: 1.65;
+  font-size: 0.9rem;
+}
+
+/* ── Tags & related ───────────────────────────────── */
+
+.blog-tags-related {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .blog-tags-related {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.blog-section-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 0 0 0.9rem 0;
+  letter-spacing: -0.01em;
+}
+
+.blog-tags__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.blog-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  background: #eef3d8;
+  color: #4e6018;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.15s, color 0.15s;
+}
+
+.blog-tag:hover {
+  background: #2476ff;
+  color: #ffffff;
+}
+
+.blog-related__list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.blog-related__item a {
+  color: #111111;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: color 0.15s;
+}
+
+.blog-related__item a:hover {
+  color: #2476ff;
+}
+
+/* ── Blog body ────────────────────────────────────── */
+
+.blog-body {
+  margin-top: 1.25rem;
+}
+
+.blog-body p {
+  margin: 1rem 0;
+  color: #374151;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.blog-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.blog-body a {
+  color: #2476ff;
+  text-decoration: underline;
+}
+
+.blog-body blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #2476ff;
+  background: #f0f6ff;
+  border-radius: 8px;
+  color: #374151;
+}
+
+/* ── Blog image ───────────────────────────────────── */
+
+.blog-image {
+  margin: 1.5rem 0;
+}
+
+.blog-image__figure {
+  margin: 0;
+}
+
+.blog-image__img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  height: auto;
+}
+
+.blog-image__caption {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  color: #888888;
+  text-align: center;
+}
+
+/* ── Entry footer ─────────────────────────────────── */
+
+.blog-entry-footer {
+  margin-top: 3rem;
+  border-top: 1.5px solid #f0f0ea;
+  padding-top: 2rem;
+}
+
+.blog-entry-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .blog-entry-footer__grid {
+    grid-template-columns: 1fr 1.25fr;
+  }
+}
+
+.blog-entry-footer__text {
+  color: #555555;
+  line-height: 1.7;
+  margin: 0.5rem 0 0 0;
+}
+
+.blog-entry-footer__cta {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding: 0.6rem 1.25rem;
+  background-color: #2476ff;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background-color 0.18s;
+}
+
+.blog-entry-footer__cta:hover {
+  background-color: #1558d6;
+}

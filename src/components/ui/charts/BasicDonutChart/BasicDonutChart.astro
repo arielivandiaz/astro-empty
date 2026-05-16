@@ -1,0 +1,52 @@
+---
+import "./BasicDonutChart.css";
+---
+
+<article class="chart-card">
+  <h3>Basic Donut</h3>
+  <div id="basic-donut-chart" class="chart-card__mount" aria-label="Basic donut chart"></div>
+</article>
+
+<script>
+  import ApexCharts from "apexcharts";
+  import type { ApexOptions } from "apexcharts";
+
+  const mount = document.getElementById("basic-donut-chart");
+  if (mount) {
+    const series = [44, 26, 19, 11];
+    const total = series.reduce((acc, value) => acc + value, 0);
+    const options: ApexOptions = {
+      chart: { type: "donut", height: 220, toolbar: { show: false } },
+      series,
+      labels: ["Desktop", "Mobile", "Tablet", "Other"],
+      colors: ["#3b82f6", "#8b5cf6", "#f43f5e", "#f59e0b"],
+      fill: {
+        type: "gradient",
+        gradient: { shade: "dark", type: "vertical", shadeIntensity: .1, opacityFrom: 1, opacityTo: .84, stops: [0, 100] },
+      },
+      legend: {
+        position: "bottom",
+        labels: { colors: "#9fb1d1" },
+        formatter: (seriesName, opts) => {
+          const index = opts?.seriesIndex ?? 0;
+          const value = (opts?.w.globals.series?.[index] as number | undefined) ?? 0;
+          const percent = total > 0 ? Math.round((value / total) * 100) : 0;
+          return `${seriesName} - ${value}% (${percent}% share, hover for detail)`;
+        },
+      },
+      dataLabels: { enabled: false },
+      stroke: { width: 0 },
+      theme: { mode: "dark" },
+      tooltip: {
+        theme: "dark",
+        y: {
+          formatter: (value: number) => {
+            const percent = total > 0 ? ((value / total) * 100).toFixed(1) : "0.0";
+            return `${value}% (${percent}% share, +${Math.max(2, Math.round(+percent / 4))}pts MoM)`;
+          },
+        },
+      },
+    };
+    new ApexCharts(mount as HTMLElement, options).render();
+  }
+</script>

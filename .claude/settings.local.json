@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"landing page sections showcase modern SaaS\" --design-system -p \"Sections Showcase\" -f markdown)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"landing page sections showcase modern SaaS\" --design-system -p \"Sections Showcase\" -f markdown)"
+    ]
+  }
+}

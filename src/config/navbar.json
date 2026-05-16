@@ -1,0 +1,14 @@
+{
+  "siteName": "Astro Base",
+  "logo": "/images/logo.png",
+  "logoAlt": "Logo",
+  "loginUrl": "#login",
+  "ctaText": "Get started",
+  "ctaUrl": "#get-started",
+  "menuItems": [
+    { "label": "Products", "href": "#products" },
+    { "label": "Features", "href": "#features" },
+    { "label": "Pricing", "href": "#pricing" },
+    { "label": "Support", "href": "#support" }
+  ]
+}

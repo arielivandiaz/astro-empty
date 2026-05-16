@@ -1,0 +1,97 @@
+---
+import "./Map.css";
+
+interface Props {
+  lat?: number;
+  lng?: number;
+  zoom?: number;
+  height?: string;
+  radius?: string;
+  style?: 'invert' | 'carto' | 'carto-nolabels' | 'stadia-dark' | 'toner' | 'toner-lite';
+  marker?: boolean;
+  scrollZoom?: boolean;
+  class?: string;
+}
+
+const {
+  lat = 40.4168,
+  lng = -3.7038,
+  zoom = 13,
+  height = '400px',
+  radius = '8px',
+  style = 'invert',
+  marker = false,
+  scrollZoom = true,
+  class: className = '',
+} = Astro.props as Props;
+
+const mapId = `osm-map-${Math.random().toString(36).slice(2, 9)}`;
+
+const ATTR_OSM    = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const ATTR_CARTO  = `&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>`;
+const ATTR_STADIA = `&copy; <a href="https://stadiamaps.com/">Stadia Maps</a> ${ATTR_OSM}`;
+const ATTR_TONER  = `&copy; <a href="https://stadiamaps.com/">Stadia Maps</a> &copy; <a href="https://stamen.com">Stamen</a> ${ATTR_OSM}`;
+
+type StyleConfig = { url: string; sub: string; attr: string; filter: string | null; retina: boolean; useInvert: boolean; };
+
+const STYLES: Record<string, StyleConfig> = {
+  'invert':         { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',                             sub: 'abc',  attr: ATTR_OSM,    filter: null,                             retina: false, useInvert: true  },
+  'carto':          { url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',                  sub: 'abcd', attr: ATTR_CARTO,  filter: 'brightness(1.7) contrast(1.1)', retina: true,  useInvert: false },
+  'carto-nolabels': { url: 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',             sub: 'abcd', attr: ATTR_CARTO,  filter: 'brightness(1.7) contrast(1.1)', retina: true,  useInvert: false },
+  'stadia-dark':    { url: 'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png',      sub: 'abc',  attr: ATTR_STADIA, filter: null,                             retina: true,  useInvert: false },
+  'toner':          { url: 'https://tiles.stadiamaps.com/tiles/stamen_toner/{z}/{x}/{y}{r}.png',             sub: 'abc',  attr: ATTR_TONER,  filter: null,                             retina: true,  useInvert: false },
+  'toner-lite':     { url: 'https://tiles.stadiamaps.com/tiles/stamen_toner_lite/{z}/{x}/{y}{r}.png',        sub: 'abc',  attr: ATTR_TONER,  filter: 'brightness(0.85) contrast(1.1)', retina: true, useInvert: false },
+};
+
+const cfg = STYLES[style] ?? STYLES['invert'];
+
+const script = `
+(function(){
+  var MAP_ID     = ${JSON.stringify(mapId)};
+  var LAT        = ${lat};
+  var LNG        = ${lng};
+  var ZOOM       = ${zoom};
+  var TILE_URL   = ${JSON.stringify(cfg.url)};
+  var TILE_ATTR  = ${JSON.stringify(cfg.attr)};
+  var SUBDOMAINS = ${JSON.stringify(cfg.sub)};
+  var USE_INV    = ${cfg.useInvert};
+  var PANE_FILTER= ${JSON.stringify(cfg.filter)};
+  var RETINA     = ${cfg.retina};
+  var ADD_MRK    = ${marker};
+  var SCROLL     = ${scrollZoom};
+
+  function init(){
+    try {
+      var mapEl = document.getElementById(MAP_ID);
+      if (!mapEl) return;
+      var map = window.L.map(MAP_ID, { center: [LAT, LNG], zoom: ZOOM, scrollWheelZoom: SCROLL, zoomControl: true });
+      var layer = window.L.tileLayer(TILE_URL, { attribution: TILE_ATTR, maxZoom: 19, subdomains: SUBDOMAINS, detectRetina: RETINA });
+      if (USE_INV) { layer.on('tileload', function(e){ e.tile.style.filter = 'invert(100%) hue-rotate(180deg)'; }); }
+      layer.addTo(map);
+      if (PANE_FILTER) { var pane = map.getPane('tilePane'); if (pane) pane.style.filter = PANE_FILTER; }
+      if (ADD_MRK) { window.L.marker([LAT, LNG]).addTo(map); }
+      setTimeout(function(){ map.invalidateSize(); }, 200);
+    } catch(e){ console.error('[DarkMap] Leaflet init error:', e); }
+  }
+
+  if (typeof window === 'undefined') return;
+  if (window.L) { init(); } else {
+    if (!document.querySelector('link[href*="leaflet.css"]')){
+      var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(link);
+    }
+    var existing = document.querySelector('script[src*="leaflet.js"]');
+    if (existing) { existing.addEventListener('load', init); } else {
+      var s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.async = true; s.onload = init; document.body.appendChild(s);
+    }
+  }
+})();
+`;
+---
+
+<div
+  id={mapId}
+  class:list={['dark-map', className]}
+  style={`width:100%;height:${height};border-radius:${radius};overflow:hidden;`}
+/>
+
+<script set:html={script}></script>

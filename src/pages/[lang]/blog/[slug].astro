@@ -1,0 +1,67 @@
+---
+import Base from "@/components/layout/Base.astro";
+import BlogLayout from "@/components/layout/BlogLayout.astro";
+import BlogBody from "@/components/ui/blog/BlogBody/BlogBody.astro";
+import TagsAndRelated from "@/components/ui/blog/TagsAndRelated/TagsAndRelated.astro";
+import BlogEntryFooter from "@/components/ui/blog/BlogEntryFooter/BlogEntryFooter.astro";
+import { SUPPORTED_LANGUAGES } from "@/lib/languages";
+import blogEn from "@/data/blog.en.json";
+import blogEs from "@/data/blog.es.json";
+
+type BlogPost = (typeof blogEn.posts)[number];
+
+export function getStaticPaths() {
+  return SUPPORTED_LANGUAGES.flatMap((lang) => {
+    const source = lang === "es" ? blogEs : blogEn;
+    return source.posts.map((post) => ({
+      params: { lang, slug: post.slug },
+      props: { post },
+    }));
+  });
+}
+
+const { post } = Astro.props as { post: BlogPost };
+const { lang } = Astro.params;
+---
+
+<Base
+  title={post.title}
+  description={post.description}
+  image={`/og/${lang}/blog/${post.slug}.png`}
+  imageAlt={post.title}
+  type="article"
+  lang={lang}
+  article={{
+    publishedTime: post.datePublished,
+    modifiedTime: post.dateModified,
+    author: post.author.name,
+    section: post.section,
+    tags: post.tags.map((t) => t.label),
+  }}
+>
+  <BlogLayout
+    heroTitle={post.title}
+    heroSubtitle={post.subtitle}
+    heroImageSrc={post.heroImage.src}
+    heroImageAlt={post.heroImage.alt}
+    transitionKey={post.slug}
+    lang={lang}
+  >
+
+    <BlogBody contentHtml={post.contentHtml} />
+
+    <TagsAndRelated
+      tags={post.tags}
+      relatedPosts={post.relatedPosts}
+      tagsTitle={post.labels.tagsTitle}
+      relatedTitle={post.labels.relatedTitle}
+    />
+
+    <BlogEntryFooter
+      author={post.author}
+      outroText={post.footer.outroText}
+      cta={post.footer.cta}
+    />
+  </BlogLayout>
+</Base>
+

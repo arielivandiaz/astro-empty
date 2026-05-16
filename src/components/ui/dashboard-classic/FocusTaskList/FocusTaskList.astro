@@ -1,0 +1,32 @@
+---
+import FocusTaskItem from "@/components/ui/dashboard-classic/FocusTaskItem/FocusTaskItem.astro";
+import type { FocusTaskItem as FocusTask, FocusThemeMode } from "@/lib/types/components";
+
+export interface Props { tasks: FocusTask[]; theme?: FocusThemeMode; }
+const { tasks, theme = "dark" } = Astro.props as Props;
+
+const taskTemplate: FocusTask = {
+  id: "__template-task__",
+  title: "Template task",
+  note: "",
+  color: "#7c3aed",
+  completed: false,
+};
+---
+
+<section class="focus-task-list" data-theme={theme} aria-label="Task list">
+  {tasks.map((task) => <FocusTaskItem task={task} theme={theme} />)}
+</section>
+
+<div class="focus-task-list__template" hidden aria-hidden="true">
+  <FocusTaskItem task={taskTemplate} theme={theme} />
+</div>
+
+<script>
+  import { initTaskList } from "./FocusTaskList.ts";
+  initTaskList();
+</script>
+
+<style>
+  .focus-task-list { margin-top: 1rem; display: grid; gap: 0.8rem; }
+</style>

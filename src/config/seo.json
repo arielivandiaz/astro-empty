@@ -1,25 +1,25 @@
 {
   "meta": {
-    "title": "Example Company - Professional Web Services",
-    "description": "Generic example description for Example Company providing web development and digital services.",
-    "keywords": ["web development", "software", "technology", "design", "applications"],
-    "author": "Example Company",
+    "title": "Ariel Ivan Diaz — Frontend Developer",
+    "description": "Frontend developer specialising in scalable UI architecture, Astro, and modern web standards.",
+    "keywords": ["frontend", "web development", "astro", "javascript", "ui architecture", "components"],
+    "author": "Ariel Ivan Diaz",
     "language": "en",
     "charset": "UTF-8"
   },
   "openGraph": {
-    "siteName": "Example Company",
-    "image": "/images/example.png",
-    "imageAlt": "Example Company - Professional Web Services",
+    "siteName": "Ariel Ivan Diaz",
+    "image": "/images/chia.png",
+    "imageAlt": "Ariel Ivan Diaz — Frontend Developer",
     "imageWidth": 1200,
     "imageHeight": 630
   },
   "twitter": {
     "card": "summary_large_image",
-    "site": "@example",
-    "creator": "@example",
-    "image": "/images/example.png",
-    "imageAlt": "Example Company - Professional Web Services"
+    "site": "",
+    "creator": "",
+    "image": "/images/chia.png",
+    "imageAlt": "Ariel Ivan Diaz — Frontend Developer"
   },
   "favicon": {
     "icon": "/images/favicon.png",
@@ -45,22 +45,26 @@
     "googleTagManagerId": ""
   },
   "jsonLd": {
-    "url": "https://example.com",
+    "url": "https://www.arielivandiaz.com.ar",
     "author": {
-      "@type": "Organization",
-      "name": "Example Company",
-      "url": "https://example.com",
-      "logo": "https://example.com/images/example.png"
+      "@type": "Person",
+      "name": "Ariel Ivan Diaz",
+      "url": "https://www.arielivandiaz.com.ar",
+      "sameAs": [
+        "https://www.github.com/arielivandiaz",
+        "https://www.linkedin.com/in/arielivandiaz/",
+        "https://www.instagram.com/arielivandiaz/"
+      ]
     },
     "publisher": {
-      "@type": "Organization",
-      "name": "Example Company",
-      "url": "https://example.com",
+      "@type": "Person",
+      "name": "Ariel Ivan Diaz",
+      "url": "https://www.arielivandiaz.com.ar",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://example.com/images/example.png",
-        "width": 400,
-        "height": 400
+        "url": "https://www.arielivandiaz.com.ar/images/logo-laguna.png",
+        "width": 122,
+        "height": 50
       }
     }
   }

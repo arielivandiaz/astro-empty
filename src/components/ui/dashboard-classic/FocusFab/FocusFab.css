@@ -1,0 +1,2 @@
+.focus-fab{--ff-primary:#7c3aed;position:fixed;right:2rem;bottom:2rem;width:3.75rem;height:3.75rem;border:0;border-radius:999px;background:var(--ff-primary);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;box-shadow:0 16px 36px rgba(124,58,237,.4)}
+.focus-fab[data-theme="light"]{--ff-primary:#8b5cf6}

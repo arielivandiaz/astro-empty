@@ -1,0 +1,61 @@
+---
+import "./CircularProgressChart.css";
+
+export type ChartThemeMode = "dark" | "light";
+
+export interface Props {
+  title?: string;
+  value: number;
+  total?: number;
+  size?: number;
+  strokeWidth?: number;
+  color?: string;
+  trackColor?: string;
+  subtitle?: string;
+  class?: string;
+  theme?: ChartThemeMode;
+}
+
+const {
+  title = "Circular Progress",
+  value,
+  total = 100,
+  size = 128,
+  strokeWidth = 12,
+  color = "#7c3aed",
+  trackColor = "rgba(148, 163, 184, .18)",
+  subtitle,
+  class: className,
+  theme = "dark",
+} = Astro.props as Props;
+
+const safeTotal = Math.max(total, 1);
+const clampedValue = Math.max(0, Math.min(value, safeTotal));
+const percentage = Math.round((clampedValue / safeTotal) * 100);
+const center = size / 2;
+const radius = Math.max((size - strokeWidth) / 2, 0);
+const circumference = 2 * Math.PI * radius;
+const dashOffset = circumference - (percentage / 100) * circumference;
+---
+
+<article class:list={["chart-card", className]} data-theme={theme}>
+  <h3>{title}</h3>
+
+  <div class="circular-progress" style={`--cp-size:${size}px; --cp-stroke:${strokeWidth}; --cp-color:${color}; --cp-track:${trackColor};`}>
+    <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${title}: ${clampedValue} of ${safeTotal} (${percentage}%)`}>
+      <circle class="circular-progress__track" cx={center} cy={center} r={radius}></circle>
+      <circle
+        class="circular-progress__value"
+        cx={center}
+        cy={center}
+        r={radius}
+        style={`stroke-dasharray:${circumference};stroke-dashoffset:${dashOffset};`}
+      ></circle>
+    </svg>
+
+    <div class="circular-progress__label">
+      <strong>{percentage}%</strong>
+      <small>{subtitle ?? `${clampedValue}/${safeTotal}`}</small>
+    </div>
+  </div>
+</article>

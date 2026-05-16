@@ -1,0 +1,61 @@
+---
+import "@/styles/pages/blog-home.css";
+import BlogHero from "@/components/ui/blog/BlogHero/BlogHero.astro";
+import BlogHomeSearch from "@/components/ui/blog/BlogHomeSearch/BlogHomeSearch.astro";
+import BlogHomeFooter from "@/components/ui/blog/BlogHomeFooter/BlogHomeFooter.astro";
+import BlogThemeToggle from "@/components/ui/blog/BlogThemeToggle/BlogThemeToggle.astro";
+import blogHomeEn from "@/data/blog-home.en.json";
+
+type BlogHomeData = typeof blogHomeEn;
+
+interface Props {
+  t: BlogHomeData;
+  lang: string;
+}
+
+const { t, lang } = Astro.props;
+---
+
+<div class="blog-home-page">
+
+  {/* Dark hero */}
+  <section class="blog-home-hero-section">
+    <BlogThemeToggle />
+    <div class="blog-home-page__container">
+      <BlogHero
+        title={t.pageTitle}
+        subtitle={t.pageDescription}
+        label={t.heroLabel}
+        cta={t.heroCta}
+      />
+    </div>
+  </section>
+
+  {/* White card with side margins — floats over the dark background */}
+  <div class="blog-home-content-wrap">
+    <section class="blog-home-content-section">
+      <div class="blog-home-page__container">
+        <BlogHomeSearch
+          posts={t.posts}
+          lang={lang}
+          postsTitle={t.postsTitle}
+          articlesLabel={t.articlesLabel}
+          articleLabel={t.articleLabel}
+          searchPlaceholder={t.searchPlaceholder}
+          noResultsText={t.noResultsText}
+          clearLabel={t.clearLabel}
+          allTagsLabel={t.allTagsLabel}
+        />
+      </div>
+    </section>
+  </div>
+
+  {/* Dark footer */}
+  <BlogHomeFooter
+    brand={t.footer.brand}
+    columns={t.footer.columns}
+    social={t.footer.social}
+    copyright={t.footer.copyright}
+  />
+
+</div>

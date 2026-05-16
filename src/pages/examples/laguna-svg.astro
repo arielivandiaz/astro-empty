@@ -1,0 +1,74 @@
+---
+// Demo aislada del SVG del showcase — trabajar aquí sobre el diseño base
+---
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laguna SVG — Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    svg {
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Fondo -->
+    <rect width="1200" height="800" fill="#050505" />
+
+    <!-- Glow radial detrás del logo -->
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%">
+        <stop offset="0%"   stop-color="#2476FF" stop-opacity="0.12" />
+        <stop offset="100%" stop-color="#050505" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <ellipse cx="600" cy="380" rx="500" ry="280" fill="url(#glow)" />
+
+    <!-- Logo: La + g (azul itálico) + una -->
+    <text x="600" y="340" text-anchor="middle"
+          font-family="Georgia,serif" font-size="96" font-weight="400"
+          fill="#EEEEEE" letter-spacing="-2">La</text>
+    <text x="706" y="340" text-anchor="middle"
+          font-family="Georgia,serif" font-size="96" font-weight="400"
+          fill="#2476FF" font-style="italic">g</text>
+    <text x="790" y="340" text-anchor="middle"
+          font-family="Georgia,serif" font-size="96" font-weight="400"
+          fill="#EEEEEE" letter-spacing="-2">una</text>
+
+    <!-- Tagline -->
+    <text x="600" y="400" text-anchor="middle"
+          font-family="system-ui,sans-serif" font-size="20"
+          fill="#555555" letter-spacing="4">INFRAESTRUCTURA PARA EL HYPER-GROWTH</text>
+
+    <!-- Wave lines -->
+    <path d="M0,560 C200,500 400,620 600,560 C800,500 1000,620 1200,560"
+          fill="none" stroke="#2476FF" stroke-width="1.5" opacity="0.5" />
+    <path d="M0,590 C200,530 400,650 600,590 C800,530 1000,650 1200,590"
+          fill="none" stroke="#2476FF" stroke-width="1"   opacity="0.35" />
+    <path d="M0,615 C200,560 400,670 600,615 C800,560 1000,670 1200,615"
+          fill="none" stroke="#2476FF" stroke-width="0.8" opacity="0.22" />
+    <path d="M0,635 C200,590 400,680 600,635 C800,590 1000,680 1200,635"
+          fill="none" stroke="#2476FF" stroke-width="0.6" opacity="0.14" />
+
+  </svg>
+
+</body>
+</html>

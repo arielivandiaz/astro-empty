@@ -1,0 +1,23 @@
+---
+import "./FocusMobileBottomNav.css";
+import type { FocusNavItem, FocusThemeMode } from "@/lib/types/components";
+
+export interface Props {
+  title?: string;
+  items: FocusNavItem[];
+  ctaLabel?: string;
+  ctaHref?: string;
+  ctaIcon?: string;
+  theme?: FocusThemeMode;
+}
+
+const { title = "Mobile navigation", items, ctaLabel = "Create task", ctaHref = "#", ctaIcon = "+", theme = "dark" } = Astro.props as Props;
+---
+
+<aside class="focus-mobile-nav" data-theme={theme} aria-label={title}>
+  <p class="focus-mobile-nav__a11y">{title}</p>
+  <a class="focus-mobile-nav__fab" href={ctaHref} aria-label={ctaLabel}><span aria-hidden="true">{ctaIcon}</span></a>
+  <nav class="focus-mobile-nav__bar" aria-label={title}>
+    {items.map((item) => <a class:list={["focus-mobile-nav__link", item.active && "is-active"]} href={item.href} aria-current={item.active ? "page" : undefined} aria-label={item.label}><span class="focus-mobile-nav__icon" aria-hidden="true">{item.icon}</span><span class="focus-mobile-nav__label">{item.label}</span></a>)}
+  </nav>
+</aside>

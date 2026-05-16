@@ -1,0 +1,16 @@
+---
+import Base from "@/components/layout/Base.astro";
+import DashboardPage from "@/components/pages/dashboard/DashboardPage.astro";
+import "@/styles/pages/dashboard.css";
+
+const pageTitle = "Dashboard";
+const pageDescription = "Example dashboard page.";
+---
+
+<Base title={pageTitle} description={pageDescription}>
+  <DashboardPage
+    title="Dashboard"
+    subtitle="Overview page with reusable dashboard components."
+  />
+</Base>
+

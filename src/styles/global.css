@@ -1,4 +1,9 @@
+/* Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+
+/* Design tokens — must come before any component CSS */
+@import "./_tokens.css";
 
 * {
   margin: 0;
@@ -7,6 +12,8 @@
 }
 
 body {
-  font-family: 'Raleway', system-ui, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-body, 'Raleway', system-ui, sans-serif);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
 }

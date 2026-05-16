@@ -1,0 +1,83 @@
+---
+import "./HeroSection.css";
+
+export interface Props {
+  badge?: string;
+  title: string;
+  titleHighlight?: string;
+  description: string;
+  ctaPrimary?: { label: string; href: string };
+  ctaSecondary?: { label: string; href: string };
+  imageSrc?: string;
+  imageAlt?: string;
+  stats?: { value: string; label: string }[];
+}
+
+const {
+  badge,
+  title,
+  titleHighlight,
+  description,
+  ctaPrimary,
+  ctaSecondary,
+  imageSrc,
+  imageAlt = "",
+  stats = [],
+} = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero__container">
+    <div class="hero__content">
+      {badge && <span class="hero__badge">{badge}</span>}
+
+      <h1 class="hero__title">
+        {title}
+        {titleHighlight && <span class="hero__title-highlight">{titleHighlight}</span>}
+      </h1>
+
+      <p class="hero__description">{description}</p>
+
+      {(ctaPrimary || ctaSecondary) && (
+        <div class="hero__actions">
+          {ctaPrimary && (
+            <a href={ctaPrimary.href} class="hero__btn hero__btn--primary">
+              {ctaPrimary.label}
+            </a>
+          )}
+          {ctaSecondary && (
+            <a href={ctaSecondary.href} class="hero__btn hero__btn--secondary">
+              {ctaSecondary.label}
+            </a>
+          )}
+        </div>
+      )}
+
+      {stats.length > 0 && (
+        <div class="hero__stats">
+          {stats.map((stat) => (
+            <div class="hero__stat">
+              <span class="hero__stat-value">{stat.value}</span>
+              <span class="hero__stat-label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+
+    {imageSrc && (
+      <div class="hero__visual">
+        <div class="hero__image-wrapper">
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            class="hero__image"
+            loading="eager"
+            width="600"
+            height="500"
+          />
+        </div>
+      </div>
+    )}
+  </div>
+</section>

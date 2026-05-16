@@ -1,0 +1,32 @@
+---
+import "./Checkbox.css";
+
+export type CheckboxSize = "s" | "m" | "l";
+
+type NativeCheckbox = astroHTML.JSX.InputHTMLAttributes;
+
+export interface Props extends Omit<NativeCheckbox, "type" | "class" | "size"> {
+  label?: string;
+  checkboxSize?: CheckboxSize;
+  accentColor?: string;
+  class?: string;
+}
+
+const rawProps = Astro.props as Props;
+const {
+  label,
+  checkboxSize = "m",
+  accentColor,
+  class: className,
+  ...rest
+} = rawProps;
+---
+
+<label
+  class:list={["ui-checkbox", `ui-checkbox--${checkboxSize}`, className]}
+  style={accentColor ? `--checkbox-color:${accentColor};` : undefined}
+>
+  <input type="checkbox" {...rest} />
+  <span class="checkmark"></span>
+  <slot>{label}</slot>
+</label>

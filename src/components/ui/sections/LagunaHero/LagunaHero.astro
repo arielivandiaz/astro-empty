@@ -1,0 +1,67 @@
+---
+import "./LagunaHero.css";
+import LagunaWaves from "@/components/ui/sections/LagunaWaves/LagunaWaves.astro";
+
+export interface Props {
+  badge?: string;
+  titleStart?: string;
+  titleHighlight?: string;
+  description?: string;
+  ctaPrimary?: { label: string; href: string };
+  ctaSecondary?: { label: string; href: string };
+}
+
+const {
+  badge        = "SYS.STATUS: OPERATIONAL — Q2 2026",
+  titleStart   = "Infraestructura para el",
+  titleHighlight = "hyper-growth.",
+  description  = "Construimos los ecosistemas de software que escalan contigo. Desde la primera línea de código hasta la madurez empresarial.",
+  ctaPrimary   = { label: "Explorar soluciones →", href: "#soluciones" },
+  ctaSecondary = { label: "Ver casos de uso",      href: "#casos" },
+} = Astro.props;
+---
+
+<section class="lhero">
+
+  <!-- Full-coverage mesh background -->
+  <LagunaWaves position="full" />
+
+  <!-- Radial glow centered behind text -->
+  <div class="lhero__glow" aria-hidden="true"></div>
+
+  <div class="lhero__container">
+
+    <!-- Terminal-style status badge -->
+    <div class="lhero__badge">
+      <span class="lhero__badge-dot" aria-hidden="true"></span>
+      {badge}
+    </div>
+
+    <!-- Headline: large + word highlight -->
+    <h1 class="lhero__title">
+      {titleStart}<br />
+      <span class="lhero__highlight">{titleHighlight}</span>
+    </h1>
+
+    <!-- Description -->
+    <p class="lhero__description">{description}</p>
+
+    <!-- CTA row -->
+    <div class="lhero__actions">
+      <a href={ctaPrimary.href} class="lhero__btn lhero__btn--primary">
+        {ctaPrimary.label}
+      </a>
+      <a href={ctaSecondary.href} class="lhero__btn lhero__btn--ghost">
+        {ctaSecondary.label}
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="lhero__scroll" aria-hidden="true">
+    <span class="lhero__scroll-text">SCROLL</span>
+    <span class="lhero__scroll-bar"></span>
+  </div>
+
+</section>

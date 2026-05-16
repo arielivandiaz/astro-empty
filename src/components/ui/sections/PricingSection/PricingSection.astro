@@ -1,0 +1,84 @@
+---
+import "./PricingSection.css";
+
+export interface PricingFeature {
+  label: string;
+  included: boolean;
+}
+
+export interface PricingPlan {
+  name: string;
+  price: string;
+  period?: string;
+  description: string;
+  features: PricingFeature[];
+  cta: { label: string; href: string };
+  highlighted?: boolean;
+  badge?: string;
+}
+
+export interface Props {
+  badge?: string;
+  title: string;
+  description?: string;
+  plans: PricingPlan[];
+  background?: "default" | "muted";
+}
+
+const {
+  badge,
+  title,
+  description,
+  plans,
+  background = "default",
+} = Astro.props;
+---
+
+<section class:list={["pricing", `pricing--bg-${background}`]}>
+  <div class="pricing__container">
+
+    <div class="pricing__header">
+      {badge && <span class="pricing__badge">{badge}</span>}
+      <h2 class="pricing__title">{title}</h2>
+      {description && <p class="pricing__description">{description}</p>}
+    </div>
+
+    <div class="pricing__grid">
+      {plans.map((plan) => (
+        <article class:list={["pricing-card", { "pricing-card--highlighted": plan.highlighted }]}>
+          {plan.badge && (
+            <div class="pricing-card__ribbon">{plan.badge}</div>
+          )}
+
+          <div class="pricing-card__header">
+            <h3 class="pricing-card__name">{plan.name}</h3>
+            <div class="pricing-card__price-wrap">
+              <span class="pricing-card__price">{plan.price}</span>
+              {plan.period && <span class="pricing-card__period">/{plan.period}</span>}
+            </div>
+            <p class="pricing-card__desc">{plan.description}</p>
+          </div>
+
+          <ul class="pricing-card__features">
+            {plan.features.map((f) => (
+              <li class:list={["pricing-card__feature", { "pricing-card__feature--excluded": !f.included }]}>
+                <span class="pricing-card__feature-icon" aria-hidden="true">
+                  {f.included ? "✓" : "✕"}
+                </span>
+                {f.label}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={plan.cta.href}
+            class:list={["pricing-card__btn", { "pricing-card__btn--primary": plan.highlighted, "pricing-card__btn--outline": !plan.highlighted }]}
+          >
+            {plan.cta.label}
+          </a>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

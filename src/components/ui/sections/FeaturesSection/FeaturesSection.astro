@@ -1,0 +1,53 @@
+---
+import "./FeaturesSection.css";
+
+export interface FeatureCard {
+  icon: string;
+  title: string;
+  description: string;
+  tag?: string;
+}
+
+export interface Props {
+  badge?: string;
+  title: string;
+  description?: string;
+  features: FeatureCard[];
+  columns?: 2 | 3 | 4;
+  background?: "default" | "muted";
+}
+
+const {
+  badge,
+  title,
+  description,
+  features,
+  columns = 3,
+  background = "muted",
+} = Astro.props;
+---
+
+<section class:list={["features", `features--bg-${background}`]}>
+  <div class="features__container">
+
+    <div class="features__header">
+      {badge && <span class="features__badge">{badge}</span>}
+      <h2 class="features__title">{title}</h2>
+      {description && <p class="features__description">{description}</p>}
+    </div>
+
+    <div class:list={["features__grid", `features__grid--cols-${columns}`]}>
+      {features.map((feature) => (
+        <article class="feature-card">
+          <div class="feature-card__icon-wrap">
+            <span class="feature-card__icon" aria-hidden="true">{feature.icon}</span>
+          </div>
+          {feature.tag && <span class="feature-card__tag">{feature.tag}</span>}
+          <h3 class="feature-card__title">{feature.title}</h3>
+          <p class="feature-card__desc">{feature.description}</p>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

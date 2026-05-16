@@ -1,0 +1,45 @@
+---
+import "./BasicBarChart.css";
+---
+
+<article class="chart-card">
+  <h3>Basic Bar</h3>
+  <div id="basic-bar-chart" class="chart-card__mount" aria-label="Basic bar chart"></div>
+</article>
+
+<script>
+  import ApexCharts from "apexcharts";
+  import type { ApexOptions } from "apexcharts";
+
+  const mount = document.getElementById("basic-bar-chart");
+  if (mount) {
+    const options: ApexOptions = {
+      chart: { type: "bar", height: 220, toolbar: { show: false } },
+      series: [{ name: "Sales", data: [22, 28, 31, 18, 35, 40] }],
+      plotOptions: { bar: { borderRadius: 4, columnWidth: "45%" } },
+      colors: ["#f43f5e"],
+      fill: {
+        type: "gradient",
+        gradient: {
+          shade: "dark", type: "vertical", shadeIntensity: .15,
+          opacityFrom: 1, opacityTo: .72, stops: [0, 100],
+          colorStops: [[
+            { offset: 0,   color: "#fb7185", opacity: 1 },
+            { offset: 45,  color: "#a855f7", opacity: .9 },
+            { offset: 100, color: "#6366f1", opacity: .75 },
+          ]],
+        },
+      },
+      xaxis: { categories: ["Jan","Feb","Mar","Apr","May","Jun"], labels: { style: { colors: "#9fb1d1" } } },
+      yaxis: { labels: { style: { colors: "#9fb1d1" } } },
+      grid: { borderColor: "rgba(148,163,184,.2)" },
+      theme: { mode: "dark" },
+      dataLabels: { enabled: false },
+      tooltip: {
+        theme: "dark", style: { fontSize: "12px" }, x: { show: true },
+        y: { formatter: (value: number) => `$${value}k sales (YoY +18%)` },
+      },
+    };
+    new ApexCharts(mount as HTMLElement, options).render();
+  }
+</script>

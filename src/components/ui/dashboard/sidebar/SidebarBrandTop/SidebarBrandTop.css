@@ -1,0 +1,24 @@
+.sidebar-brand-top {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  background: radial-gradient(circle at 30% 25%, #a78bfa 0%, #7c3aed 45%, #5b21b6 100%);
+  box-shadow: 0 0 0 2px rgba(167,139,250,.35), 0 8px 28px rgba(91,33,182,.55);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.sidebar-brand-top:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2px rgba(196,181,253,.5), 0 10px 32px rgba(91,33,182,.65);
+}
+
+.sidebar-brand-top__icon {
+  font-size: 1.15rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.35));
+}

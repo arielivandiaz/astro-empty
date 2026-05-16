@@ -1,0 +1,27 @@
+---
+export interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  className?: string;
+  width?: number;
+  height?: number;
+}
+
+const { src, alt, caption, className, width, height } = Astro.props as Props;
+const extraClass = className ? ` ${className}` : "";
+---
+
+<figure class="blog-image">
+  <figure class="blog-image__figure">
+    <img
+      class={`blog-image__img${extraClass}`}
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+    />
+  </figure>
+  {caption ? <figcaption class="blog-image__caption">{caption}</figcaption> : null}
+</figure>

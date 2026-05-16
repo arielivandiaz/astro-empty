@@ -1,0 +1,159 @@
+---
+// Demo standalone — no usa el componente WavesMesh para evitar doble init.
+// El canvas se maneja directamente desde el <script> de abajo.
+---
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WavesMesh — Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; background: #050505; overflow: hidden; }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #050505;
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      pointer-events: none;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: clamp(4rem, 10vw, 7rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      color: #eeeeee;
+      line-height: 1;
+    }
+    .logo span { color: #2476ff; font-style: italic; }
+
+    .tagline {
+      font-family: system-ui, sans-serif;
+      font-size: clamp(0.65rem, 1.5vw, 0.9rem);
+      letter-spacing: 0.28em;
+      color: #555555;
+      text-transform: uppercase;
+    }
+
+    /* Controls panel */
+    .controls {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: rgba(10,10,10,0.88);
+      border: 1px solid #1e1e1e;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: #666;
+      backdrop-filter: blur(8px);
+    }
+    .controls label { display: flex; align-items: center; gap: 0.5rem; color: #888; }
+    .controls input[type="range"] { width: 90px; accent-color: #2476ff; }
+    .controls span { color: #2476ff; min-width: 2.5rem; }
+  </style>
+</head>
+<body>
+
+  <div class="scene">
+    <canvas id="wave-canvas" aria-hidden="true"></canvas>
+
+    <div class="overlay">
+      <div class="logo">La<span>g</span>una</div>
+      <p class="tagline">Infraestructura para el hyper-growth</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label>
+      Speed
+      <input type="range" id="ctrl-speed" min="0.1" max="3" step="0.05" value="1" />
+      <span id="val-speed">1.00</span>
+    </label>
+    <label>
+      Intensity
+      <input type="range" id="ctrl-intensity" min="0.1" max="2" step="0.05" value="1" />
+      <span id="val-intensity">1.00</span>
+    </label>
+    <label>
+      Horizon
+      <input type="range" id="ctrl-horizon" min="0.1" max="0.99" step="0.01" value="0.93" />
+      <span id="val-horizon">0.93</span>
+    </label>
+    <label>
+      Layers
+      <input type="range" id="ctrl-rows" min="1" max="38" step="1" value="38" />
+      <span id="val-rows">38</span>
+    </label>
+    <label>
+      Color
+      <input type="color" id="ctrl-color" value="#2476ff"
+             style="width:36px;height:20px;border:none;background:none;cursor:pointer;padding:0;" />
+    </label>
+  </div>
+
+  <script>
+    import { initWavesMesh } from "@/components/ui/sections/WavesMesh/WavesMesh.ts";
+
+    const canvas = document.getElementById("wave-canvas") as HTMLCanvasElement;
+
+    let opts = { color: "36,118,255", speed: 1, intensity: 1, horizonAt: 0.93, rows: 38 };
+    let cleanup = initWavesMesh(canvas, opts);
+
+    function restart() {
+      cleanup();
+      cleanup = initWavesMesh(canvas, { ...opts });
+    }
+
+    function wire(id: string, valId: string, apply: (v: number) => void) {
+      document.getElementById(id)?.addEventListener("input", (e) => {
+        const v = parseFloat((e.target as HTMLInputElement).value);
+        document.getElementById(valId)!.textContent = v.toFixed(2);
+        apply(v);
+        restart();
+      });
+    }
+
+    wire("ctrl-speed",     "val-speed",     (v) => { opts.speed     = v; });
+    wire("ctrl-intensity", "val-intensity", (v) => { opts.intensity = v; });
+    wire("ctrl-horizon",   "val-horizon",   (v) => { opts.horizonAt = v; });
+    wire("ctrl-rows",      "val-rows",      (v) => { opts.rows      = v; });
+
+    document.getElementById("ctrl-color")?.addEventListener("input", (e) => {
+      const hex = (e.target as HTMLInputElement).value.replace("#", "");
+      opts.color = [0,2,4].map(i => parseInt(hex.slice(i, i+2), 16)).join(",");
+      restart();
+    });
+  </script>
+
+</body>
+</html>

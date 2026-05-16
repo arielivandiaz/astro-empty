@@ -1,0 +1,57 @@
+---
+import "./LogosSection.css";
+
+export interface Logo {
+  name: string;
+  src: string;
+  width?: number;
+  height?: number;
+}
+
+export interface Props {
+  label?: string;
+  logos: Logo[];
+  animate?: boolean;
+}
+
+const {
+  label = "Trusted by teams at",
+  logos,
+  animate = false,
+} = Astro.props;
+---
+
+<section class="logos">
+  <div class="logos__container">
+    {label && <p class="logos__label">{label}</p>}
+
+    <div class:list={["logos__track-wrap", { "logos__track-wrap--animated": animate }]}>
+      <div class="logos__track">
+        {logos.map((logo) => (
+          <div class="logos__item">
+            <img
+              src={logo.src}
+              alt={logo.name}
+              class="logos__img"
+              width={logo.width ?? 120}
+              height={logo.height ?? 36}
+              loading="lazy"
+            />
+          </div>
+        ))}
+        {animate && logos.map((logo) => (
+          <div class="logos__item" aria-hidden="true">
+            <img
+              src={logo.src}
+              alt=""
+              class="logos__img"
+              width={logo.width ?? 120}
+              height={logo.height ?? 36}
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

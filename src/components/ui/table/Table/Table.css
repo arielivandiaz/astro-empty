@@ -1,0 +1,16 @@
+.ui-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+.ui-table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.4; color: #111827; }
+.ui-table__caption { caption-side: top; text-align: left; padding: .65rem .85rem; font-weight: 700; font-size: .95rem; color: #111827; background: #fff; border-bottom: 1px solid #e5e7eb; }
+.ui-table__th { text-align: left; padding: .55rem .85rem; font-weight: 600; color: #374151; background: #f3f4f6; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+.ui-table__td { padding: .55rem .85rem; border-bottom: 1px solid #e5e7eb; background: #fff; vertical-align: top; }
+.ui-table__row:last-child .ui-table__td { border-bottom: none; }
+.ui-table__td--empty { text-align: center; color: #6b7280; font-style: italic; padding: 1.25rem .85rem; }
+.ui-table__row:hover .ui-table__td { background: #f9fafb; }

@@ -1,0 +1,140 @@
+---
+import BlogPostCard from "@/components/ui/blog/BlogPostCard/BlogPostCard.astro";
+import type { PostCardData } from "@/lib/types/components";
+import InputText from "@/components/ui/inputs/InputText/InputText.astro";
+
+export interface Props {
+  posts: PostCardData[];
+  lang: string;
+  postsTitle?: string;
+  articlesLabel?: string;
+  articleLabel?: string;
+  searchPlaceholder?: string;
+  noResultsText?: string;
+  clearLabel?: string;
+  allTagsLabel?: string;
+}
+
+const {
+  posts,
+  lang,
+  postsTitle,
+  articlesLabel = "articles",
+  articleLabel = "article",
+  searchPlaceholder = "Search articles…",
+  noResultsText = "No articles found.",
+  clearLabel = "Clear",
+  allTagsLabel = "All",
+} = Astro.props;
+
+const allTags = [...new Set(posts.flatMap((p) => p.tags))].sort();
+const totalCount = posts.length;
+const initialCountLabel = `${totalCount} ${totalCount === 1 ? articleLabel : articlesLabel}`;
+---
+
+<section class="blog-home-filter">
+
+  {postsTitle && (
+    <div class="blog-home-section-header">
+      <div class="blog-home-section-header__left">
+        <h2 class="blog-home-section-header__title">{postsTitle}</h2>
+      </div>
+      <span
+        class="blog-home-section-header__count"
+        id="blog-post-count"
+        data-singular={articleLabel}
+        data-plural={articlesLabel}
+      >
+        {initialCountLabel}
+      </span>
+    </div>
+  )}
+
+  <div class="blog-home-filter__controls">
+    {allTags.length > 0 && (
+      <div
+        class="blog-home-tags"
+        id="blog-tag-filters"
+        role="group"
+        aria-label="Filter by tag"
+      >
+        <button
+          class="blog-home-tags__pill blog-home-tags__pill--active"
+          data-tag=""
+          type="button"
+        >
+          {allTagsLabel}
+        </button>
+        {allTags.map((tag) => (
+          <button class="blog-home-tags__pill" data-tag={tag.toLowerCase()} type="button">
+            {tag}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class="blog-home-search">
+      <svg
+        class="blog-home-search__icon"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <InputText
+        id="blog-search-input"
+        variant="search"
+        fieldSize="md"
+        type="search"
+        placeholder={searchPlaceholder}
+        aria-label={searchPlaceholder}
+        autocomplete="off"
+      />
+      <button
+        id="blog-search-clear"
+        class="blog-home-search__clear"
+        type="button"
+        aria-label={clearLabel}
+        hidden
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="blog-post-grid" class="blog-home-grid">
+    {posts.map((post) => <BlogPostCard post={post} lang={lang} />)}
+  </div>
+
+  <p id="blog-no-results" class="blog-home-noresults" hidden>
+    {noResultsText}
+  </p>
+</section>
+
+<script>
+  import { initBlogHomeSearch } from "./BlogHomeSearch.ts";
+  initBlogHomeSearch();
+</script>

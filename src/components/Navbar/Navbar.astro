@@ -1,0 +1,106 @@
+---
+import "./Navbar.css";
+import navbarConfig from "@/config/navbar.json";
+
+interface MenuItem {
+  label: string;
+  href: string;
+  dropdown?: MenuItem[];
+}
+
+export interface Props {
+  logo?: string;
+  logoAlt?: string;
+  siteName?: string;
+  menuItems?: MenuItem[];
+  loginUrl?: string;
+  ctaText?: string;
+  ctaUrl?: string;
+}
+
+const {
+  logo = navbarConfig.logo,
+  logoAlt = navbarConfig.logoAlt,
+  siteName = navbarConfig.siteName,
+  menuItems = navbarConfig.menuItems as MenuItem[],
+  loginUrl = navbarConfig.loginUrl,
+  ctaText = navbarConfig.ctaText,
+  ctaUrl = navbarConfig.ctaUrl,
+} = Astro.props;
+---
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-content">
+
+      <div class="navbar-logo">
+        <a href="/" class="logo-link">
+          <div class="logo-image-wrapper">
+            <img src={logo} alt={logoAlt} class="logo-image" />
+            <div class="logo-overlay"></div>
+          </div>
+          <span class="logo-text">{siteName}</span>
+        </a>
+      </div>
+
+      <div class="navbar-menu">
+        {menuItems.map((item) => (
+          item.dropdown && item.dropdown.length > 0 ? (
+            <div class="menu-item-dropdown">
+              <button class="menu-button">
+                <span>{item.label}</span>
+                <svg class="dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              <div class="dropdown-content">
+                <div class="dropdown-inner">
+                  {item.dropdown.map((subItem) => (
+                    <a href={subItem.href} class="dropdown-link">{subItem.label}</a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <a href={item.href} class="menu-link">{item.label}</a>
+          )
+        ))}
+      </div>
+
+      <div class="navbar-actions">
+        <a href={loginUrl} class="login-button">Login</a>
+        <a href={ctaUrl} class="cta-button">{ctaText}</a>
+      </div>
+
+      <div class="mobile-menu-toggle">
+        <button
+          id="mobile-menu-button"
+          class="mobile-menu-button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu hidden">
+    <div class="mobile-menu-content">
+      {menuItems.map((item) => (
+        <a href={item.href} class="mobile-menu-link">{item.label}</a>
+      ))}
+      <div class="mobile-menu-actions">
+        <a href={loginUrl} class="mobile-login-button">Login</a>
+        <a href={ctaUrl} class="mobile-cta-button">{ctaText}</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  import { initNavbar } from "./Navbar.ts";
+  initNavbar();
+</script>

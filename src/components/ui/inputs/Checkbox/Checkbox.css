@@ -1,0 +1,83 @@
+.ui-checkbox {
+  --checkbox-color: var(--color-primary, #3b82f6);
+  position: relative;
+  display: block;
+  cursor: pointer;
+  user-select: none;
+  margin: 8px 10px 10px;
+  padding: 5px 10px 5px 40px;
+}
+
+.ui-checkbox input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  height: 25px;
+  width: 25px;
+  border-radius: 8px;
+  border: 3px solid var(--checkbox-color);
+  cursor: pointer;
+  transition: box-shadow .2s ease, background-color .2s ease, border-radius .2s ease, transform .15s ease;
+}
+
+.ui-checkbox:hover input ~ .checkmark { box-shadow: 0 0 8px 1px var(--checkbox-color); }
+
+.ui-checkbox input:checked ~ .checkmark {
+  background-color: var(--checkbox-color);
+  box-shadow: 0 0 8px 1px var(--checkbox-color);
+  border-radius: 6px;
+  animation: checkbox-pop 220ms ease-out;
+}
+
+.checkmark::after { content: ""; position: absolute; opacity: 0; }
+
+.ui-checkbox .checkmark::after {
+  left: 5px;
+  top: -20px;
+  width: 13px;
+  height: 36px;
+  border: solid #fff;
+  border-width: 0 6.6px 6.6px 0;
+  transform: rotate(45deg) translateY(-1px) scale(0.72);
+  transform-origin: center;
+}
+
+.ui-checkbox input:checked ~ .checkmark::after {
+  opacity: 1;
+  animation: checkbox-tick 180ms ease-out;
+}
+
+/* ── Size variants ──────────────────────────── */
+.ui-checkbox--s          { padding-left: 35px; }
+.ui-checkbox--s .checkmark { height: 20px; width: 20px; }
+.ui-checkbox--s .checkmark::after { left: 4px; top: -16px; width: 10px; height: 29px; }
+
+.ui-checkbox--l .checkmark { height: 30px; width: 30px; }
+
+/* ── Disabled ───────────────────────────────── */
+.ui-checkbox input:disabled ~ .checkmark { opacity: .7; cursor: not-allowed; }
+.ui-checkbox:has(input:disabled)          { cursor: not-allowed; opacity: .85; }
+
+@keyframes checkbox-pop {
+  0%   { transform: translateY(-50%) scale(1); }
+  50%  { transform: translateY(-50%) scale(1.12); }
+  100% { transform: translateY(-50%) scale(1); }
+}
+
+@keyframes checkbox-tick {
+  0%   { opacity: 0; transform: rotate(45deg) translateY(2px) scale(.45); }
+  100% { opacity: 1; transform: rotate(45deg) translateY(-1px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkmark, .checkmark::after { transition: none; animation: none !important; }
+}

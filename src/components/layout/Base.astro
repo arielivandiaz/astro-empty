@@ -1,28 +1,40 @@
 ---
+import { ViewTransitions } from "astro:transitions";
 import SEO from "@/components/utils/seo/SEO.astro";
 import GTMBody from "@/components/utils/seo/GTMBody.astro";
 import "@/styles/global.css";
 import type { BaseProps } from "@/lib/types";
 
-// types for frontmatters
 export interface Props extends BaseProps {}
 
-// destructure frontmatter
-const { title, meta_title, description, image, noindex, canonical } =
-  Astro.props;
+const {
+  title,
+  meta_title,
+  description,
+  image,
+  imageAlt,
+  noindex,
+  canonical,
+  type = "website",
+  article,
+  lang = "es",
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
-    <!-- SEO Component - Maneja todos los meta tags -->
-    <SEO 
+    <SEO
       title={title}
       description={description}
       image={image}
+      imageAlt={imageAlt}
       canonical={canonical}
       noindex={noindex}
+      type={type}
+      article={article}
     />
+    <ViewTransitions />
   </head>
   <body>
     <GTMBody />

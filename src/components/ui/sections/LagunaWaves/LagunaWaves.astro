@@ -1,0 +1,128 @@
+---
+import "./LagunaWaves.css";
+
+export interface Props {
+  color?: string;
+  position?: "bottom" | "center" | "full";
+  class?: string;
+}
+
+const {
+  color = "#2476FF",
+  position = "full",
+  class: className,
+} = Astro.props;
+
+/* -------------------------------------------------------
+   Deterministic pseudo-random (no Math.random at build time)
+   ------------------------------------------------------- */
+function pr(seed: number): number {
+  return ((seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+}
+
+const VB_W = 2880; // 2× viewport for seamless loop
+const VB_H = 700;
+
+/* Build a horizontal wave path that spans VB_W */
+function hPath(y: number, amp: number): string {
+  let d = `M0,${y}`;
+  for (let x = 0; x < VB_W; x += 720) {
+    d += ` C${x + 240},${y - amp} ${x + 480},${y + amp} ${x + 720},${y}`;
+  }
+  return d;
+}
+
+/* Build a diagonal wave path: linearly interpolates base Y from startY→endY */
+function dPath(startY: number, endY: number, amp: number): string {
+  let d = `M0,${startY}`;
+  for (let x = 0; x < VB_W; x += 720) {
+    const t1 = (x + 240) / VB_W;
+    const t2 = (x + 480) / VB_W;
+    const tE = (x + 720) / VB_W;
+    const y1 = startY + (endY - startY) * t1;
+    const y2 = startY + (endY - startY) * t2;
+    const yE = startY + (endY - startY) * tE;
+    d += ` C${x + 240},${y1 - amp} ${x + 480},${y2 + amp} ${x + 720},${yE}`;
+  }
+  return d;
+}
+
+/* -------------------------------------------------------
+   Layer A — horizontal waves (animated)
+   These drift left; 20 waves spread top-to-bottom.
+   ------------------------------------------------------- */
+const layerA = Array.from({ length: 22 }, (_, i) => {
+  const y   = 15 + (i / 21) * (VB_H - 30);
+  const amp = 10 + pr(i * 5 + 1) * 22;
+  const op  = 0.03 + Math.sin((i / 21) * Math.PI) * 0.09;
+  const sw  = 0.35 + pr(i * 5 + 2) * 0.35;
+  const dur = 14 + pr(i * 5 + 3) * 14;
+  const del = -(pr(i * 5 + 4) * 12);
+  return { path: hPath(y, amp), op, sw, dur, del };
+});
+
+/* -------------------------------------------------------
+   Layer B — diagonal-down waves (static, lower opacity)
+   Go from top-left to lower-right area.
+   ------------------------------------------------------- */
+const layerB = Array.from({ length: 20 }, (_, i) => {
+  const startY = -80 + (i / 19) * 480;
+  const drift  = 180 + pr(i * 7 + 50) * 280;
+  const amp    = 7 + pr(i * 7 + 51) * 14;
+  const op     = 0.02 + pr(i * 7 + 52) * 0.055;
+  const sw     = 0.25 + pr(i * 7 + 53) * 0.3;
+  return { path: dPath(startY, startY + drift, amp), op, sw };
+});
+
+/* -------------------------------------------------------
+   Layer C — diagonal-up waves (static, lower opacity)
+   Go from bottom-left to upper-right area (crossing B).
+   ------------------------------------------------------- */
+const layerC = Array.from({ length: 20 }, (_, i) => {
+  const startY = 180 + (i / 19) * 560;
+  const drift  = 180 + pr(i * 7 + 100) * 280;
+  const amp    = 7 + pr(i * 7 + 101) * 14;
+  const op     = 0.02 + pr(i * 7 + 102) * 0.055;
+  const sw     = 0.25 + pr(i * 7 + 103) * 0.3;
+  return { path: dPath(startY, startY - drift, amp), op, sw };
+});
+---
+
+<div
+  class:list={["lw", `lw--${position}`, className]}
+  aria-hidden="true"
+>
+  <svg
+    class="lw__svg"
+    viewBox={`0 0 ${VB_W} ${VB_H}`}
+    preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <!-- Layer B: diagonal-down (static) -->
+    <g class="lw__layer-static">
+      {layerB.map((w) => (
+        <path d={w.path} fill="none" stroke={color} stroke-width={w.sw} opacity={w.op} />
+      ))}
+    </g>
+
+    <!-- Layer C: diagonal-up (static) — crossing B creates mesh nodes -->
+    <g class="lw__layer-static">
+      {layerC.map((w) => (
+        <path d={w.path} fill="none" stroke={color} stroke-width={w.sw} opacity={w.op} />
+      ))}
+    </g>
+
+    <!-- Layer A: horizontal (animated, most visible) -->
+    {layerA.map((w, i) => (
+      <path
+        class="lw__animated"
+        d={w.path}
+        fill="none"
+        stroke={color}
+        stroke-width={w.sw}
+        opacity={w.op}
+        style={`--dur:${w.dur}s; --del:${w.del}s; --dir:${i % 2 === 0 ? "normal" : "reverse"}`}
+      />
+    ))}
+  </svg>
+</div>

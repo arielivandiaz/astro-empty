@@ -15,15 +15,6 @@
       "@/components/*": [
         "./src/components/*"
       ],
-      "@/layout/*": [
-        "./src/layout/*"
-      ],
-      "@/shortcodes/*": [
-        "./src/layouts/shortcodes/*"
-      ],
-      "@/partials/*": [
-        "./src/layouts/partials/*"
-      ],
       "@/*": [
         "./src/*"
       ],

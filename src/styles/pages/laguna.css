@@ -1,0 +1,68 @@
+/* ============================================================
+   Laguna Landing Page — dark theme overrides
+   Wraps existing section components in a dark context
+   ============================================================ */
+
+.laguna-page {
+  background: #050505;
+}
+
+/* ----------------------------------------------------------
+   Dark wrapper for FeaturesSection (no native dark variant)
+   Overrides the CSS custom properties that FeaturesSection
+   and its card children rely on.
+   ---------------------------------------------------------- */
+
+.laguna-dark-wrap {
+  --color-bg-surface:    #0d0d0d;
+  --gradient-section-alt: #111111;
+  --color-text:          #eeeeee;
+  --color-text-muted:    #888888;
+  --card-bg:             #111111;
+  --card-border:         #222222;
+  --card-shadow:         0 2px 8px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover:   0 12px 32px rgba(36, 118, 255, 0.15);
+  --color-primary:       #2476ff;
+  /* icon gradient stays blue */
+  background: #0d0d0d;
+}
+
+/* Alternate dark section — slight surface lift */
+.laguna-dark-wrap--alt {
+  --color-bg-surface:    #111111;
+  --gradient-section-alt: #0d0d0d;
+  --card-bg:             #0d0d0d;
+  --card-border:         #1e1e1e;
+  background: #111111;
+}
+
+/* Badge tint in dark context */
+.laguna-dark-wrap .features__badge {
+  background: rgba(36, 118, 255, 0.12);
+  border-color: rgba(36, 118, 255, 0.25);
+  color: #6aabff;
+}
+
+/* CtaSection dark variant — match Laguna black instead of blue-dark */
+.laguna-page .cta-section--dark {
+  background: #050505;
+  border-top: 1px solid #1a1a1a;
+}
+
+/* TestimonialsSection dark — match Laguna black */
+.laguna-page .testimonials--bg-dark {
+  background: #050505;
+  border-top: 1px solid #1a1a1a;
+}
+
+/* Avatar placeholder dark context */
+.laguna-page .testimonial-card__avatar-placeholder {
+  background: rgba(36, 118, 255, 0.2);
+  color: #2476ff;
+  border-color: rgba(36, 118, 255, 0.3);
+}
+
+/* Star color in dark */
+.laguna-page .star--filled {
+  color: #2476ff;
+}

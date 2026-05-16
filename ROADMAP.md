@@ -41,6 +41,127 @@ La base está pensada para dos tipos de producto, siempre generando **solo docum
 - [x] CSS por página en `styles/pages/` con clase contenedora
 - [x] README con metodologías, estructura, datos y rutas
 - [x] **Build y salida (3.4)**: estático documentado; sin adapter
+- [x] **Primitivos UI base**: `ui/buttons/Button.astro`, `ui/inputs/InputText.astro` (variantes/size, props nativas HTML)
+- [x] **Tabla genérica**: `ui/table/Table.astro` (datos por JSON: columnas + filas)
+- [x] **CTA newsletter**: variantes Hero, Inline, Modal, tarjeta (`Subscribe`); datos compartidos en `newsletter-types.ts`
+- [x] **Dashboard**: layout con sidebar (`ui/dashboard/sidebar/`), `FloatingNavbar`, `HeaderBar`, `DashboardContent`, `Table` de ejemplo
+- [x] **Blog**: home + entrada, `BlogHomeSearch` con `InputText` variant `search`; índice de componentes en `ui/blog/README.md`
+- [x] **Página de ejemplos**: `/examples/newsletter` para previsualizar bloques newsletter
+
+---
+
+## Roadmap de componentes genéricos (`src/components/ui/`)
+
+Objetivo: crecer la librería de **primitivos reutilizables** sin acoplar la base a un producto concreto. Los componentes de dominio (blog editorial, dashboard, CTA) deben **componer** estos primitivos cuando tenga sentido.
+
+### Convención de carpetas
+
+| Ubicación | Contenido |
+|-----------|-----------|
+| **`ui/buttons/`** | Piezas genéricas de acción (p. ej. `Button.astro`). |
+| **`ui/inputs/`** | Campos reutilizables de formulario (p. ej. `InputText.astro`). |
+| **`ui/table/`** | Tablas de datos (p. ej. `Table.astro`). |
+| **`ui/lists/`** | Base reservada para primitivas de listas. |
+| **`ui/cta/`**, **`ui/blog/`**, **`ui/dashboard/`** | Features o dominio; no son “atoms” obligatorios para toda web. |
+
+### Principios de diseño (alineados con `Button` e `InputText`)
+
+- Mismos **tokens visuales** donde sea posible: violeta (`#6d28d9` / `#5b21b6`), slate, radios ~10–12px, sombras suaves.
+- **Accesibilidad**: etiquetas, foco visible, roles cuando el patrón no sea un elemento nativo obvio.
+- **Sin lógica de negocio** en los primitivos base (sin fetch, sin auth); solo presentación y atributos passthrough.
+
+### Ya implementado (referencia)
+
+| Componente | Ruta | Notas |
+|------------|------|--------|
+| **Button** | `buttons/Button.astro` | `variant`: primary, inverse, ghostIcon; `size` sm/md/lg; `pill`; resto = atributos de `<button>`. |
+| **InputText** | `inputs/InputText.astro` | `variant`: surface, muted, onDark, search; `fieldSize` sm/md/lg; resto = atributos de `<input>`. |
+| **Table** | `table/Table.astro` | Prop `data: { columns, rows }`; caption / `labelledBy`; scroll horizontal. |
+
+---
+
+### Fase A — Formularios (prioridad alta)
+
+| # | Componente | Descripción |
+|---|--------------|-------------|
+| A.1 | **Label** | `htmlFor`, texto, opcional indicador requerido; accesible. |
+| A.2 | **FieldError** / hint | Mensaje bajo el campo; enlazar con `aria-describedby`. |
+| A.3 | **Textarea** | Mismo contrato visual que `InputText` (variant + fieldSize). |
+| A.4 | **Checkbox** y **Radio** | Estados disabled, foco; radios agrupados por `name`. |
+| A.5 | **Switch** | Toggle accesible (`role="switch"`) para preferencias (tema, notificaciones). |
+| A.6 | **Select** | `<select>` estilizado; valorar combobox solo si un proyecto lo exige. |
+
+**Orden sugerido:** A.1 → A.2 → A.3 → A.4/A.5 → A.6.
+
+---
+
+### Fase B — Contenedores y layout
+
+| # | Componente | Descripción |
+|---|--------------|-------------|
+| B.1 | **Card** | Superficie con borde/sombra (paneles dashboard, bloques de contenido). |
+| B.2 | **Stack** / **Cluster** | Flex con `gap` y dirección; reduce CSS repetido en páginas. |
+| B.3 | **Divider** | Separador visual o espaciador semántico. |
+| B.4 | **Container** | `max-width` + padding horizontal alineado con layouts. |
+
+---
+
+### Fase C — Feedback y estado
+
+| # | Componente | Descripción |
+|---|--------------|-------------|
+| C.1 | **Badge** | Etiquetas, contadores, estado (éxito, pendiente). |
+| C.2 | **Alert** | Mensajes inline (errores de formulario, avisos). |
+| C.3 | **Spinner** / **Skeleton** | Carga (útil si se añaden islands o datos remotos). |
+| C.4 | **EmptyState** | Ilustración o texto + CTA cuando tablas o listas están vacías. |
+
+---
+
+### Fase D — Navegación y overlays
+
+| # | Componente | Descripción |
+|---|--------------|-------------|
+| D.1 | **TextLink** / **Link** | Estilos de enlace primario/secundario. |
+| D.2 | **Breadcrumb** | Jerarquía de rutas (blog, áreas internas). |
+| D.3 | **Tabs** | Pestañas accesibles (`tablist` / `tabpanel`). |
+| D.4 | **Modal** / **Dialog** | Base con `<dialog>` reutilizable; refactor del modal en newsletter si conviene. |
+
+---
+
+### Fase E — Datos y media genéricos
+
+| # | Componente | Descripción |
+|---|--------------|-------------|
+| E.1 | **Avatar** | Imagen + fallback por iniciales. |
+| E.2 | **Icon** (opcional) | Wrapper para SVG o set de iconos consistente. |
+| E.3 | **Prose** | Contenedor tipográfico para contenido HTML (complemento a cuerpos de blog si se desea algo neutro). |
+
+---
+
+### Dependencias entre fases (visión rápida)
+
+```mermaid
+flowchart TB
+  Button[Button hecho]
+  InputText[InputText hecho]
+  FaseA[Fase A — Formularios]
+  FaseB[Fase B — Layout]
+  FaseC[Fase C — Feedback]
+  FaseD[Fase D — Nav y overlays]
+  FaseE[Fase E — Datos y media]
+  Button --> FaseA
+  InputText --> FaseA
+  FaseA --> FaseB
+  FaseB --> FaseC
+  FaseC --> FaseD
+  FaseD --> FaseE
+```
+
+### Qué no duplicar
+
+- **Blog**: piezas editoriales (`BlogHero`, `BlogPostCard`, …) pueden seguir en `ui/blog/`; extraer a primitivos base solo patrones que repitas fuera del blog (p. ej. **Card**).
+- **Dashboard**: navegación lateral y barras flotantes son **dominio**; usar primitivas base para botones, inputs y futuros badges dentro de esos layouts.
+- **Newsletter**: es CTA de producto; ya reutiliza `Button` e `InputText`.
 
 ---
 
@@ -103,7 +224,7 @@ Objetivo: que clonar el repo y empezar sea rápido y predecible.
 |---|--------|--------|
 | 5.1 | **README de arranque** | Sección “Empezar”: clone, `npm install`, `npm run dev`; qué tocar primero (config, data, una página). Incluir sección **“Dependencias opcionales”**: blog/MDX, React, sitemap (qué instalar y cómo añadir en `astro.config.mjs`). |
 | 5.2 | **Checklist “nuevo proyecto”** | Lista en README o en `ROADMAP.md`: reemplazar título/site en config, sustituir data de ejemplo, opcionalmente quitar idiomas que no se usen. Si es app con backend: documentar dónde está la API y cómo se manejan sesiones/JWT desde el cliente. |
-| 5.3 | **ROADMAP como referencia** | Mantener este archivo actualizado: marcar tareas hechas y añadir pasos nuevos si la base gana responsabilidades (ej. “plantilla de formulario de contacto”, “plantilla de blog”). |
+| 5.3 | **ROADMAP como referencia** | Mantener este archivo actualizado: marcar tareas hechas y añadir pasos nuevos si la base gana responsabilidades (ej. “plantilla de formulario de contacto”, “plantilla de blog”). Incluye el **roadmap de componentes genéricos** (`ui/common/`, fases A–E). |
 
 ---
 
@@ -123,5 +244,6 @@ Objetivo: que clonar el repo y empezar sea rápido y predecible.
 3. **Fase 2** (convenciones y tipos) para fijar reglas de juego.
 4. **Fase 3.3** (favicon y meta) y **Fase 4** según prioridad del primer proyecto que use la base.
 5. **Fase 5** en paralelo: mejorar README y checklist en cuanto la estructura esté estable.
+6. **Componentes UI (fases A–E)** según necesidad del siguiente feature: priorizar **Fase A** (formularios) si hay muchos formularios; **Fase B** (Card/Stack) si se unifica layout de dashboard o listados.
 
 Cuando una tarea esté hecha, se puede marcar en este documento (ej. `[x]`) para mantener el roadmap como referencia viva.

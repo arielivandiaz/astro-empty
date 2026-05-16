@@ -1,0 +1,68 @@
+{
+  "pageTitle": "Blog",
+  "heroLabel": "Articles & Insights",
+  "pageDescription": "Articles on frontend development, architecture, and modern web standards.",
+  "postsTitle": "Latest Articles",
+  "articlesLabel": "articles",
+  "articleLabel": "article",
+  "searchPlaceholder": "Search articles…",
+  "noResultsText": "No articles found for your search.",
+  "clearLabel": "Clear",
+  "allTagsLabel": "All",
+  "heroCta": { "label": "Browse articles", "href": "#articles" },
+  "posts": [
+    {
+      "slug": "example-entry",
+      "title": "How we structure a clean Astro base",
+      "description": "A practical guide to keep pages, components and styles scalable from day one.",
+      "heroImage": {
+        "src": "/images/404.svg",
+        "alt": "Abstract illustration for the article"
+      },
+      "tags": ["Astro", "Architecture", "Frontend"],
+      "date": "2026-03-01",
+      "dateFormatted": "March 1, 2026",
+      "readingTime": "5 min read"
+    }
+  ],
+  "footer": {
+    "brand": {
+      "name": "Astro Base",
+      "tagline": "Building the web, one component at a time.",
+      "href": "/en"
+    },
+    "columns": [
+      {
+        "title": "Frontend",
+        "links": [
+          { "label": "Components", "href": "/en" },
+          { "label": "Layouts", "href": "/en" },
+          { "label": "CSS Styles", "href": "/en" },
+          { "label": "Utilities", "href": "/en" }
+        ]
+      },
+      {
+        "title": "Architecture",
+        "links": [
+          { "label": "Project structure", "href": "/en" },
+          { "label": "i18n strategy", "href": "/en" },
+          { "label": "SEO setup", "href": "/en" }
+        ]
+      },
+      {
+        "title": "Blog",
+        "links": [
+          { "label": "Latest articles", "href": "/en/blog" },
+          { "label": "Browse by tag", "href": "/en/blog" },
+          { "label": "RSS Feed", "href": "/en" }
+        ]
+      }
+    ],
+    "social": [
+      { "label": "GitHub", "href": "https://github.com", "icon": "github" },
+      { "label": "X / Twitter", "href": "https://x.com", "icon": "x" },
+      { "label": "LinkedIn", "href": "https://linkedin.com", "icon": "linkedin" }
+    ],
+    "copyright": "© 2026 Astro Base. All rights reserved."
+  }
+}

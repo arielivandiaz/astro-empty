@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process \"i:\\\\3-2026k\\\\ArielIvanDiaz\\\\astro-empty\\\\showcase\\\\charts-animated-showcase.html\")"
+    ]
+  }
+}

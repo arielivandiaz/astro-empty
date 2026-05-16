@@ -1,0 +1,15 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  label?: string;
+}
+
+const { title, description, label } = Astro.props;
+---
+
+<header class="blog-home-hero">
+  {label && <p class="blog-home-hero__label">{label}</p>}
+  <h1 class="blog-home-hero__title">{title}</h1>
+  {description && <p class="blog-home-hero__description">{description}</p>}
+</header>
